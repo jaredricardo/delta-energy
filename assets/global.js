@@ -47,12 +47,14 @@ window.DE = window.DE || {}
 
     var lastFocused = null
     var releaseTrap = null
+    drawer.inert = true
 
     function open () {
       lastFocused = document.activeElement
       drawer.classList.add(OPEN_CLASS)
       overlay.classList.add(VISIBLE_CLASS)
       drawer.setAttribute('aria-hidden', 'false')
+      drawer.inert = false
       overlay.setAttribute('aria-hidden', 'false')
       document.body.classList.add('de-no-scroll')
       releaseTrap = trapFocus(drawer)
@@ -65,6 +67,7 @@ window.DE = window.DE || {}
       drawer.classList.remove(OPEN_CLASS)
       overlay.classList.remove(VISIBLE_CLASS)
       drawer.setAttribute('aria-hidden', 'true')
+      drawer.inert = true
       overlay.setAttribute('aria-hidden', 'true')
       document.body.classList.remove('de-no-scroll')
       if (releaseTrap) releaseTrap()
@@ -86,11 +89,10 @@ window.DE = window.DE || {}
       if (e.key === 'Escape' && drawer.classList.contains(OPEN_CLASS)) close()
     })
 
-    document.querySelectorAll(opts.triggerSelector).forEach(function (trigger) {
-      trigger.addEventListener('click', function (e) {
-        e.preventDefault()
-        toggle()
-      })
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest(opts.triggerSelector)) return
+      e.preventDefault()
+      toggle()
     })
 
     return { open: open, close: close, toggle: toggle }

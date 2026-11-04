@@ -44,10 +44,8 @@
       "@context": "https://schema.org",
       "@type": "Organization",
       "name": {{ shop.name | json }},
-      "url": {{ shop.url | json }}
-      {%- if sections.header.settings.logo != blank -%}
-      ,"logo": {{ sections.header.settings.logo | image_url: width: 300 | prepend: "https:" | json }}
-      {%- endif -%}
+      "url": {{ shop.url | json }},
+      "logo": {{ 'logo.png' | asset_url | prepend: 'https:' | json }}
     }
   </script>
 
@@ -58,11 +56,15 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@700&family=Manrope:wght@500;600;700;800&family=Space+Mono:wght@400;700&display=swap">
 
   {{ 'base.css' | asset_url | stylesheet_tag }}
+  {%- if template.name == 'product' or template.suffix == 'cherry' or template.suffix == 'pineapple' -%}
+    {{ 'product-shared.css' | asset_url | stylesheet_tag }}
+    {{ 'product-layout.css' | asset_url | stylesheet_tag }}
+  {%- endif -%}
 
   <script src="{{ 'global.js' | asset_url }}" defer="defer"></script>
 </head>
 
-<body class="template-{{ request.page_type }}">
+<body class="template-{{ request.page_type }}{% if template.name == 'product' or template.suffix == 'cherry' or template.suffix == 'pineapple' %} de-pdp-page{% endif %}">
   <a class="skip-to-content-link visually-hidden" href="#MainContent">
     {{ 'general.accessibility.skip_to_text' | t | default: 'Skip to content' }}
   </a>
@@ -77,5 +79,9 @@
 
   {% render 'mobile-nav' %}
   {% render 'cart-drawer' %}
+  {%- if template.name == 'product' or template.suffix == 'cherry' or template.suffix == 'pineapple' -%}
+    {% render 'product-dock' %}
+    {% render 'product-ingredient-drawer' %}
+  {%- endif -%}
 </body>
 </html>

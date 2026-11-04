@@ -1,36 +1,33 @@
-/* Delta Energy — mobile nav aside */
+
 .de-mobile-nav{
-  position:fixed;top:0;right:0;bottom:0;z-index:95;
-  width:min(360px, 86vw);
-  background:var(--de-paper);
-  box-shadow:-10px 0 40px rgb(34 29 57 / .18);
-  transform:translateX(100%);
-  transition:transform var(--de-duration) var(--de-ease);
-  display:flex;flex-direction:column;
-  overflow-y:auto;
+  --u:calc(min(100vw, 585px) / 390);--navy:var(--de-purple);--hair:var(--de-hairline);
+  --ease:var(--de-ease);--spring:var(--de-spring);--f-display:var(--de-font-display);
+  position:fixed;top:0;left:0;bottom:0;z-index:110;visibility:hidden;
 }
-.de-mobile-nav.is-open{transform:translateX(0)}
-
-.de-mobile-nav__head{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:20px;border-bottom:1px solid var(--de-hairline);
-}
-.de-mobile-nav__title{font-weight:700;font-size:18px;color:var(--de-purple)}
-.de-mobile-nav__close{
-  width:36px;height:36px;display:flex;align-items:center;justify-content:center;
-  border-radius:50%;color:var(--de-purple);transition:background var(--de-duration-fast) ease;
-}
-.de-mobile-nav__close:hover{background:var(--de-tile)}
-
-.de-mobile-nav__nav{padding:12px 8px;flex:1}
-.de-mobile-nav__list li a{
-  display:block;padding:14px 12px;font-weight:700;font-size:20px;letter-spacing:-.5px;
-  color:var(--de-purple);border-bottom:1px solid var(--de-hairline);
-}
-
-.de-mobile-nav__foot{padding:20px;border-top:1px solid var(--de-hairline)}
-.de-mobile-nav__account-link{font-weight:700;font-size:15px;color:var(--de-purple-2)}
-
-@media (min-width:1100px){
-  .de-mobile-nav{display:none}
-}
+#MobileNavOverlay{z-index:105}
+.mdr-panel{position:absolute;top:0;left:0;bottom:0;width:calc(349*var(--u));max-width:92vw;background:#fdfdfc;transform:translateX(-102%);transition:transform .5s var(--ease);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+.de-mobile-nav.is-open{transform:none}
+.mdr-panel::after{content:"";position:absolute;left:0;top:calc(478*var(--u));width:1px;height:calc(24*var(--u))}
+.mdr-x{position:absolute;left:calc(16*var(--u));top:calc(21*var(--u));width:calc(27*var(--u));height:calc(25*var(--u));padding:0;border:0;background:none;cursor:pointer;border-radius:50%;transition:transform .45s var(--spring)}
+.mdr-x::before{content:"";position:absolute;inset:calc(-10*var(--u))}
+.mdr-x svg{display:block;width:100%;height:100%}
+.mdr-x:active{transform:rotate(90deg)}
+.mdr-h{position:absolute;left:calc(16*var(--u));top:calc(70*var(--u));margin:0;font:700 calc(14*var(--u))/calc(19*var(--u)) var(--f-display);letter-spacing:calc(-.42*var(--u));color:rgb(48 41 82 / .35);white-space:nowrap}
+.mdr-tile{position:absolute;top:calc(113*var(--u));width:calc(132.1*var(--u));height:calc(168.07*var(--u));display:block;text-decoration:none;color:var(--navy)}
+.mdr-tbg{position:absolute;left:0;top:0;width:calc(132.1*var(--u));height:calc(138.44*var(--u));border-radius:calc(10*var(--u));background:var(--tile);overflow:hidden;transition:transform .35s var(--spring)}
+.mdr-tbg img{position:absolute;max-width:none;display:block;transition:transform .45s var(--ease)}
+.mdr-tile:active .mdr-tbg{transform:scale(.97)}
+.mdr-tn{position:absolute;left:0;top:calc(150.07*var(--u));font:700 calc(16*var(--u))/1.1 var(--f-display);letter-spacing:calc(-.8*var(--u));white-space:nowrap}
+.mdr-rule{position:absolute;left:calc(16*var(--u));top:calc(313*var(--u));width:calc(317*var(--u));height:1px;background:var(--hair)}
+.mdr-link{position:absolute;left:calc(16*var(--u));padding:calc(8*var(--u)) 0;font:600 calc(14*var(--u))/.9 var(--f-display);letter-spacing:calc(-.7*var(--u));color:var(--navy);text-decoration:none;white-space:nowrap}
+.mdr-h,.mdr-tile,.mdr-rule,.mdr-link{opacity:0;translate:calc(-18*var(--u)) 0;transition:opacity .4s ease,translate .55s var(--ease)}
+.de-mobile-nav.is-open :is(.mdr-h,.mdr-tile,.mdr-rule,.mdr-link){opacity:1;translate:0 0}
+.de-mobile-nav.is-open .mdr-h{transition-delay:.1s}
+.de-mobile-nav.is-open .mdr-tile{transition-delay:.15s}
+.de-mobile-nav.is-open .mdr-tile+.mdr-tile{transition-delay:.2s}
+.de-mobile-nav.is-open .mdr-rule{transition-delay:.24s}
+.de-mobile-nav.mdr-panel{position:fixed;visibility:hidden;transition:transform .5s var(--ease),visibility 0s linear .5s}
+.de-mobile-nav.is-open{visibility:visible;transition:transform .5s var(--ease)}
+@media (max-height:520px) and (orientation:landscape){.de-mobile-nav{--u:calc(min(100vw, 450px) / 390)}}
+@media (min-width:1100px){.de-mobile-nav{display:none}}
+@media (prefers-reduced-motion:reduce){.de-mobile-nav,.de-mobile-nav *{transition:none !important}}

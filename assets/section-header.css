@@ -1,74 +1,36 @@
-/* Delta Energy — header section styles */
 .de-header{
-  position:sticky;top:0;left:0;right:0;z-index:100;
-  background:var(--de-paper);
-  border-bottom:1px solid var(--de-hairline);
+  --header-u:calc(min(100vw, 585px) / 390);
+  position:sticky;top:0;z-index:100;background:var(--de-paper);
+  box-shadow:0 1px 0 var(--de-hairline);
+  transition:background-color .35s ease,transform .55s var(--de-ease);
 }
-.de-header__bar{
-  display:flex;align-items:center;justify-content:space-between;gap:16px;
-  height:var(--de-header-height-mobile);
-}
-.de-header__logo{display:flex;align-items:center}
-.de-header__logo img{width:120px;height:auto}
-.de-header__logo-text{font-family:var(--de-font-logo);font-weight:700;font-size:20px;letter-spacing:-.5px;color:var(--de-purple)}
-
-.de-header__nav{display:none}
-.de-header__nav-list{display:flex;gap:30px}
-.de-header__nav-list a{
-  font-weight:700;font-size:16px;letter-spacing:-.4px;color:var(--de-purple-2);
-  background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;
-  transition:background-size .35s var(--de-ease);
-}
-.de-header__nav-list a:hover{background-size:100% 2px}
-
-.de-header__actions{display:flex;align-items:center;gap:10px}
-.de-header__icon-btn{
-  position:relative;display:inline-flex;align-items:center;justify-content:center;
-  width:40px;height:40px;border-radius:50%;color:var(--de-purple);
-  transition:background var(--de-duration-fast) ease;
-}
-.de-header__icon-btn:hover{background:var(--de-tile)}
-.de-header__cart-count{
-  position:absolute;top:-2px;right:-2px;
-  min-width:18px;height:18px;padding:0 4px;border-radius:50%;
-  background:var(--de-purple-2);color:var(--de-white);
-  font-family:var(--de-font-display);font-weight:700;font-size:11px;line-height:18px;text-align:center;
-}
-
-.de-header__burger{
-  display:flex;flex-direction:column;justify-content:center;gap:4px;
-  width:40px;height:40px;
-}
-.de-header__burger span{
-  display:block;width:22px;height:2px;margin:0 auto;background:var(--de-purple);
-  transition:transform var(--de-duration-fast) ease,opacity var(--de-duration-fast) ease;
-}
-
+.de-header__bar{position:relative;width:calc(390 * var(--header-u));height:calc(76 * var(--header-u));margin:0 auto}
+.de-header__nav,.de-header__desktop-logo,.de-header__energy,.de-header__cart-label{display:none}
+.de-header__logo{position:absolute;left:calc(165 * var(--header-u));top:calc(12.72 * var(--header-u));width:calc(59 * var(--header-u));height:calc(51.56 * var(--header-u))}
+.de-header__mobile-logo{width:100%;height:100%}
+.de-header__burger{position:absolute;left:calc(16 * var(--header-u));top:calc(19 * var(--header-u));width:calc(37 * var(--header-u));height:calc(39 * var(--header-u));display:grid;place-items:center}
+.de-header__burger svg{width:calc(15 * var(--header-u));height:calc(7 * var(--header-u))}
+.de-header__cart-btn{position:absolute;left:calc(340 * var(--header-u));top:calc(29 * var(--header-u));display:flex;align-items:center;color:var(--de-purple-2)}
+.de-header__cart-btn::before{content:"";position:absolute;inset:-12px -8px -12px -10px}
+.de-header__cart-btn svg{width:calc(14.63 * var(--header-u));height:calc(18.81 * var(--header-u))}
+.de-header__cart-count{display:grid;place-items:center;width:calc(19.06 * var(--header-u));height:calc(19.06 * var(--header-u));border-radius:50%;background:var(--de-purple-2);color:#fff;font-size:calc(10 * var(--header-u));font-weight:700}
+.template-index .de-header{position:fixed;width:100%;background:transparent;box-shadow:none}
+.de-header.is-solid{background:rgb(253 253 252 / .86);box-shadow:0 1px 0 var(--de-hairline);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.de-header.is-hidden{transform:translateY(-102%)}
+@media (max-height:520px) and (orientation:landscape){.de-header{--header-u:calc(min(100vw, 450px) / 390)}}
 @media (min-width:1100px){
-  .de-header__bar{height:var(--de-header-height)}
-  .de-header__logo img{width:164px}
-  .de-header__nav{display:block}
-  .de-header__burger{display:none}
+  .de-header{--header-s:calc(100vw / 1920)}
+  .de-header__bar{width:100%;height:calc(130 * var(--header-s))}
+  .de-header__nav{position:absolute;left:calc(80 * var(--header-s));top:calc(52 * var(--header-s));display:flex;gap:calc(32 * var(--header-s))}
+  .de-header__nav a{font-size:calc(18 * var(--header-s));line-height:calc(25 * var(--header-s));letter-spacing:calc(-.54 * var(--header-s));background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .35s var(--de-ease)}
+  .de-header__nav a:hover{background-size:100% 2px}
+  .de-header__logo{left:calc(878 * var(--header-s));top:calc(20 * var(--header-s));width:calc(164 * var(--header-s));height:calc(88 * var(--header-s))}
+  .de-header__desktop-logo{display:block;width:100%;height:auto}
+  .de-header__energy{display:block;position:absolute;top:calc(59 * var(--header-s));left:calc(35 * var(--header-s));width:calc(95 * var(--header-s));text-align:center;font-family:var(--de-font-logo);font-size:calc(24 * var(--header-s));line-height:calc(29 * var(--header-s));font-weight:700;letter-spacing:calc(-.72 * var(--header-s))}
+  .de-header__mobile-logo,.de-header__burger{display:none}
+  .de-header__cart-btn{left:calc(1748 * var(--header-s));top:calc(51 * var(--header-s));gap:calc(12 * var(--header-s))}
+  .de-header__cart-label{display:block;font-size:calc(18 * var(--header-s));line-height:calc(25 * var(--header-s));letter-spacing:calc(-.54 * var(--header-s));font-weight:700}
+  .de-header__cart-btn svg{width:calc(19.81 * var(--header-s));height:calc(25.47 * var(--header-s))}
+  .de-header__cart-count{width:calc(26 * var(--header-s));height:calc(26 * var(--header-s));font-size:calc(14 * var(--header-s))}
 }
-
-/* Homepage: the hero is the first section, so instead of sitting in its own
-   bar above it, the header overlays the hero transparently (matching the
-   Variant F mock's nav baked into #stage). Scrolling solidifies it with a
-   blurred background, and it hides/reveals on scroll direction once you're
-   past the hero — ported from the mock's "solid once scrolled, hides on the
-   way down" header behavior. */
-.template-index .de-header{
-  position:fixed;
-  background:transparent;
-  border-bottom:1px solid transparent;
-  transition:background-color .3s ease,border-color .3s ease,transform .55s var(--de-ease);
-}
-.template-index .de-header.is-solid{
-  background:rgb(253 253 252 / .86);
-  border-bottom-color:var(--de-hairline);
-  -webkit-backdrop-filter:blur(16px);
-  backdrop-filter:blur(16px);
-}
-.template-index .de-header.is-hidden{
-  transform:translateY(-100%);
-}
+@media (prefers-reduced-motion:reduce){.de-header{transition:none}}

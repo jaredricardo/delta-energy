@@ -2,95 +2,30 @@
 <script src="{{ 'section-header.js' | asset_url }}" defer="defer"></script>
 
 <header class="de-header" id="SiteHeader" data-section-id="{{ section.id }}" data-section-type="header">
-  <div class="de-header__bar de-container">
-    <a href="{{ routes.root_url }}" class="de-header__logo" aria-label="{{ shop.name }} — home">
-      {%- if section.settings.logo != blank -%}
-        <img
-          src="{{ section.settings.logo | image_url: width: 164 }}"
-          alt="{{ shop.name }}"
-          width="164"
-          height="56"
-          loading="eager"
-          fetchpriority="high"
-        >
-      {%- else -%}
-        <span class="de-header__logo-text">{{ shop.name }}</span>
-      {%- endif -%}
-    </a>
-
+  <div class="de-header__bar">
     <nav class="de-header__nav" aria-label="Main menu">
-      <ul class="de-header__nav-list">
-        {%- for link in section.settings.main_menu.links -%}
-          <li>
-            <a
-              href="{{ link.url }}"
-              {% if link.links != blank %}aria-haspopup="true"{% endif %}
-              {% if link.active %}aria-current="page"{% endif %}
-            >{{ link.title }}</a>
-          </li>
-        {%- endfor -%}
-      </ul>
+      <a href="{{ routes.root_url }}pages/cherry-limeade">Shop Cherry Limeade</a>
+      <a href="{{ routes.root_url }}pages/pineapple-mango">Shop Pineapple Mango</a>
     </nav>
-
-    <div class="de-header__actions">
-      <a href="{{ routes.search_url }}" class="de-header__icon-btn" aria-label="Search">
-        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
-          <circle cx="9" cy="9" r="7" stroke="currentColor" stroke-width="1.6"/>
-          <path d="M14.2 14.2L18 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-        </svg>
-      </a>
-
-      <a href="{{ routes.account_url }}" class="de-header__icon-btn" aria-label="Account">
-        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
-          <circle cx="10" cy="6.5" r="3.5" stroke="currentColor" stroke-width="1.6"/>
-          <path d="M3 17c1.2-3.6 4-5.4 7-5.4s5.8 1.8 7 5.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-        </svg>
-      </a>
-
-      <button
-        type="button"
-        class="de-header__icon-btn de-header__cart-btn"
-        data-cart-toggle
-        aria-haspopup="dialog"
-        aria-controls="CartDrawer"
-        aria-label="Open cart, {{ cart.item_count }} item{% if cart.item_count != 1 %}s{% endif %}"
-      >
-        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true" focusable="false">
-          <path d="M3 6h16l-1.4 10.2a2 2 0 0 1-2 1.8H6.4a2 2 0 0 1-2-1.8L3 6Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-          <path d="M7 6a4 4 0 0 1 8 0" stroke="currentColor" stroke-width="1.6"/>
-        </svg>
-        <span class="de-header__cart-count" data-cart-count>{{ cart.item_count }}</span>
-      </button>
-
-      <button
-        type="button"
-        class="de-header__burger"
-        data-mobile-nav-toggle
-        aria-haspopup="dialog"
-        aria-controls="MobileNav"
-        aria-label="Open menu"
-      >
-        <span></span><span></span><span></span>
-      </button>
-    </div>
+    <button type="button" class="de-header__burger" data-mobile-nav-toggle aria-haspopup="dialog" aria-controls="MobileNav" aria-expanded="false" aria-label="Open menu">
+      <svg viewBox="0 0 15 7" width="15" height="7" aria-hidden="true"><path d="M0 .75h15M0 6h15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </button>
+    <a href="{{ routes.root_url }}" class="de-header__logo" aria-label="Delta Energy — home">
+      <img class="de-header__desktop-logo" src="{{ 'logo.png' | asset_url }}" alt="Delta" width="164" height="56" loading="eager">
+      <span class="de-header__energy">ENERGY</span>
+      <img class="de-header__mobile-logo" src="{{ 'logo_eye.svg' | asset_url }}" alt="Delta Energy" width="59" height="52" loading="eager">
+    </a>
+    <button type="button" class="de-header__cart-btn" data-cart-toggle aria-haspopup="dialog" aria-controls="CartDrawer" aria-label="Open cart">
+      <span class="de-header__cart-label">Cart</span>
+      <svg class="cb-bag" width="19.81" height="25.47" viewBox="46 0 19.81 25.47" aria-hidden="true"><path fill="#302952" d="M48.2868 25.4717C47.6349 25.4717 47.091 25.2538 46.6552 24.8179C46.2193 24.3821 46.0009 23.8382 46 23.1863V7.94575C46 7.29481 46.2184 6.75141 46.6552 6.31557C47.092 5.87972 47.6358 5.66132 48.2868 5.66038H50.9528V4.95283C50.9528 3.57736 51.4344 2.40802 52.3976 1.44481C53.3608 0.481604 54.5302 0 55.9057 0C57.2811 0 58.4505 0.481604 59.4137 1.44481C60.3769 2.40802 60.8585 3.57736 60.8585 4.95283V5.66038H63.5259C64.1769 5.66038 64.7203 5.87877 65.1561 6.31557C65.592 6.75236 65.8104 7.29623 65.8113 7.94717V23.1863C65.8113 23.8373 65.5929 24.3811 65.1561 24.8179C64.7193 25.2547 64.1759 25.4726 63.5259 25.4717H48.2868ZM48.2868 24.0566H63.5259C63.7429 24.0566 63.9425 23.966 64.1245 23.7849C64.3066 23.6038 64.3972 23.4038 64.3962 23.1849V7.94717C64.3962 7.72925 64.3057 7.52925 64.1245 7.34717C63.9434 7.16509 63.7434 7.07453 63.5245 7.07547H60.8585V10.6132C60.8585 10.8151 60.791 10.9835 60.6561 11.1184C60.5212 11.2533 60.3528 11.3208 60.1509 11.3208C59.9491 11.3208 59.7807 11.2533 59.6458 11.1184C59.5108 10.9835 59.4434 10.8151 59.4434 10.6132V7.07547H52.3679V10.6132C52.3679 10.8151 52.3005 10.9835 52.1656 11.1184C52.0307 11.2533 51.8623 11.3208 51.6604 11.3208C51.4585 11.3208 51.2901 11.2533 51.1552 11.1184C51.0203 10.9835 50.9528 10.8151 50.9528 10.6132V7.07547H48.2868C48.0689 7.07547 47.8689 7.16604 47.6868 7.34717C47.5047 7.5283 47.4142 7.7283 47.4151 7.94717V23.1863C47.4151 23.4033 47.5057 23.6028 47.6868 23.7849C47.8679 23.967 48.0675 24.0575 48.2854 24.0566M52.3679 5.66038H59.4434V4.95283C59.4434 3.9566 59.1028 3.11792 58.4217 2.43679C57.7406 1.75566 56.9019 1.41509 55.9057 1.41509C54.9094 1.41509 54.0708 1.75566 53.3896 2.43679C52.7085 3.11792 52.3679 3.9566 52.3679 4.95283V5.66038Z"/></svg>
+      <span class="de-header__cart-count" data-cart-count>{{ cart.item_count }}</span>
+    </button>
   </div>
 </header>
 
 {% schema %}
 {
   "name": "Header",
-  "settings": [
-    {
-      "type": "image_picker",
-      "id": "logo",
-      "label": "Logo"
-    },
-    {
-      "type": "link_list",
-      "id": "main_menu",
-      "label": "Main menu",
-      "default": "main-menu"
-    }
-  ]
+  "settings": []
 }
 {% endschema %}

@@ -1,13 +1,11 @@
-/* Delta Energy — header section JS
-   On the homepage the header overlays the hero transparently; this scroll
-   listener solidifies it with a blurred background past a small threshold
-   and hides/reveals it based on scroll direction, ported from the Variant F
-   mock's "solid once scrolled, hides on the way down" header behavior. */
+/* Shared header: solidifies on scroll and hides/reveals with scroll direction. */
 
 ;(function () {
+  var release = null
   function initStickyHeader () {
+    if (release) release()
     var header = document.getElementById('SiteHeader')
-    if (!header || !document.body.classList.contains('template-index')) return
+    if (!header) return
 
     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     var lastY = window.scrollY
@@ -31,8 +29,18 @@
     }
 
     window.addEventListener('scroll', schedule, { passive: true })
+    release = function () { window.removeEventListener('scroll', schedule) }
     update()
   }
 
   document.addEventListener('DOMContentLoaded', initStickyHeader)
+  document.addEventListener('shopify:section:load', function (e) {
+    if (e.target.querySelector('#SiteHeader')) initStickyHeader()
+  })
+  document.addEventListener('mobile-nav:open', function () {
+    document.querySelectorAll('[data-mobile-nav-toggle]').forEach(function (button) { button.setAttribute('aria-expanded', 'true') })
+  })
+  document.addEventListener('mobile-nav:close', function () {
+    document.querySelectorAll('[data-mobile-nav-toggle]').forEach(function (button) { button.setAttribute('aria-expanded', 'false') })
+  })
 })()

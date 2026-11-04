@@ -10,12 +10,14 @@
     noot: { label: 'Nootropics', yes: [0, 2, 3, 4] }
   }
 
-  document.addEventListener('DOMContentLoaded', function () {
-    var tabs = document.querySelectorAll('.mtab')
-    var tabRow = document.querySelector('.mtabs')
-    var colHead = document.getElementById('mColH')
-    var cells = document.querySelectorAll('.mcell')
-    if (!tabs.length || !colHead) return
+  window.DE = window.DE || {}
+  window.DE.initComparison = function (root) {
+    var tabs = root.querySelectorAll('.mtab')
+    var tabRow = root.querySelector('.mtabs')
+    var colHead = root.querySelector('#mColH')
+    var cells = root.querySelectorAll('.mcell')
+    var listeners = []
+    if (!tabs.length || !colHead) return function () {}
 
     function setComparison (key) {
       tabs.forEach(function (tab) { tab.setAttribute('aria-selected', String(tab.dataset.comp === key)) })
@@ -37,15 +39,21 @@
       if (activeTab && tabRow && tabRow.scrollWidth > tabRow.clientWidth) {
         tabRow.scrollTo({
           left: Math.max(0, activeTab.offsetLeft - tabRow.clientWidth / 2 + activeTab.offsetWidth / 2),
-          behavior: 'smooth'
+          behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
         })
       }
     }
 
     tabs.forEach(function (tab) {
-      tab.addEventListener('click', function () { setComparison(tab.dataset.comp) })
+      var listener = function () { setComparison(tab.dataset.comp) }
+      tab.addEventListener('click', listener)
+      listeners.push(function () { tab.removeEventListener('click', listener) })
     })
 
     setComparison('sugary')
+    return function () { listeners.forEach(function (remove) { remove() }) }
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    if (!document.body.classList.contains('de-pdp-page')) window.DE.initComparison(document)
   })
 })()

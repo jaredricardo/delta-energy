@@ -1,0 +1,28 @@
+body.de-pdp-page{--pfloat:.5}
+@supports (transform:scale(calc(100vw / 1920px))){body.de-pdp-page{--s:calc(100vw / 1920px)}}
+body.de-pdp-page .de-pdp-desktop{display:none}
+body.de-pdp-page .de-pdp-mobile{position:relative;overflow:clip}
+body.de-pdp-page .sec{position:absolute;left:0;width:1920px}
+body.de-pdp-page .de-pdp-comp{position:relative;width:1920px;height:var(--pdp-height);transform:scale(var(--s));transform-origin:0 0}
+body.de-pdp-page .de-pdp-desktop{height:calc(var(--pdp-height) * var(--s));position:relative;overflow:clip}
+body.de-pdp-page [data-pdp-section="product-reviews"] .de-pdp-desktop{--pdp-height:calc(1108px + var(--rvx, 0px)) !important}
+body.de-pdp-page [data-pdp-section="product-reviews"]{transition:--rvx .9s var(--ease),--rvxm .9s var(--ease)}
+body.de-pdp-page #shop .shipbar{left:1038px !important}
+body.de-pdp-page #difference [data-fx="table"]{translate:0 6px}
+body.de-pdp-page #faq .faq-bg,body.de-pdp-page #faq .fruit{display:none}
+body.de-pdp-page #faq .eb{background:var(--tile) !important}
+body.de-pdp-page #faq .qcol{top:100px !important}
+body.de-pdp-page .ms-faq .mbg,body.de-pdp-page .ms-faq .mgrain,body.de-pdp-page .ms-faq .fruit{display:none}
+body.de-pdp-page .mqbtn[data-mqty="-1"]{left:calc(18 * var(--u)) !important}
+body.de-pdp-page .mqbtn[data-mqty="1"]{left:calc(89 * var(--u)) !important}
+body.de-pdp-page .mqty{left:calc(58 * var(--u))}
+body.de-pdp-page .drw{z-index:110}
+body.de-pdp-page .mdock{z-index:80}
+body.de-pdp-page .de-pdp-demo-message{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);z-index:120;padding:14px 22px;background:var(--navy);color:white;border-radius:12px;max-width:90vw;font-size:14px;box-shadow:0 5px 20px #0003}
+@keyframes canbob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-8px) rotate(1deg)}}
+@keyframes mcanbob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(calc(-6 * var(--u))) rotate(1.2deg)}}
+@media (min-width:1100px){body.de-pdp-page .de-pdp-desktop{display:block}body.de-pdp-page .de-pdp-mobile{display:none}}
+@media (prefers-reduced-motion:reduce){
+  body.de-pdp-page .fx-lines .ln>span,body.de-pdp-page .fx-open,body.de-pdp-page .fx-draw{transform:none !important;opacity:1 !important}
+  body.de-pdp-page *{scroll-behavior:auto;transition:none !important}
+}

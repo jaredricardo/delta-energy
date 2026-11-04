@@ -92,7 +92,9 @@
     gl.attachShader(pr, vs); gl.attachShader(pr, fs); gl.linkProgram(pr)
     if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null
     gl.useProgram(pr)
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer())
+    var buffer = gl.createBuffer()
+    var textures = []
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer)
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW)
     var ap = gl.getAttribLocation(pr, 'p')
     gl.enableVertexAttribArray(ap)
@@ -100,7 +102,9 @@
     function U (n) { return gl.getUniformLocation(pr, n) }
     function tex (unit, upload, min, mag) {
       gl.activeTexture(gl.TEXTURE0 + unit)
-      gl.bindTexture(gl.TEXTURE_2D, gl.createTexture())
+      var texture = gl.createTexture()
+      textures.push(texture)
+      gl.bindTexture(gl.TEXTURE_2D, texture)
       upload()
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE)
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
@@ -166,6 +170,14 @@
         }
         if (!raf) { prev = performance.now(); raf = requestAnimationFrame(frame) }
       },
+      destroy: function () {
+        cancelAnimationFrame(raf)
+        textures.forEach(function (texture) { gl.deleteTexture(texture) })
+        gl.deleteBuffer(buffer)
+        gl.deleteProgram(pr)
+        gl.deleteShader(vs)
+        gl.deleteShader(fs)
+      },
       resize: function () {
         var d = Math.min(2, window.devicePixelRatio || 1)
         var sc = cfg.scale()
@@ -181,15 +193,32 @@
     var src = cfg.tex, key = src.join('|')
     if (!texCache[key]) texCache[key] = Promise.all(src.map(loadImg))
     texCache[key].then(function (ims) {
+      if (cfg.signal && cfg.signal.aborted) return
       var g = null
       try { g = makeCanGL(cfg, ims[0], ims[1]) } catch (e) { console.warn(e) }
-      if (!g) return
+      if (!g) {
+        console.warn('Can animation unavailable; using static product artwork.')
+        done(null)
+        return
+      }
       done(g)
       g.resize()
       cfg.host.classList.add('gl')
-      cfg.cv.addEventListener('webglcontextlost', function () { done(null); cfg.host.classList.remove('gl') })
-      window.addEventListener('resize', function () { g.resize() })
-    }).catch(function () {})
+      var contextLost = function () { done(null); cfg.host.classList.remove('gl') }
+      var resize = function () { g.resize() }
+      var destroy = g.destroy
+      g.destroy = function () {
+        cfg.cv.removeEventListener('webglcontextlost', contextLost)
+        window.removeEventListener('resize', resize)
+        cfg.host.classList.remove('gl')
+        destroy()
+      }
+      cfg.cv.addEventListener('webglcontextlost', contextLost)
+      window.addEventListener('resize', resize)
+    }).catch(function (error) {
+      console.warn('Could not load can animation textures; using static product artwork.', src, error)
+      done(null)
+    })
   }
 
   function whenNear (el, fn) {
