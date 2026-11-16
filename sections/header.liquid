@@ -4,16 +4,14 @@
 <header class="de-header" id="SiteHeader" data-section-id="{{ section.id }}" data-section-type="header">
   <div class="de-header__bar">
     <nav class="de-header__nav" aria-label="Main menu">
-      <a href="{{ routes.root_url }}pages/cherry-limeade">Shop Cherry Limeade</a>
-      <a href="{{ routes.root_url }}pages/pineapple-mango">Shop Pineapple Mango</a>
+      <a href="{{ all_products['delta-energy-drink-cherry-limeade'].url | default: '/products/delta-energy-drink-cherry-limeade' }}">Shop Cherry Limeade</a>
+      <a href="{{ all_products['delta-energy-drink-pineapple-mango'].url | default: '/products/delta-energy-drink-pineapple-mango' }}">Shop Pineapple Mango</a>
     </nav>
     <button type="button" class="de-header__burger" data-mobile-nav-toggle aria-haspopup="dialog" aria-controls="MobileNav" aria-expanded="false" aria-label="Open menu">
       <svg viewBox="0 0 15 7" width="15" height="7" aria-hidden="true"><path d="M0 .75h15M0 6h15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
     </button>
     <a href="{{ routes.root_url }}" class="de-header__logo" aria-label="Delta Energy — home">
-      <img class="de-header__desktop-logo" src="{{ 'logo.png' | asset_url }}" alt="Delta" width="164" height="56" loading="eager">
-      <span class="de-header__energy">ENERGY</span>
-      <img class="de-header__mobile-logo" src="{{ 'logo_eye.svg' | asset_url }}" alt="Delta Energy" width="59" height="52" loading="eager">
+      <img src="{{ 'delta-eye-logo.svg' | asset_url }}" alt="Delta Energy" width="101" height="88" loading="eager">
     </a>
     <button type="button" class="de-header__cart-btn" data-cart-toggle aria-haspopup="dialog" aria-controls="CartDrawer" aria-label="Open cart">
       <span class="de-header__cart-label">Cart</span>

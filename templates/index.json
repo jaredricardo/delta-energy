@@ -3,11 +3,11 @@
     "hero": { "type": "home-hero" },
     "what": { "type": "home-what" },
     "ingredients": { "type": "home-ingredients" },
-    "photo": { "type": "home-photo" },
-    "shop": { "type": "home-shop" },
+    "shop": { "type": "product-buybox", "settings": { "products": ["delta-energy-drink-cherry-limeade", "delta-energy-drink-pineapple-mango"], "show_details": false, "enable_sticky_dock": false } },
     "marquee": { "type": "home-marquee" },
     "difference": { "type": "home-difference" },
+    "photo": { "type": "home-photo" },
     "faq": { "type": "home-faq" }
   },
-  "order": ["hero", "what", "ingredients", "photo", "shop", "marquee", "difference", "faq"]
+  "order": ["hero", "what", "ingredients", "shop", "marquee", "difference", "photo", "faq"]
 }

@@ -2,12 +2,13 @@
 {{ 'section-home-photo.css' | asset_url | stylesheet_tag }}
 
 {%- comment -%}
-  Pulled from the mock's lifestyle photo layer (#photo / #mphoto), originally
-  a full-bleed image the comparison-table section scrolled over.
+  Pulled from the mock's lifestyle photo layer (#photo / #mphoto). Sits
+  directly after the comparison section; on desktop it tucks 141px under the
+  bottom of the comparison table, as in the mock.
 {%- endcomment -%}
 
 <div class="de-home-section__desktop">
-  <div class="de-comp">
+  <div class="de-comp photo-wrap">
     <div class="de-comp__inner photo-comp">
       <section class="sec" aria-label="Lifestyle">
         <div class="abs photo">

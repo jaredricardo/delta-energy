@@ -1,0 +1,39 @@
+{
+  "sections": {
+    "main": {
+      "type": "product-buybox",
+      "settings": {
+        "products": ["delta-energy-drink-cherry-limeade", "delta-energy-drink-pineapple-mango"],
+        "show_details": true,
+        "enable_sticky_dock": true
+      }
+    },
+    "ingredients": {
+      "type": "product-ingredients"
+    },
+    "feel": {
+      "type": "product-feel"
+    },
+    "occasions": {
+      "type": "product-occasions"
+    },
+    "reviews": {
+      "type": "product-reviews"
+    },
+    "comparison": {
+      "type": "product-comparison"
+    },
+    "faq": {
+      "type": "product-faq"
+    }
+  },
+  "order": [
+    "main",
+    "ingredients",
+    "feel",
+    "occasions",
+    "reviews",
+    "comparison",
+    "faq"
+  ]
+}

@@ -112,3 +112,5 @@
 .difference-m-29{top:calc(613*var(--u));--rd:920ms}
 .difference-m-30{--ry:14px;--rd:360ms}
 .difference-comp{height:1000px}
+/* the comparison table overlaps the top of the lifestyle photo that follows it */
+.difference-wrap{z-index:2}

@@ -1,0 +1,26 @@
+{%- comment -%}
+  Outputs a product title with "energy drink" removed (any casing, any position),
+  e.g. "Cherry Limeade ENERGY Drink" -> "Cherry Limeade".
+  Usage: {% render 'buybox-label', product: product %}
+{%- endcomment -%}
+{%- liquid
+  assign source = product.title | default: ''
+  assign needle = 'energy drink'
+  assign parts = source | downcase | split: needle
+  assign label = ''
+  assign pos = 0
+  for part in parts
+    assign chunk = source | slice: pos, part.size
+    assign label = label | append: chunk
+    assign pos = pos | plus: part.size | plus: needle.size
+  endfor
+  assign label = label | split: ' ' | join: ' ' | strip
+  assign last_char = label | slice: -1
+  if last_char == '-' or last_char == '–' or last_char == '—' or last_char == '|' or last_char == ','
+    assign label = label | remove_last: last_char | strip
+  endif
+  if label == blank
+    assign label = source
+  endif
+-%}
+{{- label | escape -}}

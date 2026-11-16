@@ -18,13 +18,16 @@ window.DE = window.DE || {}
   }
 
   function trapFocus (container) {
-    var focusable = container.querySelectorAll('a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])')
-    if (!focusable.length) return
-    var first = focusable[0]
-    var last = focusable[focusable.length - 1]
-
+    /* focusables are looked up on every Tab so re-rendered content (e.g. the cart) stays trapped */
     function handleKeydown (e) {
       if (e.key !== 'Tab') return
+      var focusable = Array.prototype.filter.call(
+        container.querySelectorAll('a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])'),
+        function (el) { return el.getClientRects().length }
+      )
+      if (!focusable.length) return
+      var first = focusable[0]
+      var last = focusable[focusable.length - 1]
       if (e.shiftKey && document.activeElement === first) {
         e.preventDefault()
         last.focus()
@@ -81,8 +84,8 @@ window.DE = window.DE || {}
     }
 
     overlay.addEventListener('click', close)
-    drawer.querySelectorAll('[data-drawer-close]').forEach(function (btn) {
-      btn.addEventListener('click', close)
+    drawer.addEventListener('click', function (e) {
+      if (e.target.closest('[data-drawer-close]')) close()
     })
 
     document.addEventListener('keydown', function (e) {

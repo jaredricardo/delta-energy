@@ -1,9 +1,12 @@
 {
   "sections": {
     "main": {
-      "type": "main-product",
+      "type": "product-buybox",
       "settings": {
-        "flavor": "cherry"
+        "products": ["delta-energy-drink-cherry-limeade", "delta-energy-drink-pineapple-mango"],
+        "default_index": "1",
+        "show_details": true,
+        "enable_sticky_dock": true
       }
     },
     "ingredients": {

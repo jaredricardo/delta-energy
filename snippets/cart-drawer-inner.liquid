@@ -1,0 +1,94 @@
+{%- comment -%}
+  Cart aside contents (header, free-shipping bar, line items, subtotal).
+  Line item image: product metafield `custom.cart_alt_image`, else the variant/product image.
+{%- endcomment -%}
+{%- liquid
+  assign free_shipping_threshold = 5000
+  assign progress = cart.total_price | times: 100 | divided_by: free_shipping_threshold
+  if progress > 100
+    assign progress = 100
+  endif
+-%}
+<div class="de-cart-drawer__head">
+  <span class="de-cart-drawer__count" aria-hidden="true">{{ cart.item_count }}</span>
+  <h2 class="de-cart-drawer__title">Cart<span class="visually-hidden"> ({{ cart.item_count }})</span></h2>
+  <button type="button" class="de-cart-drawer__close" data-drawer-close data-focus-key="close" aria-label="Close cart">
+    {{- 'close-button.svg' | inline_asset_content -}}
+  </button>
+</div>
+
+<div class="de-cart-drawer__ship">
+  <p class="de-cart-drawer__ship-text">
+    {%- if cart.total_price >= free_shipping_threshold -%}
+      You've earned free shipping!
+    {%- else -%}
+      Free shipping on orders over {{ free_shipping_threshold | money_without_trailing_zeros }}
+    {%- endif -%}
+  </p>
+  <div class="de-cart-drawer__bar" role="progressbar" aria-label="Progress toward free shipping" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ progress }}">
+    <span style="width:{{ progress }}%"></span>
+  </div>
+</div>
+
+<div class="de-cart-drawer__body" data-cart-body>
+  {%- if cart.item_count == 0 -%}
+    <div class="de-cart-drawer__empty">
+      <p>Your cart is empty.</p>
+      <a href="{{ routes.root_url }}" class="de-cart-drawer__checkout">Continue shopping</a>
+    </div>
+  {%- else -%}
+    <ul class="de-cart-drawer__items" role="list">
+      {%- for item in cart.items -%}
+        {%- liquid
+          assign line_image = item.product.metafields.custom.cart_alt_image.value | default: item.image
+          assign minus_qty = item.quantity | minus: 1
+          assign plus_qty = item.quantity | plus: 1
+        -%}
+        <li class="de-cart-drawer__item">
+          <a href="{{ item.url }}" class="de-cart-drawer__item-image" tabindex="-1" aria-hidden="true">
+            {%- if line_image != blank -%}
+              {{ line_image | image_url: width: 234 | image_tag: loading: 'lazy', alt: '', sizes: '78px', widths: '78, 156, 234' }}
+            {%- endif -%}
+          </a>
+          <div class="de-cart-drawer__item-main">
+            <div class="de-cart-drawer__item-top">
+              <div class="de-cart-drawer__item-text">
+                <a href="{{ item.url }}" class="de-cart-drawer__item-title">{{ item.product.title | escape }}</a>
+                {%- unless item.product.has_only_default_variant -%}
+                  <p class="de-cart-drawer__item-variant">{{ item.variant.title | escape }}</p>
+                {%- endunless -%}
+                {%- if item.selling_plan_allocation -%}
+                  <p class="de-cart-drawer__item-variant">{{ item.selling_plan_allocation.selling_plan.name | escape }}</p>
+                {%- endif -%}
+              </div>
+              <span class="de-cart-drawer__item-price">{{ item.final_line_price | money }}</span>
+            </div>
+            <div class="de-cart-drawer__item-bottom">
+              <div class="de-cart-drawer__qty" role="group" aria-label="Quantity for {{ item.product.title | escape }}">
+                <a href="{{ routes.cart_change_url }}?line={{ forloop.index }}&amp;quantity={{ minus_qty }}" class="de-cart-drawer__qty-btn" data-cart-line="{{ forloop.index }}" data-cart-qty="{{ minus_qty }}" data-focus-key="minus-{{ item.key }}" role="button" aria-label="Decrease quantity">-</a>
+                <span class="de-cart-drawer__qty-n" aria-live="polite">{{ item.quantity }}</span>
+                <a href="{{ routes.cart_change_url }}?line={{ forloop.index }}&amp;quantity={{ plus_qty }}" class="de-cart-drawer__qty-btn" data-cart-line="{{ forloop.index }}" data-cart-qty="{{ plus_qty }}" data-focus-key="plus-{{ item.key }}" role="button" aria-label="Increase quantity">+</a>
+              </div>
+              <a href="{{ item.url_to_remove }}" class="de-cart-drawer__remove" data-cart-line="{{ forloop.index }}" data-cart-qty="0" role="button" aria-label="Remove {{ item.product.title | escape }} from cart">
+                {{- 'trash-button.svg' | inline_asset_content -}}
+              </a>
+            </div>
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+</div>
+
+{%- if cart.item_count > 0 -%}
+  <div class="de-cart-drawer__foot">
+    <div class="de-cart-drawer__subtotal">
+      <span>Subtotal:</span>
+      <span class="de-cart-drawer__subtotal-price">{{ cart.total_price | money }}</span>
+    </div>
+    <p class="de-cart-drawer__note">Shipping, taxes, and discount codes calculated at checkout</p>
+    <form action="{{ routes.cart_url }}" method="post">
+      <button type="submit" name="checkout" class="de-cart-drawer__checkout">Checkout</button>
+    </form>
+  </div>
+{%- endif -%}
