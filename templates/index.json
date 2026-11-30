@@ -1,13 +1,62 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
-    "hero": { "type": "home-hero" },
-    "what": { "type": "home-what" },
-    "ingredients": { "type": "home-ingredients" },
-    "shop": { "type": "product-buybox", "settings": { "products": ["delta-energy-drink-cherry-limeade", "delta-energy-drink-pineapple-mango"], "show_details": false, "enable_sticky_dock": false } },
-    "marquee": { "type": "home-marquee" },
-    "difference": { "type": "home-difference" },
-    "photo": { "type": "home-photo" },
-    "faq": { "type": "home-faq" }
+    "hero": {
+      "type": "home-hero",
+      "settings": {}
+    },
+    "what": {
+      "type": "home-what",
+      "settings": {}
+    },
+    "ingredients": {
+      "type": "home-ingredients",
+      "settings": {}
+    },
+    "shop": {
+      "type": "product-buybox",
+      "settings": {
+        "products": [
+          "delta-energy-drink-cherry-limeade",
+          "delta-energy-drink-pineapple-mango"
+        ],
+        "show_details": false,
+        "enable_sticky_dock": false
+      }
+    },
+    "marquee": {
+      "type": "home-marquee",
+      "settings": {}
+    },
+    "difference": {
+      "type": "home-difference",
+      "settings": {}
+    },
+    "photo": {
+      "type": "home-photo",
+      "settings": {}
+    },
+    "faq": {
+      "type": "home-faq",
+      "settings": {}
+    }
   },
-  "order": ["hero", "what", "ingredients", "shop", "marquee", "difference", "photo", "faq"]
+  "order": [
+    "hero",
+    "what",
+    "ingredients",
+    "shop",
+    "marquee",
+    "difference",
+    "photo",
+    "faq"
+  ]
 }

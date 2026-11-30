@@ -4,63 +4,78 @@
 <footer class="de-footer" data-section-id="{{ section.id }}" data-section-type="footer">
   <div class="de-container de-footer__grid">
     <div class="de-footer__intro">
-      {%- if section.settings.footer_art != blank -%}
-        <img src="{{ section.settings.footer_art | image_url: width: 128 }}" alt="" width="64" height="62" loading="lazy">
-      {%- endif -%}
-      <p class="de-footer__heading">{{ section.settings.heading | default: 'Get good vibes sent to your inbox' }}</p>
+      <a class="de-footer__logo" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }} home">
+        {%- if section.settings.footer_art != blank -%}
+          <img src="{{ section.settings.footer_art | image_url: width: 384 }}" alt="Delta Energy" width="128" height="124" loading="lazy">
+        {%- else -%}
+          <img src="{{ 'ft_art.webp' | asset_url }}" alt="Delta Energy" width="128" height="124" loading="lazy">
+        {%- endif -%}
+      </a>
+      <p class="de-footer__heading">{{ section.settings.heading | default: 'Boost your inbox’ morale' }}</p>
 
       <form class="de-footer__email" action="#" data-footer-email novalidate>
         <label class="visually-hidden" for="FooterEmail">Email address</label>
         <input id="FooterEmail" type="email" placeholder="Enter email" aria-label="Email address" autocomplete="email" required>
         <button type="submit" aria-label="Subscribe">
           <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false">
-            <path d="M2 7h10M8 3l4 4-4 4" fill="none" stroke="#302952" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="m3 3 8 8M4 11h7V4" fill="none" stroke="#302952" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </button>
         <span class="de-footer__email-note" data-footer-email-note>Thanks — you're on the list.</span>
       </form>
     </div>
 
-    <nav class="de-footer__col" aria-label="Info">
-      <span class="de-footer__label">Info</span>
-      <ul>
-        <li><a href="{{ section.settings.what_url | default: '#what' }}">What is Delta Energy?</a></li>
-        <li><a href="{{ section.settings.how_url | default: '#how' }}">How it Works</a></li>
-        <li><a href="{{ section.settings.faq_url | default: '#faq' }}">FAQs</a></li>
-      </ul>
-    </nav>
-
     <nav class="de-footer__col" aria-label="Shop">
       <span class="de-footer__label">Shop</span>
       <ul>
-        <li><a href="{{ section.settings.shop_url | default: '#shop' }}">Shop Cherry Limeade</a></li>
-        <li><a href="{{ section.settings.shop_url | default: '#shop' }}">Shop Pineapple Mango</a></li>
+        <li><a href="{{ section.settings.cherry_url | default: all_products['delta-energy-drink-cherry-limeade'].url | default: '/products/delta-energy-drink-cherry-limeade' }}">{{ section.settings.cherry_title | default: 'Shop Cherry Limeade' | escape }}</a></li>
+        <li><a href="{{ section.settings.pineapple_url | default: all_products['delta-energy-drink-pineapple-mango'].url | default: '/products/delta-energy-drink-pineapple-mango' }}">{{ section.settings.pineapple_title | default: 'Shop Pineapple Mango' | escape }}</a></li>
+      </ul>
+    </nav>
+
+    <nav class="de-footer__col" aria-label="Additional Info">
+      <span class="de-footer__label"><span class="de-footer__desktop-label">Additional </span>Info</span>
+      <ul>
+        <li><a href="{{ section.settings.faq_url | default: '/pages/faq' }}">FAQs</a></li>
+        <li><a href="{{ section.settings.contact_url | default: '/pages/contact' }}">Contact Us</a></li>
+        <li><a href="{{ shop.refund_policy.url | default: '#refund-policy' }}">Refund Policy</a></li>
+        <li><a href="{{ section.settings.store_locator_url | default: '#store-locator' }}">Store Locator</a></li>
       </ul>
     </nav>
 
     <div class="de-footer__col de-footer__social">
       <span class="de-footer__label">Follow Us</span>
       <ul>
-        {%- if section.settings.instagram_url != blank -%}
-          <li><a href="{{ section.settings.instagram_url }}" aria-label="Instagram"><img src="{{ 'soc_instagram.webp' | asset_url }}" alt="" width="42" height="42" loading="lazy"></a></li>
-        {%- endif -%}
-        {%- if section.settings.tiktok_url != blank -%}
-          <li><a href="{{ section.settings.tiktok_url }}" aria-label="TikTok"><img src="{{ 'soc_tiktok.webp' | asset_url }}" alt="" width="42" height="42" loading="lazy"></a></li>
-        {%- endif -%}
-        {%- if section.settings.facebook_url != blank -%}
-          <li><a href="{{ section.settings.facebook_url }}" aria-label="Facebook"><img src="{{ 'soc_facebook.webp' | asset_url }}" alt="" width="42" height="42" loading="lazy"></a></li>
-        {%- endif -%}
-        {%- if section.settings.x_url != blank -%}
-          <li><a href="{{ section.settings.x_url }}" aria-label="X"><img src="{{ 'soc_x.webp' | asset_url }}" alt="" width="42" height="42" loading="lazy"></a></li>
-        {%- endif -%}
+        {%- assign social_names = 'Instagram,TikTok,Facebook,X' | split: ',' -%}
+        {%- for social_name in social_names -%}
+          {%- assign social_key = social_name | downcase -%}
+          {%- assign social_setting = social_key | append: '_url' -%}
+          {%- assign social_asset = social_key | prepend: 'soc_' | append: '.webp' -%}
+          <li>
+            {%- if section.settings[social_setting] != blank -%}
+              <a href="{{ section.settings[social_setting] }}" target="_blank" rel="noopener noreferrer" aria-label="{{ social_name }} (opens in a new tab)">
+                <img src="{{ social_asset | asset_url }}" alt="" width="42" height="42" loading="lazy">
+              </a>
+            {%- else -%}
+              <img src="{{ social_asset | asset_url }}" alt="{{ social_name }}" width="42" height="42" loading="lazy">
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
       </ul>
     </div>
   </div>
 
   <div class="de-container de-footer__legal">
-    <p>Copyright &copy; {{ 'now' | date: '%Y' }} Delta Beverages, Inc.</p>
-    <p>drinkdelta.com</p>
-    <p>GRAS-recognized ingredients, meeting FDA safety standards for consumer use.</p>
+    <p class="de-footer__copyright">
+      <span>Copyright &copy; {{ 'now' | date: '%Y' }} Delta Energy, Inc.</span>
+      <span aria-hidden="true">&bull;</span>
+      <a href="https://drinkdelta.com">drinkdelta.com</a>
+    </p>
+    <nav class="de-footer__policies" aria-label="Policies">
+      <a href="{{ shop.privacy_policy.url }}">Privacy Policy</a>
+      <span aria-hidden="true">&bull;</span>
+      <a href="{{ shop.terms_of_service.url }}">Terms of Service</a>
+    </nav>
   </div>
 </footer>
 
@@ -69,11 +84,15 @@
   "name": "Footer",
   "settings": [
     { "type": "image_picker", "id": "footer_art", "label": "Footer artwork" },
-    { "type": "text", "id": "heading", "label": "Newsletter heading", "default": "Get good vibes sent to your inbox" },
-    { "type": "url", "id": "what_url", "label": "\"What is Delta Energy\" link" },
-    { "type": "url", "id": "how_url", "label": "\"How it works\" link" },
+    { "type": "text", "id": "heading", "label": "Newsletter heading", "default": "Boost your inbox’ morale" },
     { "type": "url", "id": "faq_url", "label": "\"FAQs\" link" },
-    { "type": "url", "id": "shop_url", "label": "Shop link" },
+    { "type": "header", "content": "Shop links" },
+    { "type": "text", "id": "cherry_title", "label": "First shop link title", "default": "Shop Cherry Limeade" },
+    { "type": "url", "id": "cherry_url", "label": "First shop link URL", "info": "Defaults to the Cherry Limeade product when blank." },
+    { "type": "text", "id": "pineapple_title", "label": "Second shop link title", "default": "Shop Pineapple Mango" },
+    { "type": "url", "id": "pineapple_url", "label": "Second shop link URL", "info": "Defaults to the Pineapple Mango product when blank." },
+    { "type": "url", "id": "contact_url", "label": "\"Contact Us\" link" },
+    { "type": "url", "id": "store_locator_url", "label": "\"Store Locator\" link" },
     { "type": "url", "id": "instagram_url", "label": "Instagram URL" },
     { "type": "url", "id": "tiktok_url", "label": "TikTok URL" },
     { "type": "url", "id": "facebook_url", "label": "Facebook URL" },

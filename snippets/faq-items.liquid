@@ -1,0 +1,42 @@
+{%- assign questions = "How much caffeine is in a can of Delta Energy?|How will Delta Energy make me feel?|Does Delta Energy contain 🍃?|Is Delta Energy better than coffee?|Is Delta Energy sugar free?|When should I drink Delta Energy?|How many come in a package?|Can I drink Delta Energy every day?" | split: '|' -%}
+{%- for question in questions limit: count offset: offset -%}
+  {%- assign number = forloop.index | plus: offset -%}
+  {%- capture answer -%}
+    {%- case number -%}
+      {%- when 1 -%}
+        We're a new type of energy drink, but that doesn't mean we're skimping on the caffeine. Every can of Delta Energy contains an industry-leading 200mg of caffeine.
+      {%- when 2 -%}
+        Short answer: It'll help you lock in and loosen up. Long answer: By combining 200mg of caffeine with a nutrient stack containing L-theanine, cognizin, and B vitamins, plus whole-flower terpenes our formula provides a focus-forward experience, helping guide you into our signature flow state.
+      {%- when 3 -%}
+        No.
+      {%- when 4 -%}
+        Delta Energy has twice the caffeine, none of the bitterness, and vitamins and wellness-forward nootropics, making it the natural alternative to your daily cup of joe.
+      {%- when 5 -%}
+        Yes, Delta Energy is sugar free.
+      {%- when 6 -%}
+        Whenever you need to focus. Before a workout. Studying in the library. When you're down 32-3 in the second half in the Championship of the 6th season of your Madden Dynasty League. The list is endless. The only time you shouldn't is right before bed.
+      {%- when 7 -%}
+        Each flavor comes in 4, 12, and 24 packs.
+      {%- when 8 -%}
+        If you want to. Delta Energy is made with all-natural ingredients within dietary guidelines. Just make sure you're not drinking too many other sources of caffeine.
+    {%- endcase -%}
+  {%- endcapture -%}
+  {%- capture answer_id -%}faq-{{ section_id }}-{{ layout }}-{{ number }}{%- endcapture -%}
+  <div class="qa{% if layout != 'page' %} fx-rise{% endif %}{% if number == 4 %} open{% endif %}"{% if layout != 'page' %} data-fx="reveal" style="--ry:24px;--rd:{{ forloop.index0 | times: 70 | plus: 160 }}ms"{% endif %}>
+    <button type="button" class="qa-q" id="{{ answer_id }}-question" aria-expanded="{% if number == 4 %}true{% else %}false{% endif %}" aria-controls="{{ answer_id }}">
+      <span>{{ question }}</span>
+      <span class="qa-ico" aria-hidden="true">
+        {%- if layout == 'page' -%}
+          <span></span>
+        {%- elsif layout contains 'product' -%}
+          <svg viewBox="0 0 24 24"><circle class="qc" cx="12" cy="12" r="12" fill="#C3DF80"/><path d="M15.4 12.2H9" stroke="#302C4B" stroke-width="1.5" stroke-linecap="round"/><path class="qv" d="M12.2 9V15.4" stroke="#302C4B" stroke-width="1.5" stroke-linecap="round"/></svg>
+        {%- else -%}
+          <svg width="10" height="10" viewBox="0 0 10 10"><path class="v" d="M5 1v8" stroke="#302C4B" stroke-width="1.5" stroke-linecap="round"/><path d="M1 5h8" stroke="#302C4B" stroke-width="1.5" stroke-linecap="round"/></svg>
+        {%- endif -%}
+      </span>
+    </button>
+    <div class="qa-a" id="{{ answer_id }}" role="region" aria-labelledby="{{ answer_id }}-question">
+      <div><p>{{ answer }}</p></div>
+    </div>
+  </div>
+{%- endfor -%}

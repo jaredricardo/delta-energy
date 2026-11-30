@@ -13,7 +13,7 @@
 .de-header__cart-btn{position:absolute;left:calc(340 * var(--header-u));top:calc(29 * var(--header-u));display:flex;align-items:center;color:var(--de-purple-2)}
 .de-header__cart-btn::before{content:"";position:absolute;inset:-12px -8px -12px -10px}
 .de-header__cart-btn svg{width:calc(14.63 * var(--header-u));height:calc(18.81 * var(--header-u))}
-.de-header__cart-count{display:grid;place-items:center;width:calc(19.06 * var(--header-u));height:calc(19.06 * var(--header-u));border-radius:50%;background:var(--de-purple-2);color:#fff;font-size:calc(10 * var(--header-u));font-weight:700}
+.de-header__cart-count{position:relative;display:grid;place-items:center;margin-left:calc(-5 * var(--header-u));transform:translateY(calc(-4 * var(--header-u)));width:calc(19.06 * var(--header-u));height:calc(19.06 * var(--header-u));border-radius:50%;background:var(--de-purple-2);color:#fff;font-size:calc(10 * var(--header-u));font-weight:700}
 .template-index .de-header{position:fixed;width:100%;background:transparent;box-shadow:none}
 .de-header.is-solid{background:rgb(253 253 252 / .86);box-shadow:0 1px 0 var(--de-hairline);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
 .de-header.is-hidden{transform:translateY(-102%)}
@@ -29,6 +29,6 @@
   .de-header__cart-btn{left:calc(1748 * var(--header-s));top:calc(51 * var(--header-s));gap:calc(12 * var(--header-s))}
   .de-header__cart-label{display:block;font-size:calc(18 * var(--header-s));line-height:calc(25 * var(--header-s));letter-spacing:calc(-.54 * var(--header-s));font-weight:700}
   .de-header__cart-btn svg{width:calc(19.81 * var(--header-s));height:calc(25.47 * var(--header-s))}
-  .de-header__cart-count{width:calc(26 * var(--header-s));height:calc(26 * var(--header-s));font-size:calc(14 * var(--header-s))}
+  .de-header__cart-count{margin-left:calc(-18 * var(--header-s));transform:translateY(calc(-5 * var(--header-s)));width:calc(26 * var(--header-s));height:calc(26 * var(--header-s));font-size:calc(14 * var(--header-s))}
 }
 @media (prefers-reduced-motion:reduce){.de-header{transition:none}}

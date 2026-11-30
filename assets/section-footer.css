@@ -1,63 +1,76 @@
 /* Delta Energy — footer section styles */
-.de-footer{background:var(--de-footer);color:var(--de-white);padding:48px 0 24px}
-
-.de-footer__grid{
-  display:grid;gap:40px;
-  grid-template-columns:1fr;
-}
-.de-footer__intro img{margin-bottom:20px}
+.de-footer{background:var(--de-footer);color:var(--de-white);padding:24px 0 16px}
+.de-footer .de-container{padding-inline:16px}
+.de-footer__grid{display:grid;grid-template-columns:minmax(0,1fr);gap:40px}
+.de-footer__logo{display:block;width:91px;margin-bottom:40px}
+.de-footer__logo img{display:block;width:100%;height:auto}
 .de-footer__heading{
-  font-family:var(--de-font-display);font-weight:700;font-size:22px;line-height:1.2;letter-spacing:-.44px;
-  color:var(--de-white);margin:0 0 20px;
+  margin:0 0 24px;color:var(--de-white);
+  font:700 22px/1.2 var(--de-font-display);letter-spacing:-.66px;
 }
-
-.de-footer__email{position:relative;max-width:358px}
+.de-footer__email{position:relative;width:100%;max-width:425px}
 .de-footer__email input{
-  width:100%;height:56px;box-sizing:border-box;border:1px solid transparent;border-radius:var(--de-radius-pill);
-  background:rgb(255 255 255 / .1);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
-  padding:0 60px 0 25px;font-family:var(--de-font-display);font-weight:500;font-size:16px;color:var(--de-white);
+  width:100%;height:56px;border:1px solid transparent;border-radius:var(--de-radius-pill);
+  background:rgb(255 255 255 / .1);padding:0 64px 0 24px;
+  font:500 14px/1.5 var(--de-font-display);color:var(--de-white);
   transition:border-color .3s ease,background .3s ease;
 }
 .de-footer__email input::placeholder{color:var(--de-white);opacity:1}
-.de-footer__email input:focus{border-color:rgb(195 223 128 / .9);background:rgb(255 255 255 / .14)}
+.de-footer__email input:focus{border-color:var(--de-lime);background:rgb(255 255 255 / .14)}
 .de-footer__email button{
-  position:absolute;top:8px;right:8px;width:40px;height:40px;border-radius:50%;background:var(--de-white);
-  display:grid;place-items:center;transition:transform .35s var(--de-spring);
+  position:absolute;top:8px;right:8px;width:40px;height:40px;
+  border-radius:50%;background:var(--de-white);display:grid;place-items:center;
+  transition:transform .35s var(--de-spring);
 }
 .de-footer__email button:active{transform:scale(.9)}
-.de-footer__email-note{
-  display:block;margin-top:10px;font-size:12px;color:var(--de-lime);opacity:0;transition:opacity .3s ease;
-}
-.de-footer__email.is-sent .de-footer__email-note{opacity:1}
-
+.de-footer__email-note{display:none;margin-top:10px;font-size:12px;color:var(--de-lime)}
+.de-footer__email.is-sent .de-footer__email-note{display:block}
 .de-footer__label{
-  display:block;margin-bottom:16px;font-family:var(--de-font-mono);font-size:12px;letter-spacing:-.24px;
+  display:block;margin-bottom:24px;
+  font:400 12px/1.2 var(--de-font-mono);letter-spacing:-.24px;
   text-transform:uppercase;color:rgb(255 255 255 / .5);
 }
-.de-footer__col ul{display:flex;flex-direction:column;gap:12px}
+.de-footer__desktop-label{display:none}
+.de-footer__col ul{display:flex;flex-direction:column;gap:8px}
 .de-footer__col a{
-  font-weight:500;font-size:16px;letter-spacing:-.4px;color:var(--de-white);
+  font:500 16px/1.4 var(--de-font-display);letter-spacing:-.64px;color:var(--de-white);
   background:linear-gradient(var(--de-lime),var(--de-lime)) 0 100%/0 2px no-repeat;
   transition:background-size .35s var(--de-ease);
 }
 .de-footer__col a:hover{background-size:100% 2px}
-
-.de-footer__social ul{flex-direction:row;gap:12px}
-.de-footer__social img{width:42px;height:42px;border-radius:50%;transition:transform .35s var(--de-spring)}
+.de-footer__social ul{flex-direction:row;flex-wrap:nowrap;gap:24px}
+.de-footer__social li{flex:0 0 42px;width:42px;height:42px}
+.de-footer__social a{display:block;width:42px;height:42px;border-radius:50%}
+.de-footer__social img{display:block;width:42px;height:42px;max-width:none;aspect-ratio:1;object-fit:cover;border-radius:50%;transition:transform .35s var(--de-spring)}
 .de-footer__social a:active img{transform:translateY(-4px)}
-
-.de-footer__legal{
-  margin-top:40px;padding-top:20px;border-top:1px solid rgb(255 255 255 / .15);
-  display:flex;flex-direction:column;gap:6px;
+.de-footer__legal{display:flex;flex-direction:column;gap:12px;margin-top:40px}
+.de-footer__legal p,.de-footer__legal a,.de-footer__legal span{
+  margin:0;font:500 12px/1.4 var(--de-font-display);
+  letter-spacing:-.24px;color:rgb(255 255 255 / .85);
 }
-.de-footer__legal p{
-  margin:0;font-size:12px;letter-spacing:-.24px;color:rgb(255 255 255 / .85);
-}
-
-@media (min-width:1100px){
-  .de-footer{padding:80px 0 32px}
-  .de-footer__grid{grid-template-columns:425px 1fr 1fr 1fr}
-  .de-footer__heading{font-size:26px;letter-spacing:-.52px}
+.de-footer__copyright{display:flex;align-items:center;flex-wrap:wrap;column-gap:16px;row-gap:6px}
+.de-footer__copyright a{text-decoration:underline}
+.de-footer__policies{display:flex;align-items:center;gap:16px;order:-1}
+.de-footer__policies a:hover{text-decoration:underline}
+@media(min-width:1100px){
+  .de-footer{padding:64px 0 32px}
+  .de-footer .de-container{padding-inline:80px}
+  .de-footer__grid{grid-template-columns:minmax(0,2.9fr) repeat(2,minmax(0,1fr)) max-content;gap:40px}
+  .de-footer__logo{width:128px;margin-bottom:24px}
+  .de-footer__heading{margin-bottom:36px;font-size:26px;letter-spacing:-.78px}
+  .de-footer__email input{height:72px;padding-left:36px;padding-right:80px;font-size:16px}
+  .de-footer__email button{top:10px;right:10px;width:52px;height:52px}
+  .de-footer__col{padding-top:76px}
+  .de-footer__label{margin-bottom:40px;font-size:14px}
+  .de-footer__desktop-label{display:inline}
+  .de-footer__col ul{gap:16px}
   .de-footer__col a{font-size:18px}
-  .de-footer__legal{flex-direction:row;justify-content:space-between;margin-top:64px}
+  .de-footer__social ul{gap:24px}
+  .de-footer__legal{flex-direction:row;align-items:center;justify-content:space-between;margin-top:96px;gap:24px}
+  .de-footer__legal p,.de-footer__legal a,.de-footer__legal span{font-size:14px}
+  .de-footer__policies{order:0;gap:24px;margin-left:auto}
+}
+@media(min-width:1100px) and (max-width:1399px){
+  .de-footer__grid{grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr)) auto;gap:28px}
+  .de-footer__social ul{gap:14px}
 }

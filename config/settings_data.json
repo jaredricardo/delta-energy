@@ -1,5 +1,39 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
-  "current": "Default",
+  "current": {
+    "sections": {
+      "header": {
+        "type": "header",
+        "settings": {}
+      },
+      "footer": {
+        "type": "footer",
+        "settings": {
+          "heading": "Get good vibes sent to your inbox",
+          "faq_url": "shopify://pages/frequently-asked-questions",
+          "cherry_title": "Shop Cherry Limeade",
+          "cherry_url": "shopify://products/delta-energy-drink-cherry-limeade",
+          "pineapple_title": "Shop Pineapple Mango",
+          "pineapple_url": "shopify://products/delta-energy-drink-pineapple-mango",
+          "contact_url": "",
+          "store_locator_url": "",
+          "instagram_url": "https://www.instagram.com/delta.seltzer/",
+          "tiktok_url": "https://www.tiktok.com/@drinkdeltaofficial",
+          "facebook_url": "https://www.facebook.com/drinkdelta",
+          "x_url": "https://x.com/drinkdelta"
+        }
+      }
+    },
+    "content_for_index": []
+  },
   "presets": {
     "Default": {
       "favicon": null

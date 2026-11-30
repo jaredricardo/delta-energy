@@ -1,31 +1,49 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
       "type": "product-buybox",
       "settings": {
-        "products": ["delta-energy-drink-cherry-limeade", "delta-energy-drink-pineapple-mango"],
+        "products": [
+          "delta-energy-drink-cherry-limeade",
+          "delta-energy-drink-pineapple-mango"
+        ],
         "default_index": "2",
         "show_details": true,
         "enable_sticky_dock": true
       }
     },
     "ingredients": {
-      "type": "product-ingredients"
+      "type": "product-ingredients",
+      "settings": {}
     },
     "feel": {
-      "type": "product-feel"
+      "type": "product-feel",
+      "settings": {}
     },
     "occasions": {
-      "type": "product-occasions"
+      "type": "product-occasions",
+      "settings": {}
     },
     "reviews": {
-      "type": "product-reviews"
+      "type": "product-reviews",
+      "settings": {}
     },
     "comparison": {
-      "type": "product-comparison"
+      "type": "product-comparison",
+      "settings": {}
     },
     "faq": {
-      "type": "product-faq"
+      "type": "product-faq",
+      "settings": {}
     }
   },
   "order": [

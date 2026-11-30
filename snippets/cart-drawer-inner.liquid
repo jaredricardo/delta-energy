@@ -1,6 +1,7 @@
 {%- comment -%}
   Cart aside contents (header, free-shipping bar, line items, subtotal).
-  Line item image: product metafield `custom.cart_alt_image`, else the variant/product image.
+  Line item image: the flavor swapper's `custom.can_variant_swapper_image`,
+  else the variant/product image.
 {%- endcomment -%}
 {%- liquid
   assign free_shipping_threshold = 5000
@@ -40,7 +41,7 @@
     <ul class="de-cart-drawer__items" role="list">
       {%- for item in cart.items -%}
         {%- liquid
-          assign line_image = item.product.metafields.custom.cart_alt_image.value | default: item.image
+          assign line_image = item.product.metafields.custom.can_variant_swapper_image.value | default: item.image
           assign minus_qty = item.quantity | minus: 1
           assign plus_qty = item.quantity | plus: 1
         -%}

@@ -1,0 +1,38 @@
+{{ 'page-faq.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'section-home-faq.js' | asset_url }}" defer="defer"></script>
+
+<section class="faq-page" aria-labelledby="faq-page-title">
+  <div class="faq-page__fruit faq-page__fruit--lime" aria-hidden="true">
+    <img src="{{ 'faq_lime.webp' | asset_url }}" alt="" width="674" height="752" loading="lazy">
+  </div>
+  <div class="faq-page__fruit faq-page__fruit--mango" aria-hidden="true">
+    <img src="{{ 'faq_mango.webp' | asset_url }}" alt="" width="613" height="484" loading="lazy">
+  </div>
+  <div class="faq-page__fruit faq-page__fruit--cherry" aria-hidden="true">
+    <img src="{{ 'faq_cherry.webp' | asset_url }}" alt="" width="487" height="528" loading="lazy">
+  </div>
+
+  <div class="faq-page__content">
+    <h1 id="faq-page-title" class="faq-page__title">Frequently asked<br>questions</h1>
+    <div class="faq-page__grid">
+      <div class="faq-page__column">
+        {% render 'faq-items', section_id: section.id, layout: 'page', offset: 0, count: 4 %}
+      </div>
+      <div class="faq-page__column">
+        {% render 'faq-items', section_id: section.id, layout: 'page', offset: 4, count: 4 %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "FAQ page",
+  "settings": [],
+  "presets": [
+    {
+      "name": "FAQ page"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,104 @@
+{{ 'page-contact.css' | asset_url | stylesheet_tag }}
+{%- assign form_id = 'ContactForm-' | append: section.id -%}
+
+<section class="contact-page" aria-labelledby="ContactTitle-{{ section.id }}">
+  <div class="contact-page__content">
+    <div class="contact-page__intro">
+      <h1 id="ContactTitle-{{ section.id }}">
+        <span class="contact-page__desktop-title">Let’s get in<br>touch</span>
+        <span class="contact-page__mobile-title">Contact us</span>
+      </h1>
+      <p>{{ section.settings.description | escape }}</p>
+      <ul class="contact-page__details">
+        {%- if section.settings.email != blank -%}
+          <li>
+            <img src="{{ 'g_ic_mail.svg' | asset_url }}" alt="" width="42" height="42">
+            <a href="mailto:{{ section.settings.email | escape }}">{{ section.settings.email | escape }}</a>
+          </li>
+        {%- endif -%}
+        {%- if section.settings.phone != blank -%}
+          <li>
+            <img src="{{ 'g_ic_phone.svg' | asset_url }}" alt="" width="42" height="42">
+            <a href="tel:{{ section.settings.phone | remove: ' ' | remove: '(' | remove: ')' | remove: '-' | escape }}">{{ section.settings.phone | escape }}</a>
+          </li>
+        {%- endif -%}
+      </ul>
+    </div>
+
+    <div class="contact-page__panel">
+      <h2>Send us a message:</h2>
+      {% form 'contact', id: form_id, class: 'contact-page__form' %}
+        {%- if form.posted_successfully? -%}
+          <p class="contact-page__success" role="status" tabindex="-1">Thanks for reaching out! Our team will be in touch soon.</p>
+        {%- endif -%}
+        {%- if form.errors -%}
+          <div class="contact-page__errors" role="alert" tabindex="-1">
+            {{ form.errors | default_errors }}
+          </div>
+        {%- endif -%}
+        <div class="contact-page__fields">
+          <div>
+            <label class="visually-hidden" for="{{ form_id }}-first-name">First name</label>
+            <input id="{{ form_id }}-first-name" name="contact[First name]" type="text" autocomplete="given-name" placeholder="First name" value="{{ form['First name'] | escape }}" required>
+          </div>
+          <div>
+            <label class="visually-hidden" for="{{ form_id }}-last-name">Last name</label>
+            <input id="{{ form_id }}-last-name" name="contact[Last name]" type="text" autocomplete="family-name" placeholder="Last name" value="{{ form['Last name'] | escape }}" required>
+          </div>
+          <div>
+            <label class="visually-hidden" for="{{ form_id }}-email">Email address</label>
+            <input id="{{ form_id }}-email" name="contact[email]" type="email" autocomplete="email" placeholder="Email address" value="{{ form.email | default: customer.email | escape }}" required{% if form.errors contains 'email' %} aria-invalid="true"{% endif %}>
+          </div>
+          <div class="contact-page__select">
+            <label class="visually-hidden" for="{{ form_id }}-reason">Reason for contacting</label>
+            <select id="{{ form_id }}-reason" name="contact[Reason]" required>
+              <option value="" disabled{% if form.Reason == blank %} selected{% endif %}>Reason for contacting</option>
+              {%- assign reasons = 'Order support,Product question,Wholesale and partnerships,Other' | split: ',' -%}
+              {%- for reason in reasons -%}
+                <option value="{{ reason | escape }}"{% if form.Reason == reason %} selected{% endif %}>{{ reason }}</option>
+              {%- endfor -%}
+            </select>
+            <svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+          </div>
+          <div class="contact-page__message">
+            <label class="visually-hidden" for="{{ form_id }}-message">Message</label>
+            <textarea id="{{ form_id }}-message" name="contact[body]" placeholder="Message" rows="4" required>{{ form.body | escape }}</textarea>
+          </div>
+        </div>
+        <button class="contact-page__submit" type="submit">Submit</button>
+      {% endform %}
+    </div>
+  </div>
+
+  <picture class="contact-page__image">
+    <source media="(max-width: 767px)" srcset="{{ 'g_m_ct_golfer.webp' | asset_url }}">
+    <img src="{{ 'g_ct_golfer.webp' | asset_url }}" alt="Golfer holding a can of Delta Energy on the putting green" width="3840" height="1500" loading="lazy">
+  </picture>
+</section>
+
+{% schema %}
+{
+  "name": "Contact page",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Introduction",
+      "default": "Have questions but can't find the answers? We're happy to help. Submit a contact form and a member of our customer service team will reach out."
+    },
+    {
+      "type": "text",
+      "id": "email",
+      "label": "Contact email",
+      "default": "contact@drinkdeltaenergy.com"
+    },
+    {
+      "type": "text",
+      "id": "phone",
+      "label": "Contact phone",
+      "info": "Leave blank to hide the phone contact."
+    }
+  ],
+  "presets": [{"name": "Contact page"}]
+}
+{% endschema %}
