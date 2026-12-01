@@ -110,6 +110,9 @@ small,.de-mono{font-family:var(--de-font-mono);font-size:12px;line-height:1.05;l
   .de-container{padding:0 var(--de-gutter)}
 }
 .de-main{position:relative}
+@media (max-width:1099px){
+  .de-main{overflow-x:clip}
+}
 
 /* reusable pill/tag + button styles shared across sections */
 .de-eyebrow{display:inline-block;background:var(--de-tile);border-radius:var(--de-radius-sm);padding:6px 16px 7px;font-family:var(--de-font-mono);font-size:12px;letter-spacing:-.24px;text-transform:uppercase;color:var(--de-purple)}

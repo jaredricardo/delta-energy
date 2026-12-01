@@ -36,10 +36,13 @@
     <nav class="de-footer__col" aria-label="Additional Info">
       <span class="de-footer__label"><span class="de-footer__desktop-label">Additional </span>Info</span>
       <ul>
-        <li><a href="{{ section.settings.faq_url | default: '/pages/faq' }}">FAQs</a></li>
+        {%- assign faq_fallback = routes.root_url | append: 'pages/frequently-asked-questions' -%}
+        <li><a href="{{ section.settings.faq_url | default: pages['frequently-asked-questions'].url | default: faq_fallback }}">FAQs</a></li>
         <li><a href="{{ section.settings.contact_url | default: '/pages/contact' }}">Contact Us</a></li>
         <li><a href="{{ shop.refund_policy.url | default: '#refund-policy' }}">Refund Policy</a></li>
+        {% comment %}Temporarily hidden until the store locator is ready.
         <li><a href="{{ section.settings.store_locator_url | default: '#store-locator' }}">Store Locator</a></li>
+        {% endcomment %}
       </ul>
     </nav>
 

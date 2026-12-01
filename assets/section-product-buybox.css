@@ -116,6 +116,8 @@ html.js .de-buybox .pdp-can-in>.pc{animation:bb-canbob 6s ease-in-out infinite}
 .de-buybox .opt .op.green{color:var(--green)}
 .de-buybox .opt ul{position:absolute;left:17px;top:65px;margin:0;padding:0;list-style:none;display:grid;gap:13px}
 .de-buybox .opt li{display:flex;align-items:center;gap:12px;font:500 12px/1.2 var(--f-display);letter-spacing:-.24px;color:var(--navy);white-space:nowrap}
+.de-buybox .delivery-frequency{position:absolute;z-index:2;left:1432px;top:667px;width:391px;height:42px;padding:0 12px;border:1px solid var(--navy);border-radius:5px;background:var(--paper);color:var(--navy);font:500 14px/1.2 var(--f-display);cursor:pointer}
+.de-buybox[data-plan="auto"] .opt[data-opt="auto"]{height:210px !important}
 .de-buybox .qa-ico{flex:none;width:24px;height:24px}
 .de-buybox .qa-ico svg{display:block;width:24px;height:24px}
 .de-buybox .qa-ico .qv{transform-origin:12.2px 12.2px;transition:transform .45s var(--spring)}
@@ -224,6 +226,12 @@ html.js .de-buybox .mpdp-can-in>.pc{animation:bb-mcanbob 6s ease-in-out infinite
 .de-buybox .mopt ul{position:absolute;left:calc(17*var(--u));top:calc(65*var(--u));margin:0;padding:0;list-style:none;display:grid;gap:calc(13*var(--u))}
 .de-buybox .mopt li{display:flex;align-items:center;gap:calc(12*var(--u));font:500 calc(12*var(--u))/1.2 var(--f-display);letter-spacing:calc(-.24*var(--u));white-space:nowrap}
 .de-buybox .mopt li svg{width:calc(17*var(--u));height:calc(17*var(--u));flex:none}
+.de-buybox .ms-shop .delivery-frequency{left:calc(33*var(--u));top:calc(1328.89*var(--u));width:calc(324*var(--u));height:calc(40*var(--u));padding:0 calc(10*var(--u));border-radius:calc(5*var(--u));font-size:calc(14*var(--u))}
+.de-buybox[data-plan="auto"] .mopt[data-opt="auto"]{height:calc(218*var(--u)) !important}
+.de-buybox[data-plan="auto"] .ms-shop{height:calc(1491.89*var(--u))}
+.de-buybox[data-plan="auto"] .mqbtn{top:calc(1418.89*var(--u))}
+.de-buybox[data-plan="auto"] .mqty{top:calc(1426.89*var(--u))}
+.de-buybox[data-plan="auto"] .matc{top:calc(1407.89*var(--u))}
 .de-buybox .mqbtn{position:absolute;top:calc(1368.89*var(--u));height:calc(37*var(--u));box-sizing:border-box;border:0;border-radius:calc(5*var(--u));background:var(--tile);font:600 calc(18*var(--u))/1 var(--f-display);color:var(--navy);cursor:pointer;display:grid;place-items:center;transition:transform .25s var(--spring)}
 .de-buybox .mqbtn:active{transform:scale(.9)}
 .de-buybox .mqty{position:absolute;left:calc(56*var(--u));top:calc(1376.89*var(--u));width:calc(20*var(--u));text-align:center;font:700 calc(18*var(--u))/1.05 var(--f-display);letter-spacing:calc(-.36*var(--u));color:var(--navy)}
@@ -251,8 +259,9 @@ html.js .de-buybox .mship-vp{-webkit-mask-image:linear-gradient(90deg,transparen
 .de-buybox .mdock{display:none}
 }
 .de-buybox .mdock-in{position:relative;width:calc(390*var(--u));height:calc(90*var(--u));margin:0 auto}
-.de-buybox .dk-size{position:absolute;left:calc(16*var(--u));top:calc(6.14*var(--u));font:500 calc(14*var(--u))/1.65 var(--f-display);letter-spacing:calc(-.28*var(--u));color:rgb(48 44 75 / .85)}
-.de-buybox .dk-price{position:absolute;right:calc(16*var(--u));top:calc(10*var(--u));font:700 calc(14*var(--u))/1.05 var(--f-mono);letter-spacing:calc(-.28*var(--u));color:var(--price)}
+.de-buybox .dk-summary{position:absolute;left:calc(16*var(--u));right:calc(16*var(--u));top:calc(6.14*var(--u));display:flex;align-items:center;justify-content:space-between;gap:calc(12*var(--u))}
+.de-buybox .dk-size{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 calc(14*var(--u))/1.65 var(--f-display);letter-spacing:calc(-.28*var(--u));color:rgb(48 44 75 / .85)}
+.de-buybox .dk-price{flex-shrink:0;font:700 calc(14*var(--u))/1.05 var(--f-mono);letter-spacing:calc(-.28*var(--u));color:var(--price)}
 .de-buybox .mdock-in::before{content:"";position:absolute;left:calc(16*var(--u));top:calc(28*var(--u));width:calc(358*var(--u));height:1px;background:var(--hair)}
 .de-buybox .dk-q{position:absolute;top:calc(44*var(--u));height:calc(31*var(--u));padding:0;border:0;border-radius:calc(5*var(--u));background:var(--tile);font:600 calc(16*var(--u))/1.05 var(--f-display);letter-spacing:calc(-.32*var(--u));color:var(--navy);cursor:pointer}
 .de-buybox .dk-n{position:absolute;left:calc(56*var(--u));top:calc(49*var(--u));width:calc(16*var(--u));text-align:center;font:700 calc(18*var(--u))/1.05 var(--f-display);letter-spacing:calc(-.36*var(--u));color:var(--navy)}

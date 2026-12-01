@@ -4,19 +4,23 @@
   box-shadow:0 1px 0 var(--de-hairline);
   transition:background-color .35s ease,transform .55s var(--de-ease);
 }
-.de-header__bar{position:relative;width:calc(390 * var(--header-u));height:calc(76 * var(--header-u));margin:0 auto}
+.de-header__bar{position:relative;width:calc(390 * var(--header-u));max-width:100%;height:calc(76 * var(--header-u));margin:0 auto}
 .de-header__nav,.de-header__cart-label{display:none}
-.de-header__logo{position:absolute;left:calc(165 * var(--header-u));top:calc(12.72 * var(--header-u));width:calc(59 * var(--header-u));height:calc(51.56 * var(--header-u))}
+.de-header__logo{position:absolute;left:50%;transform:translateX(-50%);top:calc(12.72 * var(--header-u));width:calc(59 * var(--header-u));height:calc(51.56 * var(--header-u))}
 .de-header__logo img{display:block;width:100%;height:100%}
 .de-header__burger{position:absolute;left:calc(16 * var(--header-u));top:calc(19 * var(--header-u));width:calc(37 * var(--header-u));height:calc(39 * var(--header-u));display:grid;place-items:center}
 .de-header__burger svg{width:calc(15 * var(--header-u));height:calc(7 * var(--header-u))}
-.de-header__cart-btn{position:absolute;left:calc(340 * var(--header-u));top:calc(29 * var(--header-u));display:flex;align-items:center;color:var(--de-purple-2)}
+.de-header__cart-btn{position:absolute;right:calc(21.31 * var(--header-u));top:calc(29 * var(--header-u));display:flex;align-items:center;color:var(--de-purple-2)}
 .de-header__cart-btn::before{content:"";position:absolute;inset:-12px -8px -12px -10px}
 .de-header__cart-btn svg{width:calc(14.63 * var(--header-u));height:calc(18.81 * var(--header-u))}
 .de-header__cart-count{position:relative;display:grid;place-items:center;margin-left:calc(-5 * var(--header-u));transform:translateY(calc(-4 * var(--header-u)));width:calc(19.06 * var(--header-u));height:calc(19.06 * var(--header-u));border-radius:50%;background:var(--de-purple-2);color:#fff;font-size:calc(10 * var(--header-u));font-weight:700}
 .template-index .de-header{position:fixed;width:100%;background:transparent;box-shadow:none}
 .de-header.is-solid{background:rgb(253 253 252 / .86);box-shadow:0 1px 0 var(--de-hairline);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
 .de-header.is-hidden{transform:translateY(-102%)}
+@media (max-width:1099px){
+  .de-header{max-width:100vw}
+  .template-index .de-header{left:0;right:0;width:auto}
+}
 @media (max-height:520px) and (orientation:landscape){.de-header{--header-u:calc(min(100vw, 450px) / 390)}}
 @media (min-width:1100px){
   .de-header{--header-s:calc(100vw / 1920)}
@@ -24,9 +28,9 @@
   .de-header__nav{position:absolute;left:calc(80 * var(--header-s));top:calc(52 * var(--header-s));display:flex;gap:calc(32 * var(--header-s))}
   .de-header__nav a{font-size:calc(18 * var(--header-s));line-height:calc(25 * var(--header-s));letter-spacing:calc(-.54 * var(--header-s));background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .35s var(--de-ease)}
   .de-header__nav a:hover{background-size:100% 2px}
-  .de-header__logo{left:calc(909.5 * var(--header-s));top:calc(21 * var(--header-s));width:calc(101 * var(--header-s));height:calc(88 * var(--header-s))}
+  .de-header__logo{left:calc(909.5 * var(--header-s));transform:none;top:calc(21 * var(--header-s));width:calc(101 * var(--header-s));height:calc(88 * var(--header-s))}
   .de-header__burger{display:none}
-  .de-header__cart-btn{left:calc(1748 * var(--header-s));top:calc(51 * var(--header-s));gap:calc(12 * var(--header-s))}
+  .de-header__cart-btn{left:calc(1748 * var(--header-s));right:auto;top:calc(51 * var(--header-s));gap:calc(12 * var(--header-s))}
   .de-header__cart-label{display:block;font-size:calc(18 * var(--header-s));line-height:calc(25 * var(--header-s));letter-spacing:calc(-.54 * var(--header-s));font-weight:700}
   .de-header__cart-btn svg{width:calc(19.81 * var(--header-s));height:calc(25.47 * var(--header-s))}
   .de-header__cart-count{margin-left:calc(-18 * var(--header-s));transform:translateY(calc(-5 * var(--header-s)));width:calc(26 * var(--header-s));height:calc(26 * var(--header-s));font-size:calc(14 * var(--header-s))}

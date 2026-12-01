@@ -68,6 +68,7 @@
     var flavor = root.dataset.flavor
     var quantity = 1
     var plan = data.plan || 'once'
+    var selectedPlanId = null
     var busy = false
     var selected = {}
     keys.forEach(function (key) {
@@ -85,9 +86,12 @@
     }
     function product () { return slots[flavor].product }
     function variant () { return selected[flavor] }
+    function allocations (v) {
+      return (v && slots[flavor].allocations[v.id]) || []
+    }
     function allocation (v) {
-      var list = (v && v.selling_plan_allocations) || []
-      return list[0] || null
+      var list = allocations(v)
+      return list.filter(function (entry) { return String(entry.selling_plan_id) === selectedPlanId })[0] || list[0] || null
     }
     function activePlan () {
       var alloc = allocation(variant())
@@ -133,7 +137,7 @@
       var single = hasOnlyDefault(p)
       all('[data-size-wrap]').forEach(function (el) {
         el.hidden = single
-        el.textContent = 'Select ' + (optionNames(p)[index] || 'Size') + ':'
+        el.textContent = 'Select Size:'
       })
       all('[data-sizes]').forEach(function (group) {
         group.hidden = single
@@ -161,13 +165,14 @@
           button.setAttribute('aria-pressed', String(value === current))
         })
       })
-      all('[data-dock-size]').forEach(function (el) { el.textContent = single ? '' : current })
+      all('[data-dock-size]').forEach(function (el) { el.textContent = slots[flavor].label + (single ? '' : ', ' + current) })
     }
 
     function renderPrice () {
       var v = variant()
       var alloc = allocation(v)
       var mode = activePlan()
+      if (alloc) selectedPlanId = String(alloc.selling_plan_id)
       var price = mode === 'auto' && alloc ? alloc.price : v.price
       var save = alloc && v.price > 0 ? Math.round((v.price - alloc.price) * 100 / v.price) : 0
       all('[data-price]').forEach(function (el) { el.textContent = formatMoney(price, data.moneyFormat) })
@@ -178,6 +183,24 @@
       all('[data-opt="auto"]').forEach(function (el) { el.hidden = !alloc })
       all('[data-opt="once"]').forEach(function (el) { el.hidden = !!(alloc && product().requires_selling_plan) })
       all('[data-opt]').forEach(function (el) { el.setAttribute('aria-checked', String(el.dataset.opt === mode)) })
+      root.dataset.plan = mode
+      all('[data-delivery-frequency]').forEach(function (select) {
+        var list = allocations(v)
+        var options = all('option', select)
+        if (options.length !== list.length || options.some(function (option, i) {
+          return option.value !== String(list[i].selling_plan_id) || option.textContent !== list[i].name
+        })) {
+          select.textContent = ''
+          list.forEach(function (entry) {
+            var option = document.createElement('option')
+            option.value = entry.selling_plan_id
+            option.textContent = entry.name
+            select.appendChild(option)
+          })
+        }
+        select.hidden = mode !== 'auto' || !alloc
+        select.value = alloc ? String(alloc.selling_plan_id) : ''
+      })
       all('[data-atc]').forEach(function (button) {
         button.disabled = !v.available
         var label = button.querySelector('[data-atc-label]')
@@ -280,7 +303,7 @@
       if (!host) return
       host.dataset.view = index
       if (mobile) {
-        var poses = [{ r: '0deg', s: 1 }, { r: '9deg', s: 1.05 }, { r: '-8deg', s: 1.1 }, { r: '3deg', s: 1.18 }]
+        var poses = [{ r: '0deg', s: 1 }, { r: '9deg', s: 1.05 }, { r: '-8deg', s: 1.1 }]
         var inner = host.querySelector('.mpdp-can-in')
         inner.style.rotate = poses[index].r
         inner.style.scale = poses[index].s
@@ -308,7 +331,7 @@
       on(mobilePhoto, 'pointerup', function (e) {
         if (!start) return
         var dx = e.clientX - start.x
-        if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(e.clientY - start.y) * 1.3) view((+mobilePhoto.dataset.view + (dx < 0 ? 1 : 3)) % 4, true)
+        if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(e.clientY - start.y) * 1.3) view((+mobilePhoto.dataset.view + (dx < 0 ? 1 : 2)) % 3, true)
         start = null
       })
       on(mobilePhoto, 'pointercancel', function () { start = null })
@@ -376,6 +399,11 @@
       } else if (button.matches('[data-thumb]')) view(+button.dataset.thumb, false)
       else if (button.matches('[data-mview]')) view(+button.dataset.mview, true)
       else if (button.matches('[data-atc]')) addToCart()
+    })
+    on(root, 'change', function (e) {
+      if (!e.target.matches('[data-delivery-frequency]')) return
+      selectedPlanId = e.target.value
+      sync()
     })
     /* "Add" links in other sections (hero, flavor cards) also select the flavor here */
     on(document, 'click', function (e) {

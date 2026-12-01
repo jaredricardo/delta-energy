@@ -68,6 +68,7 @@
 .mtab[aria-selected="true"]{background:var(--de-green);border-color:var(--de-green);color:#fff}
 .mtbl-bg{top:calc(308*var(--u));height:calc(348*var(--u));background:var(--de-tile)}
 .mtbl-hl{height:1px;background:var(--de-hairline)}
+.ms-diff > .mtbl-hl ~ .mtbl-hl{z-index:3}
 .mdcol{position:absolute;left:calc(153*var(--u));top:calc(289*var(--u));width:calc(119*var(--u));height:calc(383*var(--u));box-sizing:border-box;border:1px solid var(--de-hairline);border-radius:calc(15*var(--u));background:#fff;box-shadow:0 4px 10px rgb(0 0 0 / .1);z-index:2}
 .mrowl{position:absolute;left:calc(16*var(--u));font:400 calc(12*var(--u))/1.2 var(--de-font-mono);letter-spacing:calc(-.48*var(--u));text-transform:uppercase;color:var(--de-ink);white-space:nowrap}
 .mchk{position:absolute;width:calc(26*var(--u));height:calc(26*var(--u));z-index:3}

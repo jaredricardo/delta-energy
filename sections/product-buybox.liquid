@@ -10,7 +10,7 @@
 
   Product media order: 1 = can image (static fallback for the 3D spin + thumbnail),
   2 and 3 = carousel slides. Flavor swatch can image: `custom.can_variant_swapper_image`.
-  Auto-ship shows automatically when the product has selling plans (e.g. Stay.ai).
+  Auto-ship and its delivery frequencies use the selected variant's selling plans (e.g. Stay.ai).
 {%- endcomment -%}
 {{ 'section-product-buybox.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'can-gl.js' | asset_url }}" defer="defer"></script>
@@ -186,7 +186,20 @@
         {{ key | json }}: {
           "label": {{ lbl | strip | json }},
           "variantId": {{ p.selected_or_first_available_variant.id | json }},
-          "product": {{ p | json }}
+          "product": {{ p | json }},
+          "allocations": {
+            {%- for variant in p.variants -%}
+              {{ variant.id | append: '' | json }}: [
+                {%- for allocation in variant.selling_plan_allocations -%}
+                  {
+                    "selling_plan_id": {{ allocation.selling_plan.id | json }},
+                    "name": {{ allocation.selling_plan.name | json }},
+                    "price": {{ allocation.price | json }}
+                  }{% unless forloop.last %},{% endunless %}
+                {%- endfor -%}
+              ]{% unless forloop.last %},{% endunless %}
+            {%- endfor -%}
+          }
         }{% unless forloop.last %},{% endunless %}
       {%- endfor -%}
     }
@@ -292,7 +305,7 @@
       <div class="abs flbl fx-rise{% if sel_key != 'pine' %} dim{% endif %}" data-fx="reveal" data-flbl="pine" style="left:1186px;top:597px;--ry:12px;--rd:380ms">{{ label_2 | strip }}</div>
     {%- endif -%}
 
-    <div class="abs m14 fx-rise" data-fx="reveal" data-size-wrap style="left:1038px;top:658px;--rd:370ms"{% if sp.has_only_default_variant %} hidden{% endif %}>Select {{ sp.options_with_values[size_pos].name | escape }}:</div>
+    <div class="abs m14 fx-rise" data-fx="reveal" data-size-wrap style="left:1038px;top:658px;--rd:370ms"{% if sp.has_only_default_variant %} hidden{% endif %}>Select Size:</div>
     <div class="abs sizes fx-rise" data-fx="reveal" data-sizes style="left:1038px;top:689px;--rd:400ms" role="group" aria-label="Pack size"{% if sp.has_only_default_variant %} hidden{% endif %}>
       {%- for value in size_values -%}
         {%- assign avail = sp.variants | where: size_opt_key, value | where: 'available' | size -%}
@@ -321,6 +334,7 @@
         {%- endfor -%}
       </ul>
     </button>
+    <select class="delivery-frequency" data-delivery-frequency aria-label="Delivery frequency" hidden></select>
     <div class="opt-glide fx-fade" data-fx="reveal" aria-hidden="true" style="--rd:420ms"></div>
     {%- if section.settings.show_details -%}
       <div class="abs shipbar fx-rise" data-fx="reveal" style="left:1038px;top:924px;--ry:16px;--rd:300ms">
@@ -390,7 +404,6 @@
         <button type="button" data-mview="0" style="left:0" aria-label="View 1" aria-pressed="true"></button>
         <button type="button" data-mview="1" style="left:calc(38*var(--u))" aria-label="View 2" aria-pressed="false"></button>
         <button type="button" data-mview="2" style="left:calc(60*var(--u))" aria-label="View 3" aria-pressed="false"></button>
-        <button type="button" data-mview="3" style="left:calc(82*var(--u))" aria-label="View 4" aria-pressed="false"></button>
         <span class="cur" data-dot-cur style="left:0"></span>
       </div>
 
@@ -433,7 +446,7 @@
         <div class="mflbl fx-rise{% if sel_key != 'pine' %} dim{% endif %}" data-fx="reveal" data-mflbl="pine" style="left:calc(148*var(--u));--ry:10px;--rd:340ms">{{ label_2 | strip }}</div>
       {%- endif -%}
 
-      <div class="ma mmono fx-rise" data-fx="reveal" data-size-wrap style="left:calc(16*var(--u));top:calc(973.89*var(--u));--rd:200ms"{% if sp.has_only_default_variant %} hidden{% endif %}>Select {{ sp.options_with_values[size_pos].name | escape }}:</div>
+      <div class="ma mmono fx-rise" data-fx="reveal" data-size-wrap style="left:calc(16*var(--u));top:calc(973.89*var(--u));--rd:200ms"{% if sp.has_only_default_variant %} hidden{% endif %}>Select Size:</div>
       <div class="msizes fx-rise" data-fx="reveal" data-sizes style="--rd:240ms" role="group" aria-label="Pack size"{% if sp.has_only_default_variant %} hidden{% endif %}>
         {%- for value in size_values -%}
           {%- assign avail = sp.variants | where: size_opt_key, value | where: 'available' | size -%}
@@ -458,6 +471,7 @@
           {%- endfor -%}
         </ul>
       </button>
+      <select class="delivery-frequency" data-delivery-frequency aria-label="Delivery frequency" hidden></select>
       <div class="opt-glide fx-fade" data-fx="reveal" aria-hidden="true" style="left:calc(16*var(--u));--rd:380ms"></div>
 
       <button type="button" class="mqbtn fx-rise" data-fx="reveal" data-q="-1" data-mqty="-1" style="left:calc(16*var(--u));width:calc(32*var(--u));--rd:360ms" aria-label="Decrease quantity">-</button>
@@ -492,7 +506,9 @@
 {%- if section.settings.enable_sticky_dock -%}
   <div class="mdock" data-mdock aria-hidden="true" inert>
     <div class="mdock-in">
-      <span class="dk-size" data-dock-size>{% unless sp.has_only_default_variant %}{{ sv_size | escape }}{% endunless %}</span><span class="dk-price" data-price>{{ shown_price | money }}</span>
+      <div class="dk-summary">
+        <span class="dk-size" data-dock-size>{% if sel == 2 %}{{ label_2 | strip }}{% else %}{{ label_1 | strip }}{% endif %}{% unless sp.has_only_default_variant %}, {{ sv_size | escape }}{% endunless %}</span><span class="dk-price" data-price>{{ shown_price | money }}</span>
+      </div>
       <button type="button" class="dk-q" data-q="-1" style="left:calc(16*var(--u));width:calc(27*var(--u))" aria-label="Decrease quantity">-</button>
       <span class="dk-n" data-qty aria-live="polite">1</span>
       <button type="button" class="dk-q" data-q="1" style="left:calc(87*var(--u));width:calc(30*var(--u))" aria-label="Increase quantity">+</button>

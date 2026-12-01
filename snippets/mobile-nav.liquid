@@ -6,7 +6,8 @@
 <a class="mdr-tile" href="{{ all_products['delta-energy-drink-cherry-limeade'].url | default: '/products/delta-energy-drink-cherry-limeade' }}" data-pdp="cherry" style="left:calc(16*var(--u))"><span class="mdr-tbg"><img src="{{ 'g_ftile_cl_can.webp' | asset_url }}" alt="" style="left:calc(32.76*var(--u));top:calc(16.91*var(--u));width:calc(57.94*var(--u));height:calc(106.02*var(--u))" width="180" height="330"></span><span class="mdr-tn" style="left:calc(3.17*var(--u))">Cherry Limeade</span></a>
 <a class="mdr-tile" href="{{ all_products['delta-energy-drink-pineapple-mango'].url | default: '/products/delta-energy-drink-pineapple-mango' }}" data-pdp="pine" style="left:calc(168*var(--u))"><span class="mdr-tbg"><img src="{{ 'g_ftile_pm_can.webp' | asset_url }}" alt="" style="left:calc(38.05*var(--u));top:calc(16.91*var(--u));width:calc(57.15*var(--u));height:calc(104.47*var(--u))" width="180" height="330"></span><span class="mdr-tn">Pineapple Mango</span></a>
 <div class="mdr-rule"></div>
-<a class="mdr-link" style="top:calc(338*var(--u))" href="{{ routes.root_url }}#mfaq">FAQs</a>
+{%- assign faq_fallback = routes.root_url | append: 'pages/frequently-asked-questions' -%}
+<a class="mdr-link" style="top:calc(338*var(--u))" href="{{ pages['frequently-asked-questions'].url | default: faq_fallback }}">FAQs</a>
 <a class="mdr-link" style="top:calc(371*var(--u))" href="{{ routes.root_url }}pages/contact">Contact Us</a>
 <a class="mdr-link" style="top:calc(404*var(--u))" href="{{ routes.root_url }}policies/refund-policy">Refund Policy</a>
 <a class="mdr-link" style="top:calc(437*var(--u))" href="{{ routes.root_url }}pages/store-locator">Store Locator</a>

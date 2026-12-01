@@ -14,7 +14,7 @@
 .mdr-x:active{transform:rotate(90deg)}
 .mdr-h{position:absolute;left:calc(16*var(--u));top:calc(70*var(--u));margin:0;font:700 calc(14*var(--u))/calc(19*var(--u)) var(--f-display);letter-spacing:calc(-.42*var(--u));color:rgb(48 41 82 / .35);white-space:nowrap}
 .mdr-tile{position:absolute;top:calc(113*var(--u));width:calc(132.1*var(--u));height:calc(168.07*var(--u));display:block;text-decoration:none;color:var(--navy)}
-.mdr-tbg{position:absolute;left:0;top:0;width:calc(132.1*var(--u));height:calc(138.44*var(--u));border-radius:calc(10*var(--u));background:var(--tile);overflow:hidden;transition:transform .35s var(--spring)}
+.mdr-tbg{position:absolute;left:0;top:0;width:calc(132.1*var(--u));height:calc(138.44*var(--u));border-radius:10px;background:var(--de-tile);overflow:hidden;transition:transform .35s var(--spring)}
 .mdr-tbg img{position:absolute;max-width:none;display:block;transition:transform .45s var(--ease)}
 .mdr-tile:active .mdr-tbg{transform:scale(.97)}
 .mdr-tn{position:absolute;left:0;top:calc(150.07*var(--u));font:700 calc(16*var(--u))/1.1 var(--f-display);letter-spacing:calc(-.8*var(--u));white-space:nowrap}
