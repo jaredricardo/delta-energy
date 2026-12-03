@@ -1,6 +1,6 @@
 /* ---------- lifestyle photo ---------- */
 .photo{left:0;top:0;width:1920px;height:878px;overflow:hidden}
-.photo img{position:absolute;left:0;top:-220px;width:1920px;height:1318px;max-width:none}
+.photo img{position:absolute;left:0;top:0;width:1920px;height:878px;object-fit:cover;max-width:none}
 .photo-comp{height:878px}
 /* tuck under the bottom 141px of the comparison table (mock: photo top 5039 vs. table section end 5180) */
 .photo-wrap{margin-top:calc(-141px * var(--comp-scale, .5))}

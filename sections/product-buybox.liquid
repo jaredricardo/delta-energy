@@ -95,7 +95,6 @@
     assign comp_h = 1132 | minus: top_offset
   endif
   assign pacc_top_1 = 1010 | minus: top_offset
-  assign pacc_top_2 = 1096 | minus: top_offset
 
   if section.settings.spin_texture_1 != blank
     assign spin_1 = section.settings.spin_texture_1 | image_url: width: 382
@@ -208,7 +207,7 @@
 
 <div class="de-home-section__desktop bb-d">
   <div class="de-comp">
-    <div class="de-comp__inner" style="height:{{ comp_h }}px">
+    <div class="de-comp__inner" style="{% if section.settings.show_details %}min-height:{{ comp_h }}px;height:auto;padding-top:{{ pacc_top_1 }}px;box-sizing:border-box{% else %}height:{{ comp_h }}px{% endif %}">
   <section class="sec bb-shop" id="shop" data-flavor="{{ sel_key }}" style="top:-{{ top_offset }}px;height:1164px" aria-label="Product information">
     <div class="pdp fx-rise" data-fx="cards" data-host data-spin-cherry="{{ spin_1 }}" data-spin-pine="{{ spin_2 }}" data-flavor="{{ sel_key }}" style="--ry:70px">
       <img src="{{ 'pdp_bg_clean.webp' | asset_url }}" alt="" loading="lazy" style="left:0;top:0;width:722px;height:849px" width="1444" height="1698">
@@ -348,14 +347,7 @@
     {%- endif -%}
   </section>
   {%- if section.settings.show_details -%}
-    {%- for n in (1..4) -%}
-      {%- assign detail_key = 'detail_' | append: n -%}
-      {%- assign detail = section.settings[detail_key] -%}
-      {%- if detail != blank -%}
-        {%- assign col = forloop.index0 | modulo: 2 -%}
-        <div class="abs pacc" style="left:{% if col == 0 %}1038{% else %}1446{% endif %}px;top:{% if forloop.index0 < 2 %}{{ pacc_top_1 }}{% else %}{{ pacc_top_2 }}{% endif %}px"><span>{{ detail | escape }}</span><span class="qa-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="qc" cx="12" cy="12" r="12" fill="#C3DF80"/><path d="M15.4 12.2H9" stroke="#302C4B" stroke-width="1.5" stroke-linecap="round"/><path class="qv" d="M12.2 9V15.4" stroke="#302C4B" stroke-width="1.5" stroke-linecap="round"/></svg></span></div>
-      {%- endif -%}
-    {%- endfor -%}
+    {% render 'buybox-details', section: section %}
   {%- endif -%}
     </div>
   </div>
@@ -489,16 +481,8 @@
         {%- endfor -%}
       {%- endcapture -%}
       <div class="ma mship" style="left:calc(16*var(--u));top:calc(1.86*var(--u))"><div class="mship-vp"><div class="mship-tk" data-ticker><span class="mship-set">{{ ship_set }}</span><span class="mship-set" aria-hidden="true">{{ ship_set }}</span></div></div></div>
-      {%- assign macc_i = 0 -%}
-      {%- for n in (1..4) -%}
-        {%- assign detail_key = 'detail_' | append: n -%}
-        {%- assign detail = section.settings[detail_key] -%}
-        {%- if detail != blank -%}
-          <div class="ma macc" style="top:calc({{ macc_i | times: 70 | plus: 72.86 }}*var(--u))"><span>{{ detail | escape }}</span><span class="qa-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="qc" cx="12" cy="12" r="12" fill="#C3DF80"/><path d="M15.4 12.2H9" stroke="#302C4B" stroke-width="1.5" stroke-linecap="round"/><path class="qv" d="M12.2 9V15.4" stroke="#302C4B" stroke-width="1.5" stroke-linecap="round"/></svg></span></div>
-          {%- assign macc_i = macc_i | plus: 1 -%}
-        {%- endif -%}
-      {%- endfor -%}
-      <div class="ma mpl fx-draw" data-fx="reveal" style="top:calc(388.86*var(--u))"></div>
+      {% render 'buybox-details', section: section %}
+      <div class="mpl fx-draw" data-fx="reveal"></div>
     </div></section>
   {%- endif -%}
 </div>
@@ -680,7 +664,7 @@
       "type": "text",
       "id": "detail_4",
       "label": "Detail row 4",
-      "default": "TBD"
+      "default": "Signature Flow State"
     },
     {
       "type": "header",

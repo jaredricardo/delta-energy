@@ -19,9 +19,16 @@
 .marquee-m-1{left:calc(281.88*var(--u));top:calc(-5.63*var(--u));width:calc(152.55*var(--u));height:calc(129.57*var(--u));--dl:-3.3s}
 .marquee-m-2{left:calc(-13.96*var(--u));top:calc(105.24*var(--u));width:calc(115.97*var(--u));height:calc(100.25*var(--u));--dl:-0.4s}
 .marquee-comp{height:420px}
+/* soft blurred, fading edges on the scrolling text */
+.mq,.mmq{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%)}
+.mq::before,.mq::after,.mmq::before,.mmq::after{content:"";position:absolute;top:0;bottom:0;width:16%;z-index:1;pointer-events:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.mq::before,.mmq::before{left:0;-webkit-mask-image:linear-gradient(90deg,#000,transparent);mask-image:linear-gradient(90deg,#000,transparent)}
+.mq::after,.mmq::after{right:0;-webkit-mask-image:linear-gradient(270deg,#000,transparent);mask-image:linear-gradient(270deg,#000,transparent)}
 /* simplified from the mock's scroll-velocity-driven marquee to a steady CSS loop */
 .mq-track,.mmq-track{animation:de-marquee 22s linear infinite}
 @keyframes de-marquee{to{transform:translateX(-33.3333%)}}
 @media (prefers-reduced-motion: reduce){
   .mq-track,.mmq-track{animation:none}
 }
+/* let the lime/pineapple float over the neighbouring sections */
+.marquee-wrap{z-index:3}

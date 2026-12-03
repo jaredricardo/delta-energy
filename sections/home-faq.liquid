@@ -7,7 +7,7 @@
 {%- endcomment -%}
 
 <div class="de-home-section__desktop">
-  <div class="de-comp">
+  <div class="de-comp de-comp--bleed">
     <div class="de-comp__inner faq-comp">
       <section class="sec sec-faq faq-d-1" id="faq" aria-label="Frequently asked questions">
         <div class="abs faq-bg"></div>
@@ -15,11 +15,11 @@
         <div class="fruit back faq-d-3" data-px="-0.07"><div class="fb"><img src="{{ 'faq_lime.webp' | asset_url }}" alt="" loading="lazy"></div></div>
         <div class="fruit back faq-d-4" data-px="-0.11"><div class="fb"><img src="{{ 'faq_cherry.webp' | asset_url }}" alt="" loading="lazy"></div></div>
 
-        <div class="eb fx-rise faq-d-5" data-fx="reveal">FAQs</div>
+        <div class="eb fx-rise faq-d-5" data-fx="reveal">Delta Energy Drink FAQs</div>
         <h2 class="abs h65 lines fx-lines faq-d-6" data-fx="reveal">
-          <span class="ln"><span class="faq-d-7">Have any</span></span><span class="ln"><span class="faq-d-8">questions?</span></span>
+          <span class="ln"><span class="faq-d-7">Frequently asked</span></span><span class="ln"><span class="faq-d-8">questions.</span></span>
         </h2>
-        <p class="abs b18 fx-rise faq-d-9" data-fx="reveal">Everything you need to know about Delta Energy, from caffeine content to how it feels.</p>
+        <p class="abs b18 fx-rise faq-d-9" data-fx="reveal">Everything Delta Energy, from caffeine to terpenes.</p>
 
         <div class="qcol faq-d-10">
           {% render 'faq-items', section_id: section.id, layout: 'home-desktop', offset: 0, count: 4 %}
@@ -28,6 +28,7 @@
           {% render 'faq-items', section_id: section.id, layout: 'home-desktop', offset: 4, count: 4 %}
         </div>
       </section>
+      <div class="fruit fore faq-border-mango" data-px="0.18" aria-hidden="true"><div class="fb"><img src="{{ 'faq_mango.webp' | asset_url }}" alt="" width="613" height="484" loading="lazy"></div></div>
     </div>
   </div>
 </div>
@@ -42,11 +43,11 @@
       <div class="fruit back faq-m-3" data-mpx="-0.07"><div class="fb"><img src="{{ 'm_f_pine.webp' | asset_url }}" alt="" loading="lazy"></div></div>
       <div class="fruit back faq-m-4" data-mpx="-0.06"><div class="fb"><img src="{{ 'm_f_lime.webp' | asset_url }}" alt="" loading="lazy"></div></div>
 
-      <div class="meb fx-rise faq-m-5" data-fx="reveal">FAQs</div>
+      <div class="meb fx-rise faq-m-5" data-fx="reveal">Delta Energy Drink FAQs</div>
       <h2 class="ma mh2 lines fx-lines faq-m-6" data-fx="reveal">
-        <span class="ln"><span class="faq-m-7">Have any</span></span><span class="ln"><span class="faq-m-8">questions?</span></span>
+        <span class="ln"><span class="faq-m-7">Frequently asked</span></span><span class="ln"><span class="faq-m-8">questions.</span></span>
       </h2>
-      <p class="ma mb15 fx-rise faq-m-9" data-fx="reveal">Everything you need to know about Delta Energy, from caffeine content to how it feels.</p>
+      <p class="ma mb15 fx-rise faq-m-9" data-fx="reveal">Everything Delta Energy, from caffeine to terpenes.</p>
       <div class="mqcol">
         {% render 'faq-items', section_id: section.id, layout: 'home-mobile', offset: 0, count: 8 %}
       </div>

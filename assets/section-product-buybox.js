@@ -411,6 +411,17 @@
       if (!link || root.contains(link)) return
       pick(link.dataset.flavorPick || link.dataset.mpick)
     })
+    /* detail accordions: the whole card toggles (summary handles its own clicks natively) */
+    on(root, 'click', function (e) {
+      var detail = e.target.closest('.buybox-detail')
+      if (!detail || e.target.closest('summary, a, button')) return
+      var selection = window.getSelection && window.getSelection()
+      if (selection && String(selection)) return
+      detail.open = !detail.open
+    })
+    on(root, 'toggle', function (e) {
+      if (e.target.classList && e.target.classList.contains('buybox-detail')) fit()
+    }, { capture: true })
     on(window, 'scroll', function () {
       if (!frame) frame = requestAnimationFrame(function () { frame = 0; updateDock() })
     }, { passive: true })
@@ -420,7 +431,7 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (!controller.signal.aborted) fitGlides() })
     if ('ResizeObserver' in window) {
       var resize = new ResizeObserver(function () { fit() })
-      all('.de-comp').forEach(function (comp) { resize.observe(comp) })
+      all('.de-comp, .de-comp__inner').forEach(function (comp) { resize.observe(comp) })
       observers.push(resize)
     }
 

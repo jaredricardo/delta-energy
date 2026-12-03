@@ -8,7 +8,7 @@
 .xx{width:12px;height:12px}
 
 .difference-d-1{height:1000px}
-.difference-d-2{left:862px;top:47px}
+.difference-d-2{left:0;right:0;width:fit-content;margin:0 auto;top:47px}
 .difference-d-3{left:655px;top:107px;width:611px;--rd:80ms}
 .difference-d-4{--i:0}
 .difference-d-5{--i:1}
@@ -87,7 +87,7 @@
 .difference-m-3{top:calc(486*var(--u));transform-origin:0 50%;--rd:340ms}
 .difference-m-4{top:calc(542*var(--u));transform-origin:0 50%;--rd:410ms}
 .difference-m-5{top:calc(598*var(--u));transform-origin:0 50%;--rd:480ms}
-.difference-m-6{left:calc(99.5*var(--u));top:calc(18*var(--u))}
+.difference-m-6{left:0;right:0;width:fit-content;margin:0 auto;top:calc(18*var(--u))}
 .difference-m-7{left:calc(16*var(--u));top:calc(59*var(--u));width:calc(358*var(--u));--rd:80ms}
 .difference-m-8{--i:0}
 .difference-m-9{--i:1}

@@ -1,0 +1,35 @@
+<div class="buybox-details">
+  {%- for n in (1..4) -%}
+    {%- assign detail_key = 'detail_' | append: n -%}
+    {%- assign title = section.settings[detail_key] -%}
+    {%- if title != blank -%}
+      <details class="buybox-detail">
+        <summary>{{ title | escape }}<span class="buybox-detail__icon" aria-hidden="true"></span></summary>
+        <div class="buybox-detail__body">
+          {%- case n -%}
+            {%- when 1 -%}
+              <p>0 sugar. 15 calories. 100% clean ingredients.</p>
+              <h3>Ingredients</h3>
+              <ul>
+                <li>200mg Caffeine</li>
+                <li>250mg L-Theanine</li>
+                <li>100mg Theobromine</li>
+                <li>250mg Cognizin Citicoline</li>
+                <li>300mg L-Tyrosine</li>
+                <li>Whole Flower Terpene Blend</li>
+                <li>500mg Acetyl-L-Carnitine</li>
+                <li>150mg Pyrroloquinoline Quinone</li>
+                <li>B-Vitamin Stack</li>
+              </ul>
+            {%- when 2 -%}
+              <p>Delta Energy is made with naturally derived caffeine from green tea. According to the Mayo Clinic, the daily recommended maximum amount of caffeine a healthy adult should ingest is around 400mg, about twice the amount in one Delta Energy.</p>
+            {%- when 3 -%}
+              <p>Certificates of Analysis (COAs) coming soon.</p>
+            {%- when 4 -%}
+              <p>The focus you crave. The energy you need. By combining an industry leading caffeine content with B-vitamins and nootropics, rounded out by whole-flower terpenes, our patented formula helps you enter a focus-forward flow state to help you tackle workouts, creative pursuits, or deep work sessions.</p>
+          {%- endcase -%}
+        </div>
+      </details>
+    {%- endif -%}
+  {%- endfor -%}
+</div>
