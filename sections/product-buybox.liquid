@@ -258,7 +258,31 @@
             <img class="tf {{ key }}" src="{{ thumb_media.preview_image | image_url: width: 142, height: 168, crop: 'center' }}" alt="" loading="lazy" width="142" height="168">
           {%- else -%}
             {%- assign can_media = p.media[0].preview_image | default: p.featured_image -%}
-            <span class="tf {{ key }} tcomp"><img src="{{ 'pdp_bg_clean.webp' | asset_url }}" alt="" loading="lazy" width="1444" height="1698">{% if can_media != blank %}<img class="tcan" src="{{ can_media | image_url: width: 120 }}" alt="" loading="lazy" width="120" height="{{ 120 | divided_by: can_media.aspect_ratio | round }}">{% endif %}</span>
+            <span class="tf {{ key }} tcomp" aria-hidden="true">
+              <span class="t-scene pdp" data-flavor="{{ key }}">
+                <img class="t-bg" src="{{ 'pdp_bg_clean.webp' | asset_url }}" alt="" loading="lazy" width="1444" height="1698">
+                <span class="wash"></span>
+                {% if key == 'cherry' %}
+                  <img class="t-fruit" style="left:0;top:477px;width:176.5px;height:300px" src="{{ 'g_pdp_cl_lime.webp' | asset_url }}" alt="" loading="lazy" width="353" height="600">
+                  <img class="t-fruit" style="left:555px;top:18.5px;width:167px;height:244.5px" src="{{ 'g_pdp_cl_cherry.webp' | asset_url }}" alt="" loading="lazy" width="334" height="489">
+                {% else %}
+                  <img class="t-fruit" style="left:0;top:466px;width:186.5px;height:306px" src="{{ 'g_pdp_pm_mango.webp' | asset_url }}" alt="" loading="lazy" width="373" height="612">
+                  <img class="t-fruit" style="left:540px;top:73.5px;width:182px;height:233px" src="{{ 'g_pdp_pm_pine.webp' | asset_url }}" alt="" loading="lazy" width="364" height="466">
+                {% endif %}
+                <span class="abs pdp-shadow"></span>
+                {% if can_media != blank %}
+                  <span class="pdp-can"><span class="pdp-can-in"><img class="pc c-{{ key }}" src="{{ can_media | image_url: width: 120 }}" alt="" loading="lazy" width="120" height="{{ 120 | divided_by: can_media.aspect_ratio | round }}"></span></span>
+                {% endif %}
+                <span class="feat">
+                  {%- for feature in features -%}
+                    {%- assign feature = feature | strip -%}
+                    {%- if feature != blank -%}
+                      <span class="t-feature"><svg width="9" height="9" viewBox="0 0 9 9" aria-hidden="true"><path d="M4.5 0v9M0 4.5h9" stroke="#302952" stroke-width="1"/></svg>{{ feature | escape }}</span>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </span>
+              </span>
+            </span>
           {%- endif -%}
         {%- endfor -%}
       </button>

@@ -1,5 +1,5 @@
 /* Delta Energy — shared behaviour for the product page sections
-   (ingredients drawer, reviews, carousels, chart scrubber, reveal, parallax).
+   (reviews, carousels, chart scrubber, reveal, parallax).
    The buybox lives in section-product-buybox.js. Each product-* section loads
    this file, so it runs once and re-initialises on theme editor section loads. */
 ;(function () {
@@ -22,8 +22,6 @@
     var timers = []
     var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
     var frame = 0
-    var drawer = document.getElementById('ingDrw')
-    var previousFocus = null
     var DE = window.DE || {}
     var noop = function () {}
     var releaseCharts = noop
@@ -43,40 +41,9 @@
       document.body.style.setProperty('--s', main.clientWidth / 1920)
       document.body.style.setProperty('--uk', mobileScale())
     }
-    function closeDrawer () {
-      drawer.classList.remove('open')
-      drawer.setAttribute('aria-hidden', 'true')
-      drawer.inert = true
-      document.body.classList.remove('de-no-scroll')
-      if (previousFocus) previousFocus.focus()
-    }
-    if (drawer) {
-      drawer.inert = true
-      on(drawer, 'keydown', function (e) {
-        if (e.key === 'Escape') closeDrawer()
-        if (e.key !== 'Tab') return
-        var focusable = all('button, a[href], [tabindex="0"]', drawer).filter(function (el) { return el.getClientRects().length })
-        var first = focusable[0], last = focusable[focusable.length - 1]
-        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus() }
-        if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus() }
-      })
-    }
     on(document, 'click', function (e) {
       var button = e.target.closest('button, [data-hl], [data-close]')
       if (!button) return
-      if (button.matches('[data-panel]') && drawer) {
-        previousFocus = button
-        if (DE.cartDrawer) DE.cartDrawer.close()
-        drawer.inert = false
-        all('.ip', drawer).forEach(function (article) { article.hidden = article.dataset.p !== button.dataset.panel })
-        document.getElementById('ipScroll').scrollTop = 0
-        drawer.classList.add('open')
-        drawer.setAttribute('aria-hidden', 'false')
-        document.body.classList.add('de-no-scroll')
-        drawer.querySelector('[data-close].ip-x').focus()
-        window.dispatchEvent(new Event('scroll'))
-      }
-      if (button.matches('[data-close]') && drawer && drawer.contains(button)) { closeDrawer(); window.dispatchEvent(new Event('scroll')) }
       if (button.matches('[data-more]') && button.getAttribute('aria-disabled') !== 'true' && button.getAttribute('aria-busy') !== 'true') {
         var list = button.parentElement, more = list.querySelector('.rv-more')
         button.classList.add('loading')
@@ -195,12 +162,6 @@
     scroll()
     if (DE.initProductCharts) releaseCharts = DE.initProductCharts() || noop
     cleanup = function () {
-      if (drawer && drawer.classList.contains('open')) {
-        drawer.classList.remove('open')
-        drawer.setAttribute('aria-hidden', 'true')
-        drawer.inert = true
-        document.body.classList.remove('de-no-scroll')
-      }
       controller.abort()
       observers.forEach(function (observer) { observer.disconnect() })
       animations.forEach(function (animation) { animation.cancel() })

@@ -135,52 +135,6 @@ body.de-pdp-page .cs-co:active{transform:scale(.98)}
 body.de-pdp-page .cs-co:disabled{opacity:.4;cursor:default;transform:none}
 body.de-pdp-page .cs-proto{position:absolute;left:19px;right:16px;top:135px;text-align:center;font:600 10px/1.4 var(--f-display);color:var(--green);opacity:0;transition:opacity .3s ease}
 body.de-pdp-page .cs-proto.show{opacity:1}
-body.de-pdp-page .ing-sheet{left:0;width:983px;transform-origin:0 0;transform:scale(var(--k)) translateX(-102%)}
-body.de-pdp-page .drw.open .ing-sheet{transform:scale(var(--k))}
-body.de-pdp-page .ip-scroll{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;padding:80px 80px 100px;box-sizing:border-box}
-body.de-pdp-page .ip-x{position:absolute;left:1009px;top:14px;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;opacity:0;transition:opacity .3s ease .2s,transform .35s var(--spring)}
-body.de-pdp-page .ip-x svg{display:block;width:100%;height:100%}
-body.de-pdp-page .drw.open .ip-x{opacity:1}
-body.de-pdp-page .ip-x:hover{transform:rotate(90deg)}
-body.de-pdp-page .ip{display:flex;flex-direction:column;gap:54px;width:823px}
-body.de-pdp-page .ip[hidden]{display:none}
-body.de-pdp-page .ip-ico{display:block;width:72px;height:72px}
-body.de-pdp-page .ip-hd{display:flex;flex-direction:column;gap:16px}
-body.de-pdp-page .ip-t{margin:0;font:700 45px/.95 var(--f-display);letter-spacing:-1.8px;color:var(--navy)}
-body.de-pdp-page .ip-s{margin:0;font:400 22px/1.05 var(--f-mono);letter-spacing:-.44px;text-transform:uppercase;color:var(--price)}
-body.de-pdp-page .ip-blocks{display:flex;flex-direction:column;gap:40px}
-body.de-pdp-page .ip-b{display:flex;flex-direction:column;gap:16px}
-body.de-pdp-page .ip-bh{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
-body.de-pdp-page .ip-bh h3{margin:0;font:700 22px/1.05 var(--f-display);letter-spacing:-.44px;color:var(--navy);white-space:nowrap}
-body.de-pdp-page .ip-chip{background:var(--tile);border-radius:5px;padding:6px 16px 7px 15px;font:400 14px/1.05 var(--f-mono);letter-spacing:-.28px;text-transform:uppercase;color:var(--navy);white-space:nowrap}
-body.de-pdp-page .ip ul{margin:0;padding:0 0 0 27px;list-style:disc;font:500 18px/1.65 var(--f-display);letter-spacing:-.36px;color:rgb(48 44 75 / .85)}
-body.de-pdp-page .ip li b{font-weight:800}
-body.de-pdp-page .ip li.ip-sub{list-style:none}
-body.de-pdp-page .ip a{color:inherit;text-decoration:underline;text-underline-offset:2px}
-body.de-pdp-page .drw .ip>*{opacity:0;transform:translateX(-18px);transition:opacity .4s ease,transform .6s var(--ease)}
-body.de-pdp-page .drw.open .ip>*{opacity:1;transform:none}
-body.de-pdp-page .drw.open .ip>:nth-child(1){transition-delay:.18s}
-body.de-pdp-page .drw.open .ip>:nth-child(2){transition-delay:.24s}
-body.de-pdp-page .drw.open .ip>:nth-child(3){transition-delay:.3s}
-@media (max-width:1099.98px){
-body.de-pdp-page .drw{--k:var(--uk,1)}
-body.de-pdp-page .ing-sheet{width:337px}
-body.de-pdp-page .ip-scroll{padding:21px 20px 40px}
-body.de-pdp-page .ip-x{left:351px;top:21px;width:25px;height:25px}
-body.de-pdp-page .ip{width:297px;gap:24px}
-body.de-pdp-page .ip-ico{width:40px;height:40px}
-body.de-pdp-page .ip-t{font-size:27px;letter-spacing:-1.08px}
-body.de-pdp-page .ip-s{font-size:14px;letter-spacing:-.28px}
-body.de-pdp-page .ip-blocks{gap:16px}
-body.de-pdp-page .ip-b{gap:8px}
-body.de-pdp-page .ip-bh{gap:8px}
-body.de-pdp-page .ip-bh h3{font-size:17px;letter-spacing:-.34px}
-body.de-pdp-page .ip-chip{font-size:12px;letter-spacing:-.24px}
-body.de-pdp-page .ip ul{font-size:14px;letter-spacing:-.28px;padding-left:21px}
-}
-@media (prefers-reduced-motion: reduce){
-body.de-pdp-page .drw-sheet,body.de-pdp-page .drw .ip>*{transition:none}
-}
 body.de-pdp-page .pdl{left:80px;width:1760px;height:1px;background:var(--hair)}
 body.de-pdp-page .icard{height:240px;padding:0;border:0;border-radius:10px;background:var(--navy);color:#fff;text-align:left;cursor:pointer;transition:transform .35s var(--spring),box-shadow .35s ease}
 body.de-pdp-page .icard:hover{transform:translateY(-4px);box-shadow:0 22px 40px -24px rgb(48 44 75 / .7)}

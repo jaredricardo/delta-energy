@@ -26,7 +26,7 @@
 
     <div class="eb fx-rise how-d-4" data-fx="reveal" >functional ingredients</div>
     <h2 class="abs h62 lines fx-lines how-d-5" data-fx="reveal" >
-      <span class="ln"><span class="how-d-6" >Real ingredients.</span></span><span class="ln"><span class="how-d-7" >Real focus.</span></span>
+      <span class="ln"><span class="how-d-6">Real ingredients.</span></span><span class="ln"><span class="how-d-7">Clean energy.</span></span>
     </h2>
 
     <div class="abs co-line l fx-draw how-d-8" data-fx="callouts" ></div>
@@ -53,16 +53,17 @@
       </div>
     </div>
 
-    <div class="abs co-ico fx-pop how-d-23" data-fx="callouts" ><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 .5v11M.5 6h11" stroke="#302C4B" stroke-width="1.5"/></svg></div>
-    <div class="abs co-ico fx-pop how-d-24" data-fx="callouts" ><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 .5v11M.5 6h11" stroke="#302C4B" stroke-width="1.5"/></svg></div>
-    <div class="abs co-ico fx-pop how-d-25" data-fx="callouts" ><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 .5v11M.5 6h11" stroke="#302C4B" stroke-width="1.5"/></svg></div>
-    <div class="abs co-ico fx-pop how-d-26" data-fx="callouts" ><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 .5v11M.5 6h11" stroke="#302C4B" stroke-width="1.5"/></svg></div>
-    <div class="abs fx-slide how-d-27" data-fx="callouts" ><div class="co-t">Natural Caffeine + L-Theanine</div><div class="co-s how-d-28" >Boosts natural energy</div></div>
-    <div class="abs fx-slide co-r how-d-29" data-fx="callouts" ><div class="co-t">Whole Flower Terpenes</div><div class="co-s how-d-28" >Sharpens focus</div></div>
-    <div class="abs fx-slide how-d-30" data-fx="callouts" ><div class="co-t">Cognizin + L-Tyrosine</div><div class="co-s how-d-28" >Enhances mental clarity</div></div>
-    <div class="abs fx-slide co-r how-d-31" data-fx="callouts" ><div class="co-t">ALCAR + PQQ + B-Vitamins</div><div class="co-s how-d-28" >Improves cellular health</div></div>
+    {% assign ingredient_panels = 'p1,p3,p2,p4' | split: ',' %}
+    {% assign ingredient_titles = 'Natural Caffeine + L-Theanine|Whole Flower Terpenes|Cognizin + L-Tyrosine|ALCAR + PQQ + B-Vitamins' | split: '|' %}
+    {% assign ingredient_subtitles = 'Boosts natural energy|Brightens energy|Enhances mental clarity|Supports energy at the cellular level' | split: '|' %}
+    {% for panel in ingredient_panels %}
+      <button type="button" class="abs ingredient-callout ingredient-callout--{{ forloop.index }} fx-rise" data-fx="callouts" data-panel="{{ panel }}" aria-haspopup="dialog" aria-controls="ingDrw">
+        <span class="co-ico" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M6 .5v11M.5 6h11" stroke="#302C4B" stroke-width="1.5"/></svg></span>
+        <span><span class="co-t">{{ ingredient_titles[forloop.index0] }}</span><span class="co-s">{{ ingredient_subtitles[forloop.index0] }}</span></span>
+      </button>
+    {% endfor %}
 
-    <p class="abs b18 fx-rise how-d-32" data-fx="reveal" >Close to the plant ingredients that are functional, built to work as one system. Lorem ipsum dolor sit, consectetur adipiscing elit.</p>
+    <p class="abs b18 fx-rise how-d-32" data-fx="reveal" >Reduce brain fog. Support cellular health. Boost your energy naturally with functional ingredients formulated to help find your flow.</p>
 
     <div class="abs switch-row how-d-33" >
       <button type="button" class="sw-lbl cherry" data-ing="cherry">Cherry Limeade</button>
@@ -86,9 +87,9 @@
     <div class="mc">
       <div class="meb fx-rise how-m-1" data-fx="reveal" >functional ingredients</div>
       <h2 class="ma mh2 mctr lines fx-lines how-m-2" data-fx="reveal" >
-        <span class="ln"><span class="how-m-3" >Real ingredients.</span></span><span class="ln"><span class="how-m-4" >Real focus.</span></span>
+        <span class="ln"><span class="how-m-3">Real ingredients.</span></span><span class="ln"><span class="how-m-4">Clean energy.</span></span>
       </h2>
-      <p class="ma mb15 mctr fx-rise how-m-5" data-fx="reveal" >Close to the plant ingredients that are functional, built to work as one system. Lorem ipsum dolor sit, consectetur adipiscing elit.</p>
+      <p class="ma mb15 mctr fx-rise how-m-5" data-fx="reveal">Reduce brain fog. Support cellular health. Boost your energy naturally with functional ingredients formulated to help find your flow.</p>
 
       <div class="ma patwrap how-m-6" id="mPatWrap" aria-hidden="true"
         data-pine-img="{{ 'patl_pm.webp' | asset_url }}" data-pine-strokes="{{ 'strk_pm.json' | asset_url }}"
@@ -121,10 +122,17 @@
       <button type="button" class="msw-lbl pine how-m-34"  data-ming="pine">Pineapple Mango</button>
 
       <div class="mlist">
-        <div class="mli fx-slide how-m-35" data-fx="callouts" ><button type="button" class="mli-btn" aria-expanded="false" aria-controls="mli0"><span><span class="mli-t">Natural Caffeine + L-Theanine</span><span class="mli-s">Boosts natural energy</span></span><span class="mli-ico"><svg viewBox="0 0 10 10" aria-hidden="true"><path class="mli-ico-v" d="M5 .5v9" stroke="#302C4B" stroke-width="1.5" stroke-linecap="round"/><path d="M.5 5h9" stroke="#302C4B" stroke-width="1.5" stroke-linecap="round"/></svg></span></button><div class="mli-a" id="mli0" role="region"><div><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut et massa mi. Aliquam in hendrerit urna, pellentesque sit amet sapien fringilla.</p></div></div></div>
-        <div class="mli fx-slide how-m-36" data-fx="callouts" ><button type="button" class="mli-btn" aria-expanded="false" aria-controls="mli1"><span><span class="mli-t">Cognizin + L-Tyrosine</span><span class="mli-s">Enhances mental clarity</span></span><span class="mli-ico"><svg viewBox="0 0 10 10" aria-hidden="true"><path class="mli-ico-v" d="M5 .5v9" stroke="#302C4B" stroke-width="1.5" stroke-linecap="round"/><path d="M.5 5h9" stroke="#302C4B" stroke-width="1.5" stroke-linecap="round"/></svg></span></button><div class="mli-a" id="mli1" role="region"><div><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut et massa mi. Aliquam in hendrerit urna, pellentesque sit amet sapien fringilla.</p></div></div></div>
-        <div class="mli fx-slide how-m-37" data-fx="callouts" ><button type="button" class="mli-btn" aria-expanded="false" aria-controls="mli2"><span><span class="mli-t">Whole Flower Terpenes</span><span class="mli-s">Sharpens focus</span></span><span class="mli-ico"><svg viewBox="0 0 10 10" aria-hidden="true"><path class="mli-ico-v" d="M5 .5v9" stroke="#302C4B" stroke-width="1.5" stroke-linecap="round"/><path d="M.5 5h9" stroke="#302C4B" stroke-width="1.5" stroke-linecap="round"/></svg></span></button><div class="mli-a" id="mli2" role="region"><div><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut et massa mi. Aliquam in hendrerit urna, pellentesque sit amet sapien fringilla.</p></div></div></div>
-        <div class="mli fx-slide how-m-38" data-fx="callouts" ><button type="button" class="mli-btn" aria-expanded="false" aria-controls="mli3"><span><span class="mli-t">ALCAR + PQQ + B-Vitamins</span><span class="mli-s">Improves cellular health</span></span><span class="mli-ico"><svg viewBox="0 0 10 10" aria-hidden="true"><path class="mli-ico-v" d="M5 .5v9" stroke="#302C4B" stroke-width="1.5" stroke-linecap="round"/><path d="M.5 5h9" stroke="#302C4B" stroke-width="1.5" stroke-linecap="round"/></svg></span></button><div class="mli-a" id="mli3" role="region"><div><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut et massa mi. Aliquam in hendrerit urna, pellentesque sit amet sapien fringilla.</p></div></div></div>
+        {% assign mobile_panels = 'p1,p2,p3,p4' | split: ',' %}
+        {% assign mobile_titles = 'Natural Caffeine + L-Theanine|Cognizin + L-Tyrosine|Whole Flower Terpenes|ALCAR + PQQ + B-Vitamins' | split: '|' %}
+        {% assign mobile_subtitles = 'Boosts natural energy|Enhances mental clarity|Brightens energy|Supports energy at the cellular level' | split: '|' %}
+        {% for panel in mobile_panels %}
+          <div class="mli fx-slide" data-fx="callouts">
+            <button type="button" class="mli-btn" data-panel="{{ panel }}" aria-haspopup="dialog" aria-controls="ingDrw">
+              <span><span class="mli-t">{{ mobile_titles[forloop.index0] }}</span><span class="mli-s">{{ mobile_subtitles[forloop.index0] }}</span></span>
+              <span class="mli-ico" aria-hidden="true"><svg viewBox="0 0 10 10"><path d="M5 .5v9M.5 5h9" stroke="#302C4B" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+            </button>
+          </div>
+        {% endfor %}
       </div>
     </div>
   </section>

@@ -492,7 +492,7 @@
     })
   }
 
-  window.DEBuybox = { boot: boot }
+  window.DEBuybox = { boot: boot, formatMoney: formatMoney, sizeIndex: sizeIndex }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { boot() })
   else boot()
   document.addEventListener('shopify:section:load', function (e) { boot(e.target) })

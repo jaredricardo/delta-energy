@@ -266,18 +266,6 @@
     })
   }
 
-  function wireAccordion (section) {
-    if (!section) return
-    section.querySelectorAll('.mli-btn').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var item = btn.closest('.mli')
-        var isOpen = item.classList.contains('open')
-        item.classList.toggle('open', !isOpen)
-        btn.setAttribute('aria-expanded', String(!isOpen))
-      })
-    })
-  }
-
   document.addEventListener('DOMContentLoaded', function () {
     var how = document.getElementById('how')
     var mhow = document.getElementById('mhow')
@@ -287,6 +275,5 @@
     wireIngredients(mhow, document.getElementById('mIngToggle'), '[data-ming]', '#mclCan', '#mPatWrap', .75, 1300,
       mhow ? mhow.querySelector('.mcluster') : null,
       { box: { w: 140.12, h: 262.12, px: 69.69, py: 128.16, tilt: 0, k: 4.17 }, lift: function () { return 14 * uScale() } })
-    wireAccordion(mhow)
   })
 })()

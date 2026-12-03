@@ -12,6 +12,14 @@
 .co-t{font:700 22px/1.05 var(--de-font-display);letter-spacing:-.44px;color:var(--de-purple);white-space:nowrap}
 .co-s{font:500 16px/1.67 var(--de-font-display);letter-spacing:-.16px;color:var(--de-purple);white-space:nowrap}
 .co-r{text-align:right}
+.ingredient-callout{display:flex;align-items:center;gap:24px;padding:0;border:0;background:none;text-align:left;cursor:pointer}
+.ingredient-callout .co-ico{flex:none}
+.ingredient-callout .co-t,.ingredient-callout .co-s{display:block}
+.ingredient-callout--1{left:377px;top:360px;--rd:600ms}
+.ingredient-callout--2{right:377px;top:360px;flex-direction:row-reverse;text-align:right;--rd:740ms}
+.ingredient-callout--3{left:377px;top:511px;--rd:880ms}
+.ingredient-callout--4{right:377px;top:511px;flex-direction:row-reverse;text-align:right;--rd:1020ms}
+.how-d-5 .ln,.how-m-2 .ln{white-space:nowrap}
 .cluster{position:absolute;left:0;top:0;width:1920px;height:960px;pointer-events:none}
 .cl-set{position:absolute;inset:0;transition:opacity .55s ease,transform .75s var(--de-ease)}
 .cl-set img{position:absolute;max-width:none;display:block}

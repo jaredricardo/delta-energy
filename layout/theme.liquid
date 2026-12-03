@@ -82,7 +82,9 @@
 
   {% render 'mobile-nav' %}
   {% render 'cart-drawer' %}
-  {%- if template.name == 'product' or template.suffix == 'cherry' or template.suffix == 'pineapple' -%}
+  {%- if request.page_type == 'index' or template.name == 'product' or template.suffix == 'cherry' or template.suffix == 'pineapple' -%}
+    {{ 'ingredient-drawer.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'ingredient-drawer.js' | asset_url }}" defer="defer"></script>
     {% render 'product-ingredient-drawer' %}
   {%- endif -%}
 </body>
