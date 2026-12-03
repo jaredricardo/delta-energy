@@ -12,7 +12,7 @@
 .qa-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--de-ease)}
 .qa.open .qa-a{grid-template-rows:1fr}
 .qa-a>div{overflow:hidden}
-.qa-a p{margin:0;padding-top:16px;width:477px;font:500 16px/1.75 var(--de-font-display);letter-spacing:-.16px;color:var(--de-ink)}
+.qa-a p{margin:0;padding-top:16px;width:477px;font:500 calc(16px / var(--comp-scale, .5))/1.75 var(--de-font-display);letter-spacing:-.16px;color:var(--de-ink)}
 
 
 .faq-d-1{height:778px}
@@ -46,7 +46,7 @@
 .qa-ico{width:calc(24*var(--u));height:calc(24*var(--u))}
 .qa-ico svg{width:calc(9*var(--u));height:calc(9*var(--u))}
 .qa-ico path{transition:stroke .3s ease,transform .45s var(--de-ease);transform-origin:50% 50%}
-.qa-a p{padding-top:calc(8*var(--u));width:calc(293*var(--u));font:500 calc(14*var(--u))/1.75 var(--de-font-display);letter-spacing:calc(-.14*var(--u))}
+.ms-faq .qa-a p{padding-top:calc(8*var(--u));width:calc(293*var(--u));font:500 14px/1.75 var(--de-font-display);letter-spacing:calc(-.14*var(--u))}
 .ms-faq .mbot{position:absolute;bottom:0;left:0;width:calc(390*var(--u));height:0}
 
 .faq-m-1{left:calc(82.31*var(--u));top:calc(-45.38*var(--u));width:calc(126.92*var(--u));height:calc(113.15*var(--u));--dl:-2.6s;z-index:3}

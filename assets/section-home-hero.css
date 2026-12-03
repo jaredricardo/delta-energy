@@ -22,7 +22,7 @@
 @keyframes bump{40%{transform:scale(1.45)}}
 .hero-eyebrow{left:80px;top:190px}
 .headline{left:80px;top:236px;width:574px;margin:0;font:700 120px/.85 var(--de-font-display);letter-spacing:-6px;color:var(--de-purple)}
-.intro{left:80px;top:572px;width:425px;display:flex;flex-direction:column;align-items:flex-start;gap:32px}
+.intro{left:80px;top:500px;width:425px;display:flex;flex-direction:column;align-items:flex-start;gap:32px}
 .intro p{margin:0;font:500 18px/1.65 var(--de-font-display);letter-spacing:-.36px;color:rgb(48 44 75 / .85)}
 .cta{width:243px;height:50px;box-sizing:border-box;padding-left:23px;display:flex;align-items:center;gap:14px;border-radius:50px;background:rgb(255 255 255 / .75);border:1px solid rgb(48 44 75 / .2);backdrop-filter:blur(5px);font:600 16px/1.05 var(--de-font-display);letter-spacing:-.32px;color:var(--de-purple);text-decoration:none}
 .cta svg{transition:transform .35s var(--de-ease)}

@@ -89,7 +89,7 @@
 .what-m-2{left:calc(16*var(--u));top:calc(63*var(--u));width:calc(321*var(--u));--rd:80ms}
 .what-m-3{--i:0}
 .what-m-4{--i:1}
-.what-m-5{position:relative;margin-left:calc(16*var(--u));width:calc(321*var(--u));--rd:280ms}
+.ms-what .what-m-5{position:relative;margin-left:calc(16*var(--u));width:calc(321*var(--u));--rd:280ms}
 .what-m-products{position:relative;height:calc(372*var(--u));margin-top:calc(24*var(--u))}
 .what-m-6{left:calc(8*var(--u));top:0;--ry:40px}
 .what-m-7{left:calc(43*var(--u));top:calc(188.4*var(--u));width:calc(72.95*var(--u));height:calc(4.76*var(--u))}

@@ -352,14 +352,14 @@
           {%- assign benefit_key = 'autoship_benefit_' | append: n -%}
           {%- assign benefit = section.settings[benefit_key] -%}
           {%- if benefit != blank -%}
-            <li><svg width="17" height="17" viewBox="0 0 17 17" aria-hidden="true"><circle cx="8.5" cy="8.5" r="8.5" fill="#C3DF80"/><path d="M5.6 8.7l2 2 3.8-4" fill="none" stroke="#302C4B" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg>{{ benefit | escape | replace: '[percent]', pct_html }}</li>
+            <li><svg width="17" height="17" viewBox="0 0 17 17" aria-hidden="true"><circle cx="8.5" cy="8.5" r="8.5" fill="#C3DF80"/><path d="M5.6 8.7l2 2 3.8-4" fill="none" stroke="#302C4B" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{{ benefit | escape | replace: '[percent]', pct_html }}</span></li>
           {%- endif -%}
         {%- endfor -%}
       </ul>
     </button>
     <select class="delivery-frequency" data-delivery-frequency aria-label="Delivery frequency" hidden></select>
     <div class="opt-glide fx-fade" data-fx="reveal" aria-hidden="true" style="--rd:420ms"></div>
-    {%- if section.settings.show_details -%}
+    {%- if section.settings.show_details or request.page_type == 'index' -%}
       <div class="abs shipbar fx-rise" data-fx="reveal" style="left:1038px;top:924px;--ry:16px;--rd:300ms">
         {%- for n in (1..3) -%}
           {%- assign ship_key = 'shipping_' | append: n -%}
@@ -482,7 +482,7 @@
             {%- assign benefit_key = 'autoship_benefit_' | append: n -%}
             {%- assign benefit = section.settings[benefit_key] -%}
             {%- if benefit != blank -%}
-              <li><svg width="17" height="17" viewBox="0 0 17 17" aria-hidden="true"><circle cx="8.5" cy="8.5" r="8.5" fill="#C3DF80"/><path d="M5.6 8.7l2 2 3.8-4" fill="none" stroke="#302C4B" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg>{{ benefit | escape | replace: '[percent]', pct_html }}</li>
+              <li><svg width="17" height="17" viewBox="0 0 17 17" aria-hidden="true"><circle cx="8.5" cy="8.5" r="8.5" fill="#C3DF80"/><path d="M5.6 8.7l2 2 3.8-4" fill="none" stroke="#302C4B" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{{ benefit | escape | replace: '[percent]', pct_html }}</span></li>
             {%- endif -%}
           {%- endfor -%}
         </ul>
@@ -496,7 +496,7 @@
       <button type="button" class="matc fx-rise" data-fx="reveal" data-atc data-main-matc style="--rd:400ms"{% unless sv.available %} disabled{% endunless %}><span class="lbl" data-atc-label>{% if sv.available %}Add to Cart{% else %}Sold out{% endif %}</span><span class="done">Added ✓</span></button>
     </div>
   </section>
-  {%- if section.settings.show_details -%}
+  {%- if section.settings.show_details or request.page_type == 'index' -%}
     <section class="ms ms-p1" aria-label="Shipping and product details"><div class="mc">
       {%- capture ship_set -%}
         {%- for n in (1..3) -%}
@@ -505,8 +505,10 @@
         {%- endfor -%}
       {%- endcapture -%}
       <div class="ma mship" style="left:calc(16*var(--u));top:calc(1.86*var(--u))"><div class="mship-vp"><div class="mship-tk" data-ticker><span class="mship-set">{{ ship_set }}</span><span class="mship-set" aria-hidden="true">{{ ship_set }}</span></div></div></div>
-      {% render 'buybox-details', section: section %}
-      <div class="mpl fx-draw" data-fx="reveal"></div>
+      {%- if section.settings.show_details -%}
+        {% render 'buybox-details', section: section %}
+        <div class="mpl fx-draw" data-fx="reveal"></div>
+      {%- endif -%}
     </div></section>
   {%- endif -%}
 </div>

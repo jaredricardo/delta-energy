@@ -86,7 +86,7 @@ body.de-pdp-page .qa.open .qa-ico .qc{opacity:.5}
 body.de-pdp-page .qa-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
 body.de-pdp-page .qa.open .qa-a{grid-template-rows:1fr}
 body.de-pdp-page .qa-a>div{overflow:hidden}
-body.de-pdp-page .qa-a p{margin:0;padding-top:16px;width:477px;font:500 16px/1.75 var(--f-display);letter-spacing:-.16px;color:var(--ink-2)}
+body.de-pdp-page .qa-a p{margin:0;padding-top:16px;width:477px;font:500 calc(16px / var(--s))/1.75 var(--f-display);letter-spacing:-.16px;color:var(--ink-2)}
 body.de-pdp-page .drw{position:fixed;inset:0;z-index:60;visibility:hidden;transition:visibility 0s linear .55s;--k:var(--s)}
 body.de-pdp-page .drw.open{visibility:visible;transition:visibility 0s}
 body.de-pdp-page .drw:not(.open){pointer-events:none}
@@ -291,7 +291,7 @@ body.de-pdp-page .mqcol{position:relative;width:calc(358*var(--u));margin-left:c
 body.de-pdp-page .de-pdp-mobile .qa{box-sizing:border-box;border:1px solid var(--hair);border-radius:calc(10*var(--u));background:var(--paper);padding:calc(16*var(--u)) calc(10*var(--u)) calc(16*var(--u)) calc(14*var(--u))}
 body.de-pdp-page .de-pdp-mobile .qa-q{gap:calc(16*var(--u));font:800 calc(16*var(--u))/1.2 var(--f-display);letter-spacing:calc(-.64*var(--u));color:var(--navy-2);min-height:calc(24*var(--u))}
 body.de-pdp-page .de-pdp-mobile .qa-ico,body.de-pdp-page .de-pdp-mobile .qa-ico svg{width:calc(24*var(--u));height:calc(24*var(--u))}
-body.de-pdp-page .de-pdp-mobile .qa-a p{padding-top:calc(8*var(--u));width:calc(293*var(--u));font:500 calc(14*var(--u))/1.75 var(--f-display);letter-spacing:calc(-.14*var(--u))}
+body.de-pdp-page .de-pdp-mobile .qa-a p{padding-top:calc(8*var(--u));width:calc(293*var(--u));font:500 14px/1.75 var(--f-display);letter-spacing:calc(-.14*var(--u))}
 body.de-pdp-page .ms-faq .mbot{position:absolute;bottom:0;left:0;width:calc(390*var(--u));height:0}
 body.de-pdp-page .ms-p2{height:calc(481*var(--u))}
 body.de-pdp-page [data-pdp-section="product-ingredients"] .de-pdp-desktop .de-pdp-comp>p{top:270px !important}
