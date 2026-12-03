@@ -11,9 +11,7 @@
   "sections": {
     "main": {
       "type": "page-contact",
-      "settings": {
-        "phone": "(202) 555-0147"
-      }
+      "settings": {}
     }
   },
   "order": [

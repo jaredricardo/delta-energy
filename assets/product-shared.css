@@ -75,7 +75,7 @@ body.de-pdp-page .faq-bg{left:0;top:0;width:1920px;height:778px;background:linea
 body.de-pdp-page .qcol{position:absolute;width:574px;display:flex;flex-direction:column;gap:12px}
 body.de-pdp-page .qa{box-sizing:border-box;border:1px solid var(--hair);border-radius:15px;background:var(--paper);padding:24px 24px 24px 30px;transition:box-shadow .3s ease}
 body.de-pdp-page .qa:hover{box-shadow:0 10px 26px -18px rgb(48 44 75 / .45)}
-body.de-pdp-page .qa-q{display:flex;align-items:flex-start;justify-content:space-between;gap:23px;width:100%;padding:0;border:0;background:none;text-align:left;cursor:pointer;font:700 18px/1.2 var(--f-display);letter-spacing:-.72px;color:var(--navy-2);min-height:24px}
+body.de-pdp-page .qa-q{display:flex;align-items:flex-start;justify-content:space-between;gap:23px;width:100%;padding:0;border:0;background:none;text-align:left;cursor:pointer;font:800 calc(16*var(--u))/1.2 var(--f-display);letter-spacing:calc(-.64*var(--u));color:var(--navy-2);min-height:24px}
 body.de-pdp-page .qa-q span{padding-top:1px}
 body.de-pdp-page .qa-ico{flex:none;width:24px;height:24px}
 body.de-pdp-page .qa-ico svg{display:block;width:24px;height:24px}
