@@ -1,5 +1,5 @@
 /* Delta Energy — shared behaviour for the product page sections
-   (reviews, carousels, chart scrubber, reveal, parallax).
+   (carousels, chart scrubber, reveal, parallax).
    The buybox lives in section-product-buybox.js. Each product-* section loads
    this file, so it runs once and re-initialises on theme editor section loads. */
 ;(function () {
@@ -41,30 +41,6 @@
       document.body.style.setProperty('--s', main.clientWidth / 1920)
       document.body.style.setProperty('--uk', mobileScale())
     }
-    on(document, 'click', function (e) {
-      var button = e.target.closest('button, [data-hl], [data-close]')
-      if (!button) return
-      if (button.matches('[data-more]') && button.getAttribute('aria-disabled') !== 'true' && button.getAttribute('aria-busy') !== 'true') {
-        var list = button.parentElement, more = list.querySelector('.rv-more')
-        button.classList.add('loading')
-        button.setAttribute('aria-busy', 'true')
-        later(function () {
-          all(':scope > .rv, :scope > .mrv', list).slice(0, 4).forEach(function (review, index) {
-            var clone = review.cloneNode(true)
-            clone.classList.add('in')
-            clone.style.setProperty('--mi', index)
-            more.appendChild(clone)
-            more.appendChild(document.createElement('hr'))
-          })
-          var mobile = more.classList.contains('m')
-          var reviews = button.closest('[data-pdp-section="product-reviews"]')
-          reviews.style.setProperty(mobile ? '--rvxm' : '--rvx', more.scrollHeight + (mobile ? 24 * mobileScale() : 22) + 'px')
-          button.classList.remove('loading')
-          button.removeAttribute('aria-busy')
-          button.setAttribute('aria-disabled', 'true')
-        }, reduce ? 0 : 480)
-      }
-    })
     all('[data-dots]').forEach(function (dots) {
       var track = document.getElementById(dots.dataset.dots)
       var previous = -1

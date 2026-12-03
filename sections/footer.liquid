@@ -1,5 +1,4 @@
 {{ 'section-footer.css' | asset_url | stylesheet_tag }}
-<script src="{{ 'section-footer.js' | asset_url }}" defer="defer"></script>
 
 <footer class="de-footer" data-section-id="{{ section.id }}" data-section-type="footer">
   <div class="de-container de-footer__grid">
@@ -12,17 +11,26 @@
         {%- endif -%}
       </a>
       <p class="de-footer__heading">{{ section.settings.heading | default: 'Boost your inbox’ morale' }}</p>
+      {% comment %} <p class="de-footer__email-description">Sign up for email news and offers.</p> {% endcomment %}
 
-      <form class="de-footer__email" action="#" data-footer-email novalidate>
+      {% form 'customer', id: 'FooterNewsletter', class: 'de-footer__email' %}
+        <input type="hidden" name="contact[tags]" value="newsletter">
         <label class="visually-hidden" for="FooterEmail">Email address</label>
-        <input id="FooterEmail" type="email" placeholder="Enter email" aria-label="Email address" autocomplete="email" required>
+        <input id="FooterEmail" type="email" name="contact[email]" placeholder="Enter email" autocomplete="email" value="{{ form.email | escape }}" required{% if form.errors %} aria-invalid="true" aria-describedby="FooterEmailError"{% endif %}>
         <button type="submit" aria-label="Subscribe">
           <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false">
             <path d="m3 3 8 8M4 11h7V4" fill="none" stroke="#302952" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </button>
-        <span class="de-footer__email-note" data-footer-email-note>Thanks — you're on the list.</span>
-      </form>
+        {%- if form.posted_successfully? -%}
+          <p class="de-footer__email-note" role="status">Thanks for signing up. Check your email to confirm your subscription if required.</p>
+        {%- endif -%}
+        {%- if form.errors -%}
+          <div id="FooterEmailError" class="de-footer__email-error" role="alert">
+            {{ form.errors | default_errors }}
+          </div>
+        {%- endif -%}
+      {% endform %}
     </div>
 
     <nav class="de-footer__col" aria-label="Shop">
