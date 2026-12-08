@@ -13,6 +13,44 @@
     var observer = null
     var flavor = section.dataset.reviewFlavor
     var visibleCount = 4
+    var writeButton = section.querySelector('.de-reviews__write')
+    var widgetContainer = section.querySelector('.de-reviews__widget')
+    var widgetObserver = null
+    var widgetTimeout = null
+
+    if (writeButton && widgetContainer) {
+      var widget = widgetContainer.querySelector('.jdgm-review-widget')
+      var status = section.querySelector('.de-reviews__status')
+
+      function stopWaiting () {
+        if (widgetObserver) widgetObserver.disconnect()
+        widgetObserver = null
+        clearTimeout(widgetTimeout)
+      }
+
+      function openForm () {
+        var link = widget.querySelector('[data-testid="write-review-button"], .jdgm-write-rev-link')
+        if (!link) return false
+        if (link.matches('.jdgm-write-rev-link')) widgetContainer.hidden = false
+        link.click()
+        status.hidden = true
+        stopWaiting()
+        return true
+      }
+
+      writeButton.addEventListener('click', function () {
+        stopWaiting()
+        status.textContent = 'Loading review form...'
+        status.hidden = false
+        if (openForm()) return
+        widgetObserver = new MutationObserver(openForm)
+        widgetObserver.observe(widget, { childList: true, subtree: true })
+        widgetTimeout = setTimeout(function () {
+          stopWaiting()
+          status.textContent = 'The review form is unavailable. Please try again later.'
+        }, 10000)
+      })
+    }
 
     function render () {
       var matching = 0
@@ -48,7 +86,7 @@
       render()
     }
 
-    instances.set(section, { bindBuybox: bindBuybox, disconnect: function () { if (observer) observer.disconnect() } })
+    instances.set(section, { bindBuybox: bindBuybox, disconnect: function () { if (observer) observer.disconnect(); if (widgetObserver) widgetObserver.disconnect(); clearTimeout(widgetTimeout) } })
     bindBuybox()
     render()
   }

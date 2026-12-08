@@ -6,6 +6,13 @@
   if product.handle == 'delta-energy-drink-pineapple-mango' or template.suffix == 'pineapple'
     assign review_flavor = 'pine'
   endif
+  if product == blank
+    if template.suffix == 'pineapple'
+      assign product = all_products['delta-energy-drink-pineapple-mango']
+    elsif template.suffix == 'cherry'
+      assign product = all_products['delta-energy-drink-cherry-limeade']
+    endif
+  endif
 -%}
 {%- capture review_data -%}
 cherry|Megan R.|Really good. I was expecting it to be sweeter, but it's got a nice tartness to it. Would buy again.||
@@ -55,6 +62,7 @@ general|Amanda K.|I was curious about the ingredients, like the L-Theanine and C
     <div class="de-reviews__intro">
       <h2 id="ReviewsHeading-{{ section.id }}">Reviews</h2>
       <p>Don’t believe the hype? Don’t take our word for it.</p>
+      {% if product != blank %}<button class="de-reviews__write" type="button" aria-haspopup="dialog">Write a Review</button><p class="de-reviews__status" role="status" hidden></p>{% endif %}
     </div>
     <div>
       <div class="de-reviews__list" id="ReviewsList-{{ section.id }}">
@@ -70,6 +78,17 @@ general|Amanda K.|I was curious about the ingredients, like the L-Theanine and C
       <button class="de-reviews__more" type="button" aria-controls="ReviewsList-{{ section.id }}" hidden>Load More <span aria-hidden="true">+</span></button>
     </div>
   </div>
+  {% if product != blank %}
+  <div class="de-reviews__widget" hidden>
+      <!-- Start of Judge.me code -->
+      {% assign has_legacy = false %}
+      {% if product.metafields.judgeme.widget.size > 20 %}{% assign has_legacy = true %}{% endif %}
+      <div style='clear:both'></div>
+      <div id='judgeme_product_reviews' class='jdgm-widget jdgm-review-widget' data-product-title='{{ product.title | escape }}' data-id='{{ product.id }}' data-product-id='{{ product.id }}' data-widget='review' data-auto-install='false' data-shop-reviews-count='{{ shop.metafields.judgeme.shop_reviews_count | default: 0 | escape }}' data-entry-point='review_widget.js' data-entry-key='review-widget/main.js'>{% if has_legacy %}<div class='jdgm-legacy-widget-content' style='display: none;'>{{ product.metafields.judgeme.widget }}</div>{% endif %}</div>
+      {% if product.metafields.judgeme.review_widget_data %}<script>jdgm.data ||= {}; jdgm.data.reviewWidget ||= {}; jdgm.data.reviewWidget[{{ product.id }}] = {{ product.metafields.judgeme.review_widget_data }}</script>{% endif %}
+      <!-- End of Judge.me code -->
+  </div>
+  {% endif %}
 </section>
 
 {% schema %}
