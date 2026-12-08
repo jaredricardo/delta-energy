@@ -71,8 +71,8 @@
   </div>
 
   <picture class="contact-page__image">
-    <source media="(max-width: 767px)" srcset="{{ 'g_m_ct_golfer.webp' | asset_url }}">
-    <img src="{{ 'golf_background.webp' | asset_url }}" alt="Golfer holding a can of Delta Energy on the putting green" width="3840" height="1756" loading="lazy">
+    <source media="(max-width: 767px)" srcset="{{ 'g_m_ct_golfer.webp' | asset_url }}&amp;width=400 400w, {{ 'g_m_ct_golfer.webp' | asset_url }}&amp;width=640 640w, {{ 'g_m_ct_golfer.webp' | asset_url }}&amp;width=960 960w, {{ 'g_m_ct_golfer.webp' | asset_url }}&amp;width=1170 1170w" sizes="100vw">
+    <img src="{{ 'golf_background.webp' | asset_url }}&amp;width=2400" srcset="{{ 'golf_background.webp' | asset_url }}&amp;width=768 768w, {{ 'golf_background.webp' | asset_url }}&amp;width=1200 1200w, {{ 'golf_background.webp' | asset_url }}&amp;width=1800 1800w, {{ 'golf_background.webp' | asset_url }}&amp;width=2400 2400w" sizes="100vw" alt="Golfer holding a can of Delta Energy on the putting green" width="3840" height="1756" loading="lazy">
   </picture>
 </section>
 

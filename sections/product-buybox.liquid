@@ -404,7 +404,7 @@
         {%- for key in keys limit: slot_count -%}
           {%- if forloop.index == 1 -%}{%- assign p = p1 -%}{%- else -%}{%- assign p = p2 -%}{%- endif -%}
           {%- for m in p.media offset: 1 limit: 2 -%}
-            <img class="mslide" data-f="{{ key }}" data-v="{{ forloop.index }}" src="{{ m.preview_image | image_url: width: 1074 }}" alt="{{ m.alt | escape }}" loading="lazy" width="1444" height="1698">
+            <img class="mslide" data-f="{{ key }}" data-v="{{ forloop.index }}" src="{{ m.preview_image | image_url: width: 1074 }}" srcset="{{ m.preview_image | image_url: width: 320 }} 320w, {{ m.preview_image | image_url: width: 480 }} 480w, {{ m.preview_image | image_url: width: 640 }} 640w, {{ m.preview_image | image_url: width: 800 }} 800w, {{ m.preview_image | image_url: width: 1074 }} 1074w" sizes="92vw" alt="{{ m.alt | escape }}" loading="lazy" width="1444" height="1698">
           {%- endfor -%}
         {%- endfor -%}
         <ul class="mfeat">

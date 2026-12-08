@@ -1,0 +1,38 @@
+<section class="de-404" aria-labelledby="de-404-title">
+  <div class="de-404__content">
+    <p class="de-404__code" aria-hidden="true">404</p>
+    <h1 id="de-404-title" class="de-404__title">Page not found</h1>
+    <p class="de-404__copy">Sorry, we couldn't find the page you're looking for.</p>
+    <a class="de-btn de-btn--primary" href="{{ routes.root_url }}">Back to home</a>
+  </div>
+</section>
+
+{% style %}
+  .de-404{
+    display:grid;
+    min-height:560px;
+    place-items:center;
+    padding:80px 20px;
+    background:linear-gradient(180deg,var(--de-paper) 0%,#F1F3F4 100%);
+    text-align:center;
+  }
+  .de-404__content{width:min(100%,620px)}
+  .de-404__code{
+    margin:0 0 12px;
+    color:var(--de-crimson);
+    font:700 clamp(80px,16vw,160px)/.8 var(--de-font-display);
+    letter-spacing:-.06em;
+  }
+  .de-404__title{margin:0 0 16px;font-size:clamp(36px,6vw,58px);line-height:1}
+  .de-404__copy{margin:0 0 28px;color:var(--de-muted)}
+  @media(max-width:767px){
+    .de-404{min-height:440px;padding:64px 20px}
+  }
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "404 page",
+  "settings": []
+}
+{% endschema %}
