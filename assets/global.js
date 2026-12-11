@@ -187,6 +187,9 @@ window.DE = window.DE || {}
         { rootMargin: '0px 0px -8% 0px', threshold: 0.12 }
       )
       revealEls.forEach(function (el) { io.observe(el) })
+    } else {
+      revealEls.forEach(function (el) { el.classList.add('in') })
+    }
 
     /* smooth-scroll in-page jump links used across the homepage sections
        (desktop uses data-jump, mobile uses data-mjump) */
@@ -199,8 +202,5 @@ window.DE = window.DE || {}
         target.scrollIntoView({ behavior: 'smooth', block: 'start' })
       })
     })
-    } else {
-      revealEls.forEach(function (el) { el.classList.add('in') })
-    }
   })
 })()

@@ -447,6 +447,7 @@
         {%- endfor -%}
       </div>
 
+      <span id="mshop-options" class="ma" aria-hidden="true" style="top:calc(737.89*var(--u));scroll-margin-top:calc(90*var(--u))"></span>
       {%- if slot_count > 1 -%}
         <div class="ma mmono fx-rise" data-fx="reveal" style="left:calc(16*var(--u));top:calc(737.89*var(--u));--rd:200ms">Select Flavor:</div>
         {%- for key in keys limit: slot_count -%}
