@@ -35,7 +35,7 @@
         "color_1_light": "#f4cddd",
         "color_2_deep": "#e3a337",
         "color_2_light": "#f8e8ce",
-        "autoship_benefit_1": "Save [percent] and get free shipping over $50",
+        "autoship_benefit_1": "Save [percent] and get free shipping on every order",
         "autoship_benefit_2": "Automatic deliveries",
         "autoship_benefit_3": "Pause, swap, or cancel anytime",
         "show_details": false,
