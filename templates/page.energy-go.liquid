@@ -76,7 +76,9 @@ header.site .btn{min-height:40px;padding:0 18px;font-size:14px}
 .opt.plan{display:flex;justify-content:space-between;align-items:center;gap:10px}.opt.plan .pr{font-weight:800;font-size:17px;white-space:nowrap}
 .atc{width:100%;margin-top:18px;min-height:60px;font-size:18px}
 .assure{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;font-size:13.5px;color:var(--muted)}
-.assure li::before{content:"‚úì ";color:#588B0E;font-weight:800}
+.assure li::before,.ck::before{content:"";display:inline-block;width:.36em;height:.7em;border:solid #588B0E;border-width:0 .17em .17em 0;transform:rotate(45deg);margin:0 .55em .08em .15em}
+.hero .ck::before{border-color:var(--lime)}.star{display:inline-block;width:1em;height:1em;vertical-align:-.12em;fill:currentColor}
+.fight .fist{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:16px;background:var(--ink);color:var(--lime);margin-bottom:16px}.fight .fist svg{width:38px;height:38px}
 .err{display:none;margin-top:10px;color:#a1003f;font-size:14px;font-weight:700;text-align:center}
 /* taste */
 .taste{background:var(--paper);padding:52px 0}
@@ -128,7 +130,7 @@ header.site .btn{min-height:40px;padding:0 18px;font-size:14px}
 .faq summary{list-style:none;cursor:pointer;padding:18px 34px 18px 0;font-weight:800;font-size:17px;position:relative}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"+";position:absolute;right:4px;top:13px;font-size:26px;font-weight:500;color:var(--purple)}
-.faq details[open] summary::after{content:"‚Äì"}
+.faq details[open] summary::after{content:"–"}
 .faq details p{padding:0 0 18px;color:#3f3a59;font-size:16px}
 /* closer + footer */
 .closer{background:linear-gradient(160deg,#4a3f7c,var(--purple) 60%,var(--deep));color:#fff;padding:54px 0;text-align:center}
@@ -187,12 +189,12 @@ html.gated .gate{display:flex}html.gated body{overflow:hidden}
 <div class="art"><img src="https://delta-energy-go.vercel.app/assets/hero-cans.webp" alt="Delta Energy cans: Cherry Limeade and Pineapple Mango" width="699 867" height="" fetchpriority="high"></div>
 <div class="cta"><a class="btn" id="hero-cta" href="#pdp" data-cta="atc">Shop Delta Energy</a>
 <p class="from" id="hero-from"></p>
-<p class="trust"><span><span class="st" aria-hidden="true">‚òÖ‚òÖ‚òÖ‚òÖ‚òÖ</span> <b>4.88</b> from 16,000+ reviews of Delta's THC drinks</span><span>‚úì 30 day money back guarantee</span></p></div>
+<p class="trust"><span><span class="st" aria-hidden="true"><svg class="star" viewBox="0 0 24 24"><path d="M12 2.2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.8 5.9 21.1l1.2-6.9-5-4.8 6.9-.9z"/></svg><svg class="star" viewBox="0 0 24 24"><path d="M12 2.2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.8 5.9 21.1l1.2-6.9-5-4.8 6.9-.9z"/></svg><svg class="star" viewBox="0 0 24 24"><path d="M12 2.2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.8 5.9 21.1l1.2-6.9-5-4.8 6.9-.9z"/></svg><svg class="star" viewBox="0 0 24 24"><path d="M12 2.2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.8 5.9 21.1l1.2-6.9-5-4.8 6.9-.9z"/></svg><svg class="star" viewBox="0 0 24 24"><path d="M12 2.2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.8 5.9 21.1l1.2-6.9-5-4.8 6.9-.9z"/></svg></span> <b>4.88</b> from 16,000+ reviews of Delta's THC drinks</span><span class="ck">30 day money back guarantee</span></p></div>
 <div class="pressrow"><p class="mono">As seen in</p><ul><li class="serif">Forbes</li><li class="">Business Insider</li><li class="serif">Inc.</li><li class="">ABC News</li><li class="">WBTV</li><li class="">VICE</li></ul></div>
 <p class="fine">*No. 1 hemp-derived THC beverage brand in the U.S. convenience store channel, Nielsen data, 13 weeks ended Aug 29, 2025, as reported by BevNET (Sep 24, 2025). Delta Energy contains zero THC.</p>
-</div></section><section class="proof" data-section="press-proof" id="proof"><div class="wrap"><ul><li><b>#1*</b><span>THC drink brand in U.S. convenience stores</span></li><li><b>20 million+</b><span>Delta cans sold</span></li><li><b>4.88‚òÖ</b><span>from 16,000+ Delta reviews</span></li><li><b>Since 2020</b><span>family-owned</span></li></ul></div></section><section class="pdp" data-section="offer_bundle-pdp" id="pdp"><div class="wrap"><div class="grid">
+</div></section><section class="proof" data-section="press-proof" id="proof"><div class="wrap"><ul><li><b>#1*</b><span>THC drink brand in U.S. convenience stores</span></li><li><b>20 million+</b><span>Delta cans sold</span></li><li><b>4.88<svg class="star" viewBox="0 0 24 24"><path d="M12 2.2l3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.8 5.9 21.1l1.2-6.9-5-4.8 6.9-.9z"/></svg></b><span>from 16,000+ Delta reviews</span></li><li><b>Since 2020</b><span>family-owned</span></li></ul></div></section><section class="pdp" data-section="offer_bundle-pdp" id="pdp"><div class="wrap"><div class="grid">
 <div class="pic" aria-hidden="false"><img class="fr f1" id="pdp-f1" src="https://delta-energy-go.vercel.app/assets/fruit-cherry.webp" alt="" width="420" height="373"><img class="can" id="pdp-can" src="https://delta-energy-go.vercel.app/assets/can-cl.webp" alt="Delta Energy Cherry Limeade can" width="327" height="900"><img class="fr f2" id="pdp-f2" src="https://delta-energy-go.vercel.app/assets/fruit-lime.webp" alt="" width="420" height="440"></div>
-<div class="box" id="buybox"><h2>Delta Energy</h2><p class="stars">200mg natural caffeine ¬∑ Zero sugar ¬∑ 15 calories</p>
+<div class="box" id="buybox"><h2>Delta Energy</h2><p class="stars">200mg natural caffeine · Zero sugar · 15 calories</p>
 <p class="lab" id="l-fl">1. Pick your flavor</p>
 <div class="opts two" role="group" aria-labelledby="l-fl">
 <button type="button" class="opt fl" data-pick="flavor" data-pick-value="cl" aria-pressed="true"><img src="https://delta-energy-go.vercel.app/assets/can-cl.webp" alt="" width="327" height="900"><b>Cherry Limeade</b></button>
@@ -214,10 +216,10 @@ html.gated .gate{display:flex}html.gated body{overflow:hidden}
 </div></div></section><section class="stack on-dark" data-section="how_it_feels-stack" id="stack"><div class="wrap">
 <h2 class="h2">What's in the can.</h2><p class="lede">Caffeine for the lift, nootropics for focus, cannabis-derived terpenes for the mood. It&#x27;ll help you lock in and loosen up.</p>
 <ul class="chips"><li>Zero sugar</li><li>15 calories</li><li>Gluten free</li><li>Zero THC</li></ul>
-<ul class="ing"><li><i class="ic"><img src="https://delta-energy-go.vercel.app/assets/ic-bolt.svg" alt="" width="40" height="62" loading="lazy"></i><div><b>Smooth Energy</b><span>200mg natural caffeine from green tea + 250mg L-theanine</span></div></li><li><i class="ic"><img src="https://delta-energy-go.vercel.app/assets/ic-terp.svg" alt="" width="40" height="62" loading="lazy"></i><div><b>Mood Boost</b><span>Cannabis-derived whole-flower terpenes. Zero THC.</span></div></li><li><i class="ic"><img src="https://delta-energy-go.vercel.app/assets/ic-focus.svg" alt="" width="40" height="62" loading="lazy"></i><div><b>Mental Focus</b><span>250mg Cognizin¬Æ citicoline + 300mg L-tyrosine</span></div></li><li><i class="ic"><img src="https://delta-energy-go.vercel.app/assets/ic-cell.svg" alt="" width="40" height="62" loading="lazy"></i><div><b>Cellular Support</b><span>6 B vitamins, plus electrolytes</span></div></li></ul>
+<ul class="ing"><li><i class="ic"><img src="https://delta-energy-go.vercel.app/assets/ic-bolt.svg" alt="" width="40" height="62" loading="lazy"></i><div><b>Smooth Energy</b><span>200mg natural caffeine from green tea + 250mg L-theanine</span></div></li><li><i class="ic"><img src="https://delta-energy-go.vercel.app/assets/ic-terp.svg" alt="" width="40" height="62" loading="lazy"></i><div><b>Mood Boost</b><span>Cannabis-derived whole-flower terpenes. Zero THC.</span></div></li><li><i class="ic"><img src="https://delta-energy-go.vercel.app/assets/ic-focus.svg" alt="" width="40" height="62" loading="lazy"></i><div><b>Mental Focus</b><span>250mg Cognizin® citicoline + 300mg L-tyrosine</span></div></li><li><i class="ic"><img src="https://delta-energy-go.vercel.app/assets/ic-cell.svg" alt="" width="40" height="62" loading="lazy"></i><div><b>Cellular Support</b><span>6 B vitamins, plus electrolytes</span></div></li></ul>
 
 </div></section><section class="study" data-section="proof_reviews-study" id="study"><div class="wrap">
-<p class="mono k">EEG study ¬∑ November 2026</p>
+<p class="mono k">EEG study · November 2026</p>
 <h2 class="h2">Terpenes do more than flavor. A lab measured it.</h2>
 <p class="s-how"><b>What was compared:</b> adults drank either a terpene drink or a placebo drink, with no THC and no caffeine in either. Zentrela, an EEG research lab, read their brain activity for 90 minutes. Three terpene blends were tested, 17 to 19 people per drink.</p>
 <ul class="s-cards">
@@ -234,10 +236,11 @@ html.gated .gate{display:flex}html.gated body{overflow:hidden}
 <div><button type="button" class="vid" id="news-vid" data-src="https://delta-energy-go.vercel.app/assets/wbtv-energy.mp4" data-cta="video" aria-label="Play the WBTV story, 27 seconds"><img src="https://delta-energy-go.vercel.app/assets/wbtv-poster.webp" alt="Delta Energy cases in the Delta warehouse, from the WBTV story" width="960" height="404" loading="lazy"><span class="play" aria-hidden="true"></span></button>
 </div>
 <div class="qs">
-<div class="q"><p class="o sans">WBTV</p><blockquote>‚ÄúSherrie says his company has developed an energy drink that meets the federal THC guidelines, but he's also not willing to give up on the company he's built.‚Äù</blockquote><cite>WBTV News, Charlotte ¬∑ Dec 11, 2026</cite></div>
-<div class="q"><p class="o">Forbes</p><blockquote>‚ÄúDelta Beverages is the biggest name in the category.‚Äù</blockquote><cite>Kimberly Wilson, Forbes contributor ¬∑ ‚ÄúRunners Swapped The Post-Race Beer For THC Seltzer. The Federal Hemp Ban Puts That Habit On The Clock‚Äù ¬∑ Dec 8, 2026</cite></div>
+<div class="q"><p class="o sans">WBTV</p><blockquote>“Sherrie says his company has developed an energy drink that meets the federal THC guidelines, but he's also not willing to give up on the company he's built.”</blockquote><cite>WBTV News, Charlotte · Dec 11, 2026</cite></div>
+<div class="q"><p class="o">Forbes</p><blockquote>“Delta Beverages is the biggest name in the category.”</blockquote><cite>Kimberly Wilson, Forbes contributor · “Runners Swapped The Post-Race Beer For THC Seltzer. The Federal Hemp Ban Puts That Habit On The Clock” · Dec 8, 2026</cite></div>
 </div></div></div></section><section class="fight" data-section="brand_story-fight" id="fight"><div class="wrap">
-<h2 class="h2">We're not done fighting. <span aria-hidden="true">‚úä</span></h2>
+<span class="fist" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3.6" y="5.2" width="3.9" height="8.5" rx="1.95"/><rect x="7.9" y="3" width="3.9" height="10" rx="1.95"/><rect x="12.2" y="3" width="3.9" height="10" rx="1.95"/><rect x="16.5" y="5.2" width="3.9" height="8.5" rx="1.95"/><path d="M3.6 10.6h16.8v3.6a5.2 5.2 0 0 1-5.2 5.2H8.8a5.2 5.2 0 0 1-5.2-5.2z"/><rect x="7.6" y="18.4" width="8.8" height="3.6" rx=".9"/><path d="M6.4 14.6h7a1.9 1.9 0 0 0 0-3.8" fill="none" stroke="#221D39" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+<h2 class="h2">We're not done fighting.</h2>
 <p class="lede">North Carolina Senator Ted Budd urged the President to back the federal ban that took our THC drinks off the shelves. We think he got it wrong, and we're not going to stop until Ted Budd is defeated and adults can buy the drinks they love again.</p>
 <p class="lede">Delta Energy is how we stay in that fight. Every can keeps our team working and our doors open.</p>
 <a class="btn dark" href="#pdp" data-cta="atc">Back the fight. Shop Delta Energy</a>
@@ -254,7 +257,7 @@ html.gated .gate{display:flex}html.gated body{overflow:hidden}
 </div></section></main><footer data-section="footer-footer"><div class="wrap"><img src="https://delta-energy-go.vercel.app/assets/logo.webp" alt="Delta" width="492" height="168" loading="lazy">
 <nav><a href="https://drinkdeltaenergy.com/pages/frequently-asked-questions">FAQs</a><a href="https://drinkdeltaenergy.com/pages/contact">Contact us</a><a href="https://drinkdeltaenergy.com/policies/refund-policy">Refund policy</a><a href="https://drinkdeltaenergy.com/policies/privacy-policy">Privacy policy</a></nav>
 <p>Contains 200mg of caffeine per can. Not recommended for children, people sensitive to caffeine, or those who are pregnant or nursing.</p>
-<p style="margin-top:8px">¬© 2026 Delta Energy, Inc.</p></div></footer><div class="bar" id="bar" data-section="sticky_cta-buybar"><div class="t"><b id="bar-t"></b><span id="bar-s"></span></div><button type="button" class="btn dark" id="bar-atc" data-cta="atc">Check out</button></div><script>
+<p style="margin-top:8px">© 2026 Delta Energy, Inc.</p></div></footer><div class="bar" id="bar" data-section="sticky_cta-buybar"><div class="t"><b id="bar-t"></b><span id="bar-s"></span></div><button type="button" class="btn dark" id="bar-atc" data-cta="atc">Check out</button></div><script>
 (function(){
 var C={"flavors":{"cl":{"name":"Cherry Limeade","note":"Tart cherry. Fresh lime. Bright flavor.","can":"can-cl.webp","v":{"12":68318159470779,"16":68730411319483,"24":68318159503547}},"pm":{"name":"Pineapple Mango","note":"Sun-ripened mango. Tropical pineapple. Smooth and sweet.","can":"can-pm.webp","v":{"12":68318160289979,"16":68730518536379,"24":68318160322747}}},"packs":{"12":{"cans":12,"price":3499,"sub":3149},"16":{"cans":16,"price":4499,"sub":4049},"24":{"cans":24,"price":6299,"sub":5669}},"plan":160478363835,"pack16":true},T={"enabled":false,"lp":"energy-go-applovin","meta":null,"tiktok":null,"applovin":null},V="a",STORE="https://drinkdeltaenergy.com";
 var qs=new URLSearchParams(location.search),d=document,r=d.documentElement;
@@ -291,7 +294,7 @@ function render(){
  var p=C.packs[S.pack],pr=price(),f=C.flavors[S.flavor];
  $$("[data-pack]").forEach(function(b){var q=C.packs[b.getAttribute("data-pack")],c=S.plan==="sub"?q.sub:q.price;$(".pp",b).textContent=money(c);$(".pc",b).textContent=money(Math.round(c/q.cans))+" a can"});
  $("#pr-once").textContent=money(p.price);$("#pr-sub").textContent=money(p.sub);
- $("#atc").textContent=(S.plan==="sub"?"Subscribe":"Add to cart")+" ¬∑ "+money(pr);
+ $("#atc").textContent=(S.plan==="sub"?"Subscribe":"Add to cart")+" · "+money(pr);
  $("#pdp-can").src="https://delta-energy-go.vercel.app/assets/"+f.can;$("#pdp-can").alt="Delta Energy "+f.name+" can";
  $("#pdp-f1").src="https://delta-energy-go.vercel.app/assets/"+(S.flavor==="cl"?"fruit-cherry.webp":"fruit-mango.webp");$("#pdp-f2").src="https://delta-energy-go.vercel.app/assets/"+(S.flavor==="cl"?"fruit-lime.webp":"fruit-pineapple.webp");
  $("#bar-t").textContent=f.name+", "+p.cans+" cans";$("#bar-s").textContent=money(pr)+(S.plan==="sub"?" with Auto-ship, ships free":" one-time");
