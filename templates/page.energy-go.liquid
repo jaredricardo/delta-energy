@@ -6,324 +6,324 @@
 <link rel="preload" as="image" href="https://delta-energy-go.vercel.app/assets/hero-cans.webp">
 <!-- Tracking: Delta Energy ids only; no other brand's tracker is loaded on this page.
      PLACEHOLDER: Delta Energy first-party page tracker (not built yet). Markup carries data-section / data-cta / data-pick / data-faq so it can be switched on without edits. -->
-     <style>
-     :root{--ink:#221D39;--purple:#302C4B;--purple2:#302952;--deep:#1B172E;--lime:#C3DF80;--crimson:#CD0052;--amber:#DE9100;--gold:#ECA000;--paper:#FDFDFC;--tile:#F1F3F4;--muted:#6A6680;--hair:#D7D5DC;--white:#fff;--r:20px;--gut:20px;--ease:cubic-bezier(.22,1,.36,1)}
-     *{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}body{margin:0;font-family:"Manrope",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);font-size:16px;line-height:1.5;overflow-x:hidden}
-     img,video{max-width:100%;display:block}h1,h2,h3,p{margin:0}button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}
-     .wrap{max-width:1120px;margin:0 auto;padding:0 var(--gut)}
-     .mono{font-family:"Space Mono",ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.08em;font-size:12px}
-     .h2{font-weight:800;font-size:clamp(30px,7.6vw,52px);line-height:1.04;letter-spacing:-.025em}
-     .lede{font-size:17px;color:var(--muted);margin-top:14px;max-width:34em}
-     .on-dark .lede{color:#CFCBE0}
-     .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:58px;padding:0 28px;border-radius:100px;border:0;background:var(--lime);color:var(--ink);font-weight:800;font-size:17px;text-decoration:none;transition:transform .2s var(--ease),background .2s}
-     .btn:active{transform:scale(.98)}@media(hover:hover){.btn:hover{transform:translateY(-2px);background:#d3ec97}}
-     .btn.dark{background:var(--purple);color:#fff}@media(hover:hover){.btn.dark:hover{background:#433d6b}}
-     .note{display:block;margin-top:10px;padding:6px 10px;border:1px dashed #b98900;background:#FFF6D6;color:#5b4300;border-radius:8px;font:500 12px/1.35 "Manrope",sans-serif;text-transform:none;letter-spacing:0;text-align:left}
-     html.clean .note{display:none}
-     /* top bar + header */
-     .tb{background:var(--lime);color:var(--ink);text-align:center;font-weight:700;font-size:13.5px;padding:8px 12px}
-     header.site{position:sticky;top:0;z-index:40;background:rgba(253,253,252,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--hair)}
-     header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
-     header.site img{height:30px;width:auto}
-     header.site .btn{min-height:40px;padding:0 18px;font-size:14px}
-     /* hero */
-     .hero{background:radial-gradient(120% 90% at 80% 0%,#4a3f7c 0%,var(--purple) 45%,var(--deep) 100%);color:#fff;overflow:hidden}
-     .hero .wrap{display:grid;gap:8px;padding-top:26px;padding-bottom:30px}
-     .cred{display:inline-flex;align-items:center;gap:8px;align-self:start;justify-self:start;background:rgba(195,223,128,.14);border:1px solid rgba(195,223,128,.5);color:var(--lime);border-radius:100px;padding:7px 14px;font-weight:700;font-size:13.5px;line-height:1.25}
-     .hero h1{font-weight:800;font-size:clamp(36px,10.2vw,76px);line-height:.98;letter-spacing:-.035em;margin-top:14px}
-     .hero h1 em{font-style:normal;color:var(--lime)}
-     .hero .sub{font-size:17px;color:#DAD6EA;margin-top:14px;max-width:30em}
-     .hero .art{margin:4px -10px -6px;position:relative}
-     .hero .art img{width:auto;max-width:100%;max-height:270px;margin:0 auto;height:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
-     .hero .art.duo{display:flex;justify-content:center;gap:4%;padding:14px 0 6px}
-     .hero .art.duo img{width:27%;max-width:190px;max-height:none}.hero .art.duo img:first-child{transform:rotate(-7deg)}.hero .art.duo img:last-child{transform:rotate(7deg)}
-     .hero .cta{display:grid;gap:10px;margin-top:6px}
-     .hero .btn{width:100%}
-     .hero .from{font-size:15px;color:#DAD6EA;text-align:center}
-     .hero .from b{color:#fff}
-     .trust{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:#DAD6EA;margin-top:10px;justify-content:center}
-     .trust .st{color:var(--gold);letter-spacing:2px}
-     .pressrow{margin-top:18px;border-top:1px solid rgba(255,255,255,.16);padding-top:14px}
-     .pressrow p{color:#B9B4CF;text-align:center}
-     .pressrow ul{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px}
-     .pressrow li{font-weight:800;font-size:17px;letter-spacing:-.01em;color:#fff;opacity:.92}
-     .pressrow li.serif{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:19px}
-     .fine{font-size:11.5px;line-height:1.4;color:#A7A2BF;margin-top:14px}
-     /* proof band */
-     .proof{background:var(--paper)}
-     .proof ul{list-style:none;margin:0;padding:22px 0;display:grid;grid-template-columns:1fr 1fr;gap:16px 12px}
-     .proof li{text-align:center}.proof b{display:block;font-weight:800;font-size:27px;letter-spacing:-.02em;line-height:1.1}.proof span{display:block;font-size:13.5px;color:var(--muted);margin-top:3px}
-     /* buy box */
-     .pdp{background:var(--tile);padding:44px 0}
-     .pdp .grid{display:grid;gap:22px}
-     .pdp .pic{background:radial-gradient(90% 80% at 50% 30%,#fff 0%,#E6E3EE 100%);border-radius:var(--r);padding:22px 0 10px;display:flex;justify-content:center;align-items:flex-end;gap:10px;min-height:280px;position:relative;overflow:hidden}
-     .pdp .pic img.can{height:250px;width:auto;transition:opacity .25s}
-     .pdp .pic img.fr{position:absolute;width:92px;height:auto;opacity:.95}
-     .pdp .pic img.f1{left:6%;top:10%}.pdp .pic img.f2{right:6%;bottom:8%}
-     .box{background:#fff;border-radius:var(--r);padding:20px 16px}
-     .box h2{font-weight:800;font-size:28px;letter-spacing:-.02em;line-height:1.1}
-     .box .stars{font-size:14px;color:var(--muted);margin-top:6px}.box .stars i{color:var(--gold);font-style:normal;letter-spacing:2px}
-     .lab{font-weight:800;font-size:15px;margin:20px 0 9px}
-     .opts{display:grid;gap:9px}.opts.two{grid-template-columns:1fr 1fr}.opts.three{grid-template-columns:repeat(3,1fr)}
-     .opt{position:relative;text-align:left;background:#fff;border:2px solid var(--hair);border-radius:14px;padding:12px 12px;min-height:58px;transition:border-color .15s,background .15s}
-     .opt[aria-pressed="true"]{border-color:var(--purple);background:#F4F2FB}
-     @media(hover:hover){.opt:not([disabled]):hover{border-color:#9d97c2}}
-     .opt b{display:block;font-weight:800;font-size:16px;line-height:1.2}.opt span{display:block;font-size:13.5px;color:var(--muted);margin-top:2px}
-     .opt .tag{position:absolute;top:-11px;right:8px;white-space:nowrap;font-style:normal;background:var(--purple);color:#fff;border-radius:100px;font-size:12px;font-weight:800;padding:3px 9px}
-     .opt .tag.l{background:var(--lime);color:var(--ink)}
-     .opt[disabled]{opacity:.6;cursor:not-allowed}.opts.three .opt .tag{right:auto;left:50%;transform:translateX(-50%)}
-     .opt.fl{display:flex;align-items:center;gap:10px}.opt.fl img{height:54px;width:auto}
-     .opt.plan{display:flex;justify-content:space-between;align-items:center;gap:10px}.opt.plan .pr{font-weight:800;font-size:17px;white-space:nowrap}
-     .atc{width:100%;margin-top:18px;min-height:60px;font-size:18px}
-     .assure{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;font-size:13.5px;color:var(--muted)}
-     .assure li::before{content:"✓ ";color:#588B0E;font-weight:800}
-     .err{display:none;margin-top:10px;color:#a1003f;font-size:14px;font-weight:700;text-align:center}
-     /* taste */
-     .taste{background:var(--paper);padding:52px 0}
-     .fl-cards{display:grid;gap:14px;margin-top:26px}
-     .fl-card{border-radius:var(--r);padding:22px 18px 0;color:#fff;display:grid;grid-template-columns:1fr 104px;gap:8px;align-items:end;overflow:hidden;min-height:210px}
-     .fl-card.cl{background:linear-gradient(150deg,#E0336F,#9C0A45)}.fl-card.pm{background:linear-gradient(150deg,#F0A91B,#C97400)}
-     .fl-card h3{font-weight:800;font-size:26px;letter-spacing:-.02em;line-height:1.05}.fl-card p{font-size:15.5px;margin:8px 0 22px;opacity:.96}
-     .fl-card img{height:200px;width:auto;justify-self:end;margin-bottom:-26px;filter:drop-shadow(0 12px 18px rgba(0,0,0,.35))}
-     /* stack */
-     .stack{background:var(--purple);color:#fff;padding:52px 0}
-     .chips{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-     .chips li{border:1px solid rgba(255,255,255,.35);border-radius:100px;padding:7px 13px;font-weight:700;font-size:14px}
-     .ing{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:1fr;gap:10px}
-     .ing li{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:12px;display:flex;align-items:center;gap:14px}
-     .ing .ic{flex:none;width:64px;height:76px;border-radius:12px;background:var(--lime);display:flex;align-items:center;justify-content:center}.ing .ic img{width:auto;height:50px}
-     .ing b{display:block;font-weight:800;font-size:21px;letter-spacing:-.02em;color:var(--lime);line-height:1.1}.ing span{display:block;font-size:15px;color:#DAD6EA;margin-top:4px}
-     /* study */
-     .study{background:#EFEAFB;padding:52px 0}
-     .study .k{color:#5a4fa0;margin-bottom:10px}
-     .s-how{margin-top:18px;background:#fff;border-radius:16px;padding:14px 16px;font-size:15px}
-     .s-how b{font-weight:800}
-     .s-cards{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
-     .s-cards li{background:var(--purple);color:#fff;border-radius:16px;padding:16px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center}
-     .s-cards .n{grid-row:span 2;font-weight:800;font-size:34px;letter-spacing:-.03em;color:var(--lime);white-space:nowrap}
-     .s-cards b{font-weight:800;font-size:18px}.s-cards span{font-size:14px;color:#DAD6EA}
-     .study .src{font-size:12.5px;color:#5d587a;margin-top:14px;line-height:1.45}
-     /* news */
-     .news{background:var(--deep);color:#fff;padding:52px 0}
-     .news .grid{display:grid;gap:18px;margin-top:24px}
-     .vid{position:relative;border-radius:var(--r);overflow:hidden;background:#000;aspect-ratio:960/404;border:0;padding:0;width:100%;display:block}
-     .vid img,.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-     .vid .play{position:absolute;left:14px;bottom:14px;width:54px;height:54px;border-radius:50%;background:var(--lime);display:grid;place-items:center}
-     .vid .play::after{content:"";border-left:17px solid var(--ink);border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:4px}
-     .vid.on .play,.vid.on img{display:none}
-     .q{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:var(--r);padding:18px}
-     .q .o{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:22px}
-     .q .o.sans{font-family:inherit;font-weight:800;letter-spacing:-.01em}
-     .q blockquote{margin:10px 0 0;font-size:18px;line-height:1.4;font-weight:600}
-     .q cite{display:block;font-style:normal;font-size:13px;color:#B9B4CF;margin-top:10px}
-     /* retailers */
-     .fight{background:var(--lime);color:var(--ink);padding:52px 0}.fight .lede{color:#2c2748;max-width:36em}.fight .lede+.lede{margin-top:12px}.fight .btn{margin-top:22px}
-     .stores{background:var(--purple2);color:#fff;padding:48px 0}
-     .logos{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:18px 14px;align-items:center;justify-items:center}
-     .logos img{height:40px;width:auto;opacity:.95}
-     .stores .ship{margin-top:22px;font-weight:700;font-size:16px;color:var(--lime)}
-     /* faq */
-     .faq{background:var(--paper);padding:52px 0}
-     .faq details{border-bottom:1px solid var(--hair)}
-     .faq summary{list-style:none;cursor:pointer;padding:18px 34px 18px 0;font-weight:800;font-size:17px;position:relative}
-     .faq summary::-webkit-details-marker{display:none}
-     .faq summary::after{content:"+";position:absolute;right:4px;top:13px;font-size:26px;font-weight:500;color:var(--purple)}
-     .faq details[open] summary::after{content:"–"}
-     .faq details p{padding:0 0 18px;color:#3f3a59;font-size:16px}
-     /* closer + footer */
-     .closer{background:linear-gradient(160deg,#4a3f7c,var(--purple) 60%,var(--deep));color:#fff;padding:54px 0;text-align:center}
-     .closer .btn{margin-top:22px;width:100%;max-width:420px}
-     .closer img{height:190px;width:auto;margin:0 auto 12px;filter:drop-shadow(0 16px 24px rgba(0,0,0,.4))}
-     footer{background:var(--deep);color:#B9B4CF;padding:26px 0 96px;font-size:13px}
-     footer img{height:26px;width:auto;filter:brightness(0) invert(1);margin-bottom:12px}
-     footer nav{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;margin:10px 0 14px}
-     footer nav a{color:#fff;text-decoration:none;font-weight:600}
-     /* sticky bar */
-     .bar{position:fixed;left:0;right:0;bottom:0;z-index:45;background:#fff;border-top:1px solid var(--hair);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;transform:translateY(110%);transition:transform .3s var(--ease)}
-     .bar.show{transform:none}
-     .bar .t{flex:1;min-width:0;font-size:13.5px;color:var(--muted);line-height:1.25}.bar .t b{display:block;color:var(--ink);font-size:15.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-     .bar .btn{min-height:50px;padding:0 20px;font-size:16px;white-space:nowrap}
-     /* gate */
-     .gate{position:fixed;inset:0;z-index:100;background:radial-gradient(120% 90% at 50% 0%,#4a3f7c 0%,var(--purple) 50%,var(--deep) 100%);color:#fff;display:none;align-items:center;justify-content:center;padding:24px;text-align:center;overflow:auto}
-     html.gated .gate{display:flex}html.gated body{overflow:hidden}
-     .gate .in{max-width:400px;width:100%}
-     .gate .lg{height:34px;width:auto;margin:0 auto;filter:brightness(0) invert(1)}
-     .gate .cn{height:210px;width:auto;margin:22px auto 6px;filter:drop-shadow(0 18px 28px rgba(0,0,0,.45))}
-     .gate h2{font-weight:800;font-size:34px;letter-spacing:-.03em;line-height:1.05;margin-top:10px}
-     .gate p{color:#DAD6EA;margin-top:10px;font-size:16px}
-     .gate .bt{display:grid;gap:10px;margin-top:22px}
-     .gate .no{background:transparent;border:1.5px solid rgba(255,255,255,.5);color:#fff;border-radius:100px;min-height:54px;font-weight:700;font-size:16px}
-     .gate small{display:block;color:#A7A2BF;font-size:12px;margin-top:16px}
-     .gate .deny{display:none}.gate.denied .ask{display:none}.gate.denied .deny{display:block}
-     @media(min-width:900px){
-      :root{--gut:40px}
-       .hero .wrap{grid-template-columns:1.05fr .95fr;align-items:center;gap:10px 40px;padding-top:54px;padding-bottom:44px}
-        .hero .copy{grid-column:1}.hero .art{grid-column:2;grid-row:1/span 2;margin:0}.hero .art img{max-height:500px}.hero .art.duo img{max-height:none;max-width:210px}.hero .cta{grid-column:1;justify-items:start}.hero .btn{width:auto;min-width:300px}
-         .hero .from,.trust{text-align:left;justify-content:flex-start}
-          .pressrow,.hero .fine{grid-column:1/-1}
-           .proof ul{grid-template-columns:repeat(4,1fr);padding:30px 0}.proof b{font-size:34px}
-            .pdp{padding:72px 0}.pdp .grid{grid-template-columns:1fr 1fr;gap:36px;align-items:start}.pdp .pic{min-height:560px;position:sticky;top:84px}.pdp .pic img.can{height:460px}.pdp .pic img.fr{width:150px}
-             .box{padding:30px}
-              .taste,.stack,.study,.news,.fight,.faq{padding:84px 0}
-               .fl-cards{grid-template-columns:1fr 1fr}.fl-card{min-height:300px;grid-template-columns:1fr 130px;padding:30px 28px 0}.fl-card img{height:270px;margin-bottom:-30px}
-                .ing{grid-template-columns:1fr 1fr}
-                 .s-cards{grid-template-columns:repeat(3,1fr)}.s-cards li{grid-template-columns:1fr;gap:6px}.s-cards .n{grid-row:auto;font-size:44px}
-                  .news .grid{grid-template-columns:1.25fr 1fr;align-items:start}.news .qs{display:grid;gap:18px}
-                   .logos{grid-template-columns:repeat(4,1fr)}.logos img{height:48px}
-                    .faq .wrap{max-width:820px}
-                     footer{padding-bottom:40px}.bar{display:none}
-                     }
-                     </style></head><body><div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-h" data-section="other-gate"><div class="in">
-                     <img class="lg" src="https://delta-energy-go.vercel.app/assets/logo.webp" alt="Delta" width="492" height="168">
-                     <div class="ask"><img class="cn" src="https://delta-energy-go.vercel.app/assets/can-cl.webp" alt="" width="327" height="900">
-                     <h2 id="gate-h">Are you 18 or older?</h2>
-                     <div class="bt"><button type="button" class="btn" id="gate-yes" data-cta="gate_yes">Yes, I'm 18 or older</button><button type="button" class="no" id="gate-no" data-cta="gate_no">No, I'm under 18</button></div>
-                     <small>By entering you confirm you are at least 18 years old.</small></div>
-                     <div class="deny"><h2>Sorry, not yet.</h2><p>Delta Energy is for adults 18 and over.</p><div class="bt"><button type="button" class="no" id="gate-back">I tapped the wrong button</button></div></div>
-                     </div></div><div class="tb" data-section="other-topbar">New from Delta. <b>Free shipping when you subscribe.</b></div><header class="site" data-section="other-header"><div class="wrap"><a href="#hero" data-cta="logo" aria-label="Delta Energy"><img src="https://delta-energy-go.vercel.app/assets/logo.webp" alt="Delta" width="492" height="168"></a><a class="btn dark" href="#pdp" data-cta="atc">Shop now</a></div></header><main><section class="hero" data-section="hero-hero" id="hero"><div class="wrap">
-                     <div class="copy"><p class="cred">From the brand behind the #1 THC beverage in U.S. convenience stores*</p>
-                     <h1>A euphoric feeling like THC, <em>without the THC.</em></h1>
-                     <p class="sub">Every can is infused with our special ingredient: cannabis-derived terpenes, the compounds tied to the mood-lifting side of cannabis. 200mg of natural caffeine, zero sugar, zero THC.</p></div>
-                     <div class="art"><img src="https://delta-energy-go.vercel.app/assets/hero-cans.webp" alt="Delta Energy cans: Cherry Limeade and Pineapple Mango" width="699 867" height="" fetchpriority="high"></div>
-                     <div class="cta"><a class="btn" id="hero-cta" href="#pdp" data-cta="atc">Shop Delta Energy</a>
-                     <p class="from" id="hero-from"></p>
-                     <p class="trust"><span><span class="st" aria-hidden="true">★★★★★</span> <b>4.88</b> from 16,000+ reviews of Delta's THC drinks</span><span>✓ 30 day money back guarantee</span></p></div>
-                     <div class="pressrow"><p class="mono">As seen in</p><ul><li class="serif">Forbes</li><li class="">Business Insider</li><li class="serif">Inc.</li><li class="">ABC News</li><li class="">WBTV</li><li class="">VICE</li></ul></div>
-                     <p class="fine">*No. 1 hemp-derived THC beverage brand in the U.S. convenience store channel, Nielsen data, 13 weeks ended Aug 29, 2025, as reported by BevNET (Sep 24, 2025). Delta Energy contains zero THC.</p>
-                     </div></section><section class="proof" data-section="press-proof" id="proof"><div class="wrap"><ul><li><b>#1*</b><span>THC drink brand in U.S. convenience stores</span></li><li><b>20 million+</b><span>Delta cans sold</span></li><li><b>4.88★</b><span>from 16,000+ Delta reviews</span></li><li><b>Since 2020</b><span>family-owned</span></li></ul></div></section><section class="pdp" data-section="offer_bundle-pdp" id="pdp"><div class="wrap"><div class="grid">
-                     <div class="pic" aria-hidden="false"><img class="fr f1" id="pdp-f1" src="https://delta-energy-go.vercel.app/assets/fruit-cherry.webp" alt="" width="420" height="373"><img class="can" id="pdp-can" src="https://delta-energy-go.vercel.app/assets/can-cl.webp" alt="Delta Energy Cherry Limeade can" width="327" height="900"><img class="fr f2" id="pdp-f2" src="https://delta-energy-go.vercel.app/assets/fruit-lime.webp" alt="" width="420" height="440"></div>
-                     <div class="box" id="buybox"><h2>Delta Energy</h2><p class="stars">200mg natural caffeine · Zero sugar · 15 calories</p>
-                     <p class="lab" id="l-fl">1. Pick your flavor</p>
-                     <div class="opts two" role="group" aria-labelledby="l-fl">
-                     <button type="button" class="opt fl" data-pick="flavor" data-pick-value="cl" aria-pressed="true"><img src="https://delta-energy-go.vercel.app/assets/can-cl.webp" alt="" width="327" height="900"><b>Cherry Limeade</b></button>
-                     <button type="button" class="opt fl" data-pick="flavor" data-pick-value="pm" aria-pressed="false"><img src="https://delta-energy-go.vercel.app/assets/can-pm.webp" alt="" width="327" height="900"><b>Pineapple Mango</b></button></div>
-                     <p class="lab" id="l-pk">2. Pick your pack</p>
-                     <div class="opts three" role="group" aria-labelledby="l-pk"><button type="button" class="opt" data-pick="pack" data-pick-value="12" data-pack="12" aria-pressed="false"><b>12 cans</b><span class="pp"></span><span class="pc"></span></button><button type="button" class="opt" data-pick="pack" data-pick-value="16" data-pack="16" aria-pressed="false"><i class="tag">Coming soon</i><b>16 cans</b><span class="pp"></span><span class="pc"></span></button><button type="button" class="opt" data-pick="pack" data-pick-value="24" data-pack="24" aria-pressed="false"><i class="tag l">Best price</i><b>24 cans</b><span class="pp"></span><span class="pc"></span></button></div>
-                     <p class="lab" id="l-pl">3. How often?</p>
-                     <div class="opts" role="group" aria-labelledby="l-pl">
-                     <button type="button" class="opt plan" data-pick="plan" data-pick-value="sub" aria-pressed="true"><i class="tag l">Free shipping</i><span><b>Auto-ship, save 10%</b><span>Delivered monthly. Pause or cancel anytime.</span></span><span class="pr" id="pr-sub"></span></button>
-                     <button type="button" class="opt plan" data-pick="plan" data-pick-value="once" aria-pressed="false"><span><b>One-time purchase</b><span>Shipping calculated at checkout.</span></span><span class="pr" id="pr-once"></span></button></div>
-                     <button type="button" class="btn dark atc" id="atc" data-cta="atc">Add to cart</button>
-                     <p class="err" id="err" role="alert"></p>
-                     <ul class="assure"><li>In stock, ships now</li><li>30 day money back guarantee</li><li>Free shipping on subscriptions</li></ul>
-                     </div></div></div></section><section class="taste" data-section="why_different-taste" id="taste"><div class="wrap">
-                     <h2 class="h2">Tastes good. Feels even better.</h2><p class="lede">Terpenes are the aromatic compounds in the cannabis plant, and they help shape how cannabis makes you feel. We infuse every can with them, so you get a clean, euphoric buzz with zero THC. And it drinks like a crisp fruit soda: no sharp terpene taste.</p>
-                     <div class="fl-cards">
-                     <div class="fl-card cl"><div><h3>Cherry Limeade</h3><p>Tart cherry. Fresh lime. Bright flavor.</p></div><img src="https://delta-energy-go.vercel.app/assets/can-cl.webp" alt="Cherry Limeade can" width="327" height="900" loading="lazy"></div>
-                     <div class="fl-card pm"><div><h3>Pineapple Mango</h3><p>Sun-ripened mango. Tropical pineapple. Smooth and sweet.</p></div><img src="https://delta-energy-go.vercel.app/assets/can-pm.webp" alt="Pineapple Mango can" width="327" height="900" loading="lazy"></div>
-                     </div></div></section><section class="stack on-dark" data-section="how_it_feels-stack" id="stack"><div class="wrap">
-                     <h2 class="h2">What's in the can.</h2><p class="lede">Caffeine for the lift, nootropics for focus, cannabis-derived terpenes for the mood. It&#x27;ll help you lock in and loosen up.</p>
-                     <ul class="chips"><li>Zero sugar</li><li>15 calories</li><li>Gluten free</li><li>Zero THC</li></ul>
-                     <ul class="ing"><li><i class="ic"><img src="https://delta-energy-go.vercel.app/assets/ic-bolt.svg" alt="" width="40" height="62" loading="lazy"></i><div><b>Smooth Energy</b><span>200mg natural caffeine from green tea + 250mg L-theanine</span></div></li><li><i class="ic"><img src="https://delta-energy-go.vercel.app/assets/ic-terp.svg" alt="" width="40" height="62" loading="lazy"></i><div><b>Mood Boost</b><span>Cannabis-derived whole-flower terpenes. Zero THC.</span></div></li><li><i class="ic"><img src="https://delta-energy-go.vercel.app/assets/ic-focus.svg" alt="" width="40" height="62" loading="lazy"></i><div><b>Mental Focus</b><span>250mg Cognizin® citicoline + 300mg L-tyrosine</span></div></li><li><i class="ic"><img src="https://delta-energy-go.vercel.app/assets/ic-cell.svg" alt="" width="40" height="62" loading="lazy"></i><div><b>Cellular Support</b><span>6 B vitamins, plus electrolytes</span></div></li></ul>
-                     
-                     </div></section><section class="study" data-section="proof_reviews-study" id="study"><div class="wrap">
-                     <p class="mono k">EEG study · November 2026</p>
-                     <h2 class="h2">Terpenes do more than flavor. A lab measured it.</h2>
-                     <p class="s-how"><b>What was compared:</b> adults drank either a terpene drink or a placebo drink, with no THC and no caffeine in either. Zentrela, an EEG research lab, read their brain activity for 90 minutes. Three terpene blends were tested, 17 to 19 people per drink.</p>
-                     <ul class="s-cards">
-                     <li><span class="n">2 of 3</span><b>More relaxed</b><span>blends read as more relaxed than placebo</span></li>
-                     <li><span class="n">2 of 3</span><b>Less stress</b><span>blends showed lower stress readings than placebo</span></li>
-                     <li><span class="n">2 of 3</span><b>More clarity</b><span>blends showed more mental clarity than placebo</span></li>
-                     </ul>
-                     <p class="src">Zentrela study CUSIC-84, final reports Nov 9 to 10, 2026. Counts are blends with at least one statistically confirmed difference from placebo (p&lt;0.05). Results differed by blend and by time point. The study tested terpene drinks, not the finished Delta Energy can. Small study; not a health or medical claim.</p>
-                     
-                     </div></section><section class="news on-dark" data-section="press-news" id="news"><div class="wrap">
-                     <h2 class="h2">Our THC drinks got banned. We built this.</h2>
-                     <p class="lede">On December 11, a federal hemp ban took Delta's THC seltzers off the market. WBTV was in our warehouse that day.</p>
-                     <div class="grid">
-                     <div><button type="button" class="vid" id="news-vid" data-src="https://delta-energy-go.vercel.app/assets/wbtv-energy.mp4" data-cta="video" aria-label="Play the WBTV story, 27 seconds"><img src="https://delta-energy-go.vercel.app/assets/wbtv-poster.webp" alt="Delta Energy cases in the Delta warehouse, from the WBTV story" width="960" height="404" loading="lazy"><span class="play" aria-hidden="true"></span></button>
-                     </div>
-                     <div class="qs">
-                     <div class="q"><p class="o sans">WBTV</p><blockquote>“Sherrie says his company has developed an energy drink that meets the federal THC guidelines, but he's also not willing to give up on the company he's built.”</blockquote><cite>WBTV News, Charlotte · Dec 11, 2026</cite></div>
-                     <div class="q"><p class="o">Forbes</p><blockquote>“Delta Beverages is the biggest name in the category.”</blockquote><cite>Kimberly Wilson, Forbes contributor · “Runners Swapped The Post-Race Beer For THC Seltzer. The Federal Hemp Ban Puts That Habit On The Clock” · Dec 8, 2026</cite></div>
-                     </div></div></div></section><section class="fight" data-section="brand_story-fight" id="fight"><div class="wrap">
-                     <h2 class="h2">We're not done fighting. <span aria-hidden="true">✊</span></h2>
-                     <p class="lede">North Carolina Senator Ted Budd urged the President to back the federal ban that took our THC drinks off the shelves. We think he got it wrong, and we're not going to stop until Ted Budd is defeated and adults can buy the drinks they love again.</p>
-                     <p class="lede">Delta Energy is how we stay in that fight. Every can keeps our team working and our doors open.</p>
-                     <a class="btn dark" href="#pdp" data-cta="atc">Back the fight. Shop Delta Energy</a>
-                     
-                     </div></section><section class="stores on-dark" data-section="retailers-stores" id="stores"><div class="wrap">
-                     <h2 class="h2">A brand you've seen on the shelf.</h2><p class="lede">Delta&#x27;s THC drinks have been carried in 8,500+ stores across 27 states, including these.</p>
-                     <ul class="logos"><li><img src="https://delta-energy-go.vercel.app/assets/store-total-wine.webp" alt="Total Wine &amp; More" width="310" height="120" loading="lazy"></li><li><img src="https://delta-energy-go.vercel.app/assets/store-circle-k.webp" alt="Circle K" width="334" height="120" loading="lazy"></li><li><img src="https://delta-energy-go.vercel.app/assets/store-sprouts.webp" alt="Sprouts Farmers Market" width="299" height="120" loading="lazy"></li><li><img src="https://delta-energy-go.vercel.app/assets/store-winn-dixie.webp" alt="Winn-Dixie" width="368" height="120" loading="lazy"></li><li><img src="https://delta-energy-go.vercel.app/assets/store-abc.webp" alt="ABC Fine Wine &amp; Spirits" width="163" height="120" loading="lazy"></li><li><img src="https://delta-energy-go.vercel.app/assets/store-kwik-trip.webp" alt="Kwik Trip" width="299" height="120" loading="lazy"></li><li><img src="https://delta-energy-go.vercel.app/assets/store-lowes-foods.webp" alt="Lowes Foods" width="176" height="120" loading="lazy"></li><li><img src="https://delta-energy-go.vercel.app/assets/store-refuel.webp" alt="Refuel" width="227" height="120" loading="lazy"></li></ul>
-                     <p class="ship">Delta Energy ships to your door today.</p>
-                     
-                     </div></section><section class="faq" data-section="faq-faq" id="faq"><div class="wrap"><h2 class="h2">Questions.</h2><details data-faq="how-much-caffeine"><summary>How much caffeine is in a can?</summary><p>Every can of Delta Energy contains 200mg of caffeine, naturally sourced from green tea.</p></details><details data-faq="does-it-contain-thc"><summary>Does Delta Energy contain THC?</summary><p>No. Delta Energy has zero THC. It is made by the team behind Delta&#x27;s THC seltzers, with the same care for flavor.</p></details><details data-faq="what-does-it-taste-like"><summary>What does it taste like?</summary><p>Like a crisp fruit soda. Cherry Limeade is tart cherry and fresh lime. Pineapple Mango is sun-ripened mango and tropical pineapple. Both are zero sugar.</p></details><details data-faq="how-will-it-make-me-feel"><summary>How will Delta Energy make me feel?</summary><p>It&#x27;ll help you lock in and loosen up. The formula pairs 200mg of caffeine with L-theanine, Cognizin, B vitamins and whole-flower terpenes for a focus-forward experience.</p></details><details data-faq="when-should-i-drink-it"><summary>When should I drink it?</summary><p>Whenever you need to focus: before a workout, at your desk, on a long drive. The only time you shouldn&#x27;t is right before bed.</p></details><details data-faq="how-does-auto-ship-work"><summary>How does Auto-ship work?</summary><p>Auto-ship saves 10% and ships free on every order. Deliveries are monthly, and you can pause or cancel anytime.</p></details><details data-faq="what-if-i-dont-love-it"><summary>What if I don&#x27;t love it?</summary><p>Every order comes with a 30 day money back guarantee.</p></details><details data-faq="why-18"><summary>Why do you ask if I&#x27;m 18?</summary><p>Each can has 200mg of caffeine, about two cups of coffee. We made Delta Energy for adults.</p></details></div></section><section class="closer on-dark" data-section="offer_bundle-closer" id="closer"><div class="wrap">
-                     <img src="https://delta-energy-go.vercel.app/assets/can-pm-tilt.webp" alt="" width="489" height="900" loading="lazy">
-                     <h2 class="h2">Same Delta. New kind of lift.</h2>
-                     <a class="btn" href="#pdp" data-cta="atc" id="closer-cta">Shop Delta Energy</a>
-                     </div></section></main><footer data-section="footer-footer"><div class="wrap"><img src="https://delta-energy-go.vercel.app/assets/logo.webp" alt="Delta" width="492" height="168" loading="lazy">
-                     <nav><a href="https://drinkdeltaenergy.com/pages/frequently-asked-questions">FAQs</a><a href="https://drinkdeltaenergy.com/pages/contact">Contact us</a><a href="https://drinkdeltaenergy.com/policies/refund-policy">Refund policy</a><a href="https://drinkdeltaenergy.com/policies/privacy-policy">Privacy policy</a></nav>
-                     <p>Contains 200mg of caffeine per can. Not recommended for children, people sensitive to caffeine, or those who are pregnant or nursing.</p>
-                     <p style="margin-top:8px">© 2026 Delta Energy, Inc.</p></div></footer><div class="bar" id="bar" data-section="sticky_cta-buybar"><div class="t"><b id="bar-t"></b><span id="bar-s"></span></div><button type="button" class="btn dark" id="bar-atc" data-cta="atc">Check out</button></div><script>
-                     (function(){
-                     var C={"flavors":{"cl":{"name":"Cherry Limeade","note":"Tart cherry. Fresh lime. Bright flavor.","can":"can-cl.webp","v":{"12":68318159470779,"16":68730411319483,"24":68318159503547}},"pm":{"name":"Pineapple Mango","note":"Sun-ripened mango. Tropical pineapple. Smooth and sweet.","can":"can-pm.webp","v":{"12":68318160289979,"16":68730518536379,"24":68318160322747}}},"packs":{"12":{"cans":12,"price":3499,"sub":3149},"16":{"cans":16,"price":4499,"sub":4049},"24":{"cans":24,"price":6299,"sub":5669}},"plan":160478363835,"pack16":true},T={"enabled":false,"lp":"energy-go-applovin","meta":null,"tiktok":null,"applovin":null},V="a",STORE="https://drinkdeltaenergy.com";
-                     var qs=new URLSearchParams(location.search),d=document,r=d.documentElement;
-                     if(qs.get("clean")==="1")r.classList.add("clean");
-                     if(qs.get("p16")==="demo")C.pack16="demo";
-                     /* ---- tracking shim: only Delta Energy ids; off on the preview (T.enabled=false) ---- */
-                     window.deEvents=[];
-                     function track(ev,p){window.deEvents.push({ev:ev,p:p||{},t:Date.now()});if(!T.enabled)return;
-                      try{if(T.meta&&window.fbq){var m={page_view:"PageView",view_content:"ViewContent",add_to_cart:"AddToCart",begin_checkout:"InitiateCheckout"}[ev];if(m)fbq("track",m,p&&p.value?{value:p.value,currency:"USD",content_ids:[String(p.variant)],content_type:"product"}:{})}
-                       if(T.tiktok&&window.ttq){var k={view_content:"ViewContent",add_to_cart:"AddToCart",begin_checkout:"InitiateCheckout"}[ev];if(k)ttq.track(k,p&&p.value?{value:p.value,currency:"USD",content_id:String(p.variant)}:{})}
-                        if(T.applovin&&window.axon){var a={page_view:"page_view",view_content:"view_item",add_to_cart:"add_to_cart",begin_checkout:"begin_checkout"}[ev];if(a)axon("track",a,p&&p.value?{value:p.value,currency:"USD"}:{})}}catch(e){}}
-                        function loadPixels(){if(!T.enabled)return;
-                         if(T.meta){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,d,"script","https://connect.facebook.net/en_US/fbevents.js");fbq("init",T.meta)}
-                          if(T.tiktok){!function(w,d,t){w.TiktokAnalyticsObject=t;var q=w[t]=w[t]||[];q.methods=["page","track","identify"];q.setAndDefer=function(o,m){o[m]=function(){o.push([m].concat([].slice.call(arguments,0)))}};for(var i=0;i<q.methods.length;i++)q.setAndDefer(q,q.methods[i]);q.load=function(id){var s=d.createElement("script");s.async=!0;s.src="https://analytics.tiktok.com/i18n/pixel/events.js?sdkid="+id+"&lib="+t;d.head.appendChild(s)};q.load(T.tiktok);q.page()}(window,d,"ttq")}
-                           /* AppLovin (Axon) pixel: PLACEHOLDER. No Delta Energy AppLovin pixel exists yet; add its loader here when T.applovin is set. */
-                           }
-                           /* ---- age gate (18+, our choice) ---- */
-                           var GK="de_age_ok",gate=d.getElementById("gate");
-                           function gateOk(){try{var v=JSON.parse(localStorage.getItem(GK)||"null");return v&&Date.now()-v.t<30*864e5}catch(e){return false}}
-                           if(qs.get("gate")==="reset"){try{localStorage.removeItem(GK)}catch(e){}}
-                           function openPage(){r.classList.remove("gated");loadPixels();track("page_view");}
-                           if(gateOk())openPage();else{r.classList.add("gated");track("gate_view")}
-                           d.getElementById("gate-yes").addEventListener("click",function(){try{localStorage.setItem(GK,JSON.stringify({t:Date.now()}))}catch(e){}track("gate_yes");openPage()});
-                           d.getElementById("gate-no").addEventListener("click",function(){gate.classList.add("denied");track("gate_no")});
-                           d.getElementById("gate-back").addEventListener("click",function(){gate.classList.remove("denied")});
-                           /* ---- picker ---- */
-                           var S={flavor:"cl",pack:"12",plan:"sub"};
-                           function $(s,c){return (c||d).querySelector(s)}function $$(s,c){return [].slice.call((c||d).querySelectorAll(s))}
-                           function money(c){return "$"+(c/100).toFixed(2)}
-                           function price(){var p=C.packs[S.pack];return S.plan==="sub"?p.sub:p.price}
-                           function variant(){return C.flavors[S.flavor].v[S.pack]}
-                           function render(){
-                            $$("[data-pick]").forEach(function(b){var k=b.getAttribute("data-pick"),v=b.getAttribute("data-pick-value");if(k in S)b.setAttribute("aria-pressed",String(S[k]===v))});
-                             var p=C.packs[S.pack],pr=price(),f=C.flavors[S.flavor];
-                              $$("[data-pack]").forEach(function(b){var q=C.packs[b.getAttribute("data-pack")],c=S.plan==="sub"?q.sub:q.price;$(".pp",b).textContent=money(c);$(".pc",b).textContent=money(Math.round(c/q.cans))+" a can"});
-                               $("#pr-once").textContent=money(p.price);$("#pr-sub").textContent=money(p.sub);
-                                $("#atc").textContent=(S.plan==="sub"?"Subscribe":"Add to cart")+" · "+money(pr);
-                                 $("#pdp-can").src="https://delta-energy-go.vercel.app/assets/"+f.can;$("#pdp-can").alt="Delta Energy "+f.name+" can";
-                                  $("#pdp-f1").src="https://delta-energy-go.vercel.app/assets/"+(S.flavor==="cl"?"fruit-cherry.webp":"fruit-mango.webp");$("#pdp-f2").src="https://delta-energy-go.vercel.app/assets/"+(S.flavor==="cl"?"fruit-lime.webp":"fruit-pineapple.webp");
-                                   $("#bar-t").textContent=f.name+", "+p.cans+" cans";$("#bar-s").textContent=money(pr)+(S.plan==="sub"?" with Auto-ship, ships free":" one-time");
-                                    var hf=$("#hero-from");if(hf){var q=C.packs["12"];hf.innerHTML="12 cans from <b>"+money(q.sub)+"</b> with Auto-ship, about <b>"+money(Math.round(q.sub/12))+"</b> a can"}
-                                     $("#err").style.display="none";
-                                     }
-                                     var p16=$('[data-pack="16"]');
-                                     if(!C.pack16){p16.disabled=true;p16.setAttribute("aria-disabled","true");$(".tag",p16).textContent="Coming soon"}else{$(".tag",p16).remove()}
-                                     d.addEventListener("click",function(ev){var b=ev.target.closest("[data-pick]");if(!b||b.disabled)return;var k=b.getAttribute("data-pick");if(!(k in S))return;S[k]=b.getAttribute("data-pick-value");track("pick",{pick:k,value:S[k]});render()});
-                                     /* ---- checkout on the Delta Energy store: clear the cart, add the one line (with the Auto-ship plan when picked), land on checkout.
-                                        Tested 12/12: /cart/<variant>:1 permalinks drop selling_plan, this route keeps it. ---- */
-                                        function checkoutUrl(){var v=variant();if(!v)return null;var q=["id="+v,"quantity=1"];
-                                         if(S.plan==="sub")q.push("selling_plan="+C.plan);
-                                          q.push("attributes[lp]="+encodeURIComponent(T.lp));q.push("attributes[lp_pick]="+encodeURIComponent(S.flavor+"-"+S.pack+"-"+S.plan));
-                                           ["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(function(k){var x=qs.get(k);if(x)q.push("attributes["+k+"]="+encodeURIComponent(x.slice(0,120)))});
-                                            q.push("return_to=/checkout");return STORE+"/cart/clear?return_to="+encodeURIComponent("/cart/add?"+q.join("&"))}
-                                            window.deCheckoutUrl=checkoutUrl;window.deState=S;
-                                            function go(){var u=checkoutUrl();if(!u){var e=$("#err");e.textContent="The 16-pack is not in the store yet. Pick 12 or 24 cans.";e.style.display="block";location.hash="#pdp";return}
-                                             track("add_to_cart",{variant:variant(),value:price()/100});track("begin_checkout",{variant:variant(),value:price()/100});
-                                              if(qs.get("dry")==="1"){window.deLastUrl=u;return}
-                                               /* On the store's own domain (after go-live) use the store's cart calls; anywhere else, or on any error, use the link. NOT TESTED until the page is on the domain. */
-                                                if(/(^|\.)drinkdeltaenergy\.com$/.test(location.hostname)&&window.fetch){var J={"Content-Type":"application/json"},it={id:variant(),quantity:1};if(S.plan==="sub")it.selling_plan=C.plan;
-                                                  var at={lp:T.lp,lp_pick:S.flavor+"-"+S.pack+"-"+S.plan};["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(function(k){var x=qs.get(k);if(x)at[k]=x.slice(0,120)});
-                                                    fetch("/cart/clear.js",{method:"POST",headers:J}).then(function(){return fetch("/cart/add.js",{method:"POST",headers:J,body:JSON.stringify({items:[it]})})}).then(function(r){if(!r.ok)throw 0;return fetch("/cart/update.js",{method:"POST",headers:J,body:JSON.stringify({attributes:at})})}).then(function(){location.href="/checkout"}).catch(function(){location.href=u});return}
-                                                     location.href=u}
-                                                     $("#atc").addEventListener("click",go);$("#bar-atc").addEventListener("click",go);
-                                                     /* ---- sticky bar: after the hero button leaves, hidden while the buy box is on screen ---- */
-                                                     var bar=$("#bar"),past=false,inPdp=false;function sb(){bar.classList.toggle("show",past&&!inPdp&&!r.classList.contains("gated"))}
-                                                     if("IntersectionObserver" in window){new IntersectionObserver(function(e){past=!e[0].isIntersecting&&e[0].boundingClientRect.top<0;sb()}).observe($("#hero-cta"));new IntersectionObserver(function(e){inPdp=e[0].isIntersecting;sb()},{threshold:.15}).observe($("#buybox"))}
-                                                     /* ---- video: tap the picture to play ---- */
-                                                     var vb=$("#news-vid");if(vb)vb.addEventListener("click",function(){if(vb.classList.contains("on"))return;var v=d.createElement("video");v.src=vb.getAttribute("data-src");v.controls=true;v.playsInline=true;v.setAttribute("playsinline","");vb.appendChild(v);vb.classList.add("on");v.play();track("video_play")});
-                                                     $$(".faq details").forEach(function(x){x.addEventListener("toggle",function(){if(x.open)track("faq_open",{faq:x.getAttribute("data-faq")})})});
-                                                     render();track("view_content",{variant:variant(),value:price()/100});
-                                                     })();
-                                                     </script></body></html>{% endraw %} %} %}
+<style>
+:root{--ink:#221D39;--purple:#302C4B;--purple2:#302952;--deep:#1B172E;--lime:#C3DF80;--crimson:#CD0052;--amber:#DE9100;--gold:#ECA000;--paper:#FDFDFC;--tile:#F1F3F4;--muted:#6A6680;--hair:#D7D5DC;--white:#fff;--r:20px;--gut:20px;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}body{margin:0;font-family:"Manrope",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);font-size:16px;line-height:1.5;overflow-x:hidden}
+img,video{max-width:100%;display:block}h1,h2,h3,p{margin:0}button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 var(--gut)}
+.mono{font-family:"Space Mono",ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.08em;font-size:12px}
+.h2{font-weight:800;font-size:clamp(30px,7.6vw,52px);line-height:1.04;letter-spacing:-.025em}
+.lede{font-size:17px;color:var(--muted);margin-top:14px;max-width:34em}
+.on-dark .lede{color:#CFCBE0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:58px;padding:0 28px;border-radius:100px;border:0;background:var(--lime);color:var(--ink);font-weight:800;font-size:17px;text-decoration:none;transition:transform .2s var(--ease),background .2s}
+.btn:active{transform:scale(.98)}@media(hover:hover){.btn:hover{transform:translateY(-2px);background:#d3ec97}}
+.btn.dark{background:var(--purple);color:#fff}@media(hover:hover){.btn.dark:hover{background:#433d6b}}
+.note{display:block;margin-top:10px;padding:6px 10px;border:1px dashed #b98900;background:#FFF6D6;color:#5b4300;border-radius:8px;font:500 12px/1.35 "Manrope",sans-serif;text-transform:none;letter-spacing:0;text-align:left}
+html.clean .note{display:none}
+/* top bar + header */
+.tb{background:var(--lime);color:var(--ink);text-align:center;font-weight:700;font-size:13.5px;padding:8px 12px}
+header.site{position:sticky;top:0;z-index:40;background:rgba(253,253,252,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--hair)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+header.site img{height:30px;width:auto}
+header.site .btn{min-height:40px;padding:0 18px;font-size:14px}
+/* hero */
+.hero{background:radial-gradient(120% 90% at 80% 0%,#4a3f7c 0%,var(--purple) 45%,var(--deep) 100%);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;gap:8px;padding-top:26px;padding-bottom:30px}
+.cred{display:inline-flex;align-items:center;gap:8px;align-self:start;justify-self:start;background:rgba(195,223,128,.14);border:1px solid rgba(195,223,128,.5);color:var(--lime);border-radius:100px;padding:7px 14px;font-weight:700;font-size:13.5px;line-height:1.25}
+.hero h1{font-weight:800;font-size:clamp(36px,10.2vw,76px);line-height:.98;letter-spacing:-.035em;margin-top:14px}
+.hero h1 em{font-style:normal;color:var(--lime)}
+.hero .sub{font-size:17px;color:#DAD6EA;margin-top:14px;max-width:30em}
+.hero .art{margin:4px -10px -6px;position:relative}
+.hero .art img{width:auto;max-width:100%;max-height:270px;margin:0 auto;height:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
+.hero .art.duo{display:flex;justify-content:center;gap:4%;padding:14px 0 6px}
+.hero .art.duo img{width:27%;max-width:190px;max-height:none}.hero .art.duo img:first-child{transform:rotate(-7deg)}.hero .art.duo img:last-child{transform:rotate(7deg)}
+.hero .cta{display:grid;gap:10px;margin-top:6px}
+.hero .btn{width:100%}
+.hero .from{font-size:15px;color:#DAD6EA;text-align:center}
+.hero .from b{color:#fff}
+.trust{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:#DAD6EA;margin-top:10px;justify-content:center}
+.trust .st{color:var(--gold);letter-spacing:2px}
+.pressrow{margin-top:18px;border-top:1px solid rgba(255,255,255,.16);padding-top:14px}
+.pressrow p{color:#B9B4CF;text-align:center}
+.pressrow ul{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px}
+.pressrow li{font-weight:800;font-size:17px;letter-spacing:-.01em;color:#fff;opacity:.92}
+.pressrow li.serif{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:19px}
+.fine{font-size:11.5px;line-height:1.4;color:#A7A2BF;margin-top:14px}
+/* proof band */
+.proof{background:var(--paper)}
+.proof ul{list-style:none;margin:0;padding:22px 0;display:grid;grid-template-columns:1fr 1fr;gap:16px 12px}
+.proof li{text-align:center}.proof b{display:block;font-weight:800;font-size:27px;letter-spacing:-.02em;line-height:1.1}.proof span{display:block;font-size:13.5px;color:var(--muted);margin-top:3px}
+/* buy box */
+.pdp{background:var(--tile);padding:44px 0}
+.pdp .grid{display:grid;gap:22px}
+.pdp .pic{background:radial-gradient(90% 80% at 50% 30%,#fff 0%,#E6E3EE 100%);border-radius:var(--r);padding:22px 0 10px;display:flex;justify-content:center;align-items:flex-end;gap:10px;min-height:280px;position:relative;overflow:hidden}
+.pdp .pic img.can{height:250px;width:auto;transition:opacity .25s}
+.pdp .pic img.fr{position:absolute;width:92px;height:auto;opacity:.95}
+.pdp .pic img.f1{left:6%;top:10%}.pdp .pic img.f2{right:6%;bottom:8%}
+.box{background:#fff;border-radius:var(--r);padding:20px 16px}
+.box h2{font-weight:800;font-size:28px;letter-spacing:-.02em;line-height:1.1}
+.box .stars{font-size:14px;color:var(--muted);margin-top:6px}.box .stars i{color:var(--gold);font-style:normal;letter-spacing:2px}
+.lab{font-weight:800;font-size:15px;margin:20px 0 9px}
+.opts{display:grid;gap:9px}.opts.two{grid-template-columns:1fr 1fr}.opts.three{grid-template-columns:repeat(3,1fr)}
+.opt{position:relative;text-align:left;background:#fff;border:2px solid var(--hair);border-radius:14px;padding:12px 12px;min-height:58px;transition:border-color .15s,background .15s}
+.opt[aria-pressed="true"]{border-color:var(--purple);background:#F4F2FB}
+@media(hover:hover){.opt:not([disabled]):hover{border-color:#9d97c2}}
+.opt b{display:block;font-weight:800;font-size:16px;line-height:1.2}.opt span{display:block;font-size:13.5px;color:var(--muted);margin-top:2px}
+.opt .tag{position:absolute;top:-11px;right:8px;white-space:nowrap;font-style:normal;background:var(--purple);color:#fff;border-radius:100px;font-size:12px;font-weight:800;padding:3px 9px}
+.opt .tag.l{background:var(--lime);color:var(--ink)}
+.opt[disabled]{opacity:.6;cursor:not-allowed}.opts.three .opt .tag{right:auto;left:50%;transform:translateX(-50%)}
+.opt.fl{display:flex;align-items:center;gap:10px}.opt.fl img{height:54px;width:auto}
+.opt.plan{display:flex;justify-content:space-between;align-items:center;gap:10px}.opt.plan .pr{font-weight:800;font-size:17px;white-space:nowrap}
+.atc{width:100%;margin-top:18px;min-height:60px;font-size:18px}
+.assure{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;font-size:13.5px;color:var(--muted)}
+.assure li::before{content:"‚úì ";color:#588B0E;font-weight:800}
+.err{display:none;margin-top:10px;color:#a1003f;font-size:14px;font-weight:700;text-align:center}
+/* taste */
+.taste{background:var(--paper);padding:52px 0}
+.fl-cards{display:grid;gap:14px;margin-top:26px}
+.fl-card{border-radius:var(--r);padding:22px 18px 0;color:#fff;display:grid;grid-template-columns:1fr 104px;gap:8px;align-items:end;overflow:hidden;min-height:210px}
+.fl-card.cl{background:linear-gradient(150deg,#E0336F,#9C0A45)}.fl-card.pm{background:linear-gradient(150deg,#F0A91B,#C97400)}
+.fl-card h3{font-weight:800;font-size:26px;letter-spacing:-.02em;line-height:1.05}.fl-card p{font-size:15.5px;margin:8px 0 22px;opacity:.96}
+.fl-card img{height:200px;width:auto;justify-self:end;margin-bottom:-26px;filter:drop-shadow(0 12px 18px rgba(0,0,0,.35))}
+/* stack */
+.stack{background:var(--purple);color:#fff;padding:52px 0}
+.chips{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{border:1px solid rgba(255,255,255,.35);border-radius:100px;padding:7px 13px;font-weight:700;font-size:14px}
+.ing{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:1fr;gap:10px}
+.ing li{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:12px;display:flex;align-items:center;gap:14px}
+.ing .ic{flex:none;width:64px;height:76px;border-radius:12px;background:var(--lime);display:flex;align-items:center;justify-content:center}.ing .ic img{width:auto;height:50px}
+.ing b{display:block;font-weight:800;font-size:21px;letter-spacing:-.02em;color:var(--lime);line-height:1.1}.ing span{display:block;font-size:15px;color:#DAD6EA;margin-top:4px}
+/* study */
+.study{background:#EFEAFB;padding:52px 0}
+.study .k{color:#5a4fa0;margin-bottom:10px}
+.s-how{margin-top:18px;background:#fff;border-radius:16px;padding:14px 16px;font-size:15px}
+.s-how b{font-weight:800}
+.s-cards{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.s-cards li{background:var(--purple);color:#fff;border-radius:16px;padding:16px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center}
+.s-cards .n{grid-row:span 2;font-weight:800;font-size:34px;letter-spacing:-.03em;color:var(--lime);white-space:nowrap}
+.s-cards b{font-weight:800;font-size:18px}.s-cards span{font-size:14px;color:#DAD6EA}
+.study .src{font-size:12.5px;color:#5d587a;margin-top:14px;line-height:1.45}
+/* news */
+.news{background:var(--deep);color:#fff;padding:52px 0}
+.news .grid{display:grid;gap:18px;margin-top:24px}
+.vid{position:relative;border-radius:var(--r);overflow:hidden;background:#000;aspect-ratio:960/404;border:0;padding:0;width:100%;display:block}
+.vid img,.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vid .play{position:absolute;left:14px;bottom:14px;width:54px;height:54px;border-radius:50%;background:var(--lime);display:grid;place-items:center}
+.vid .play::after{content:"";border-left:17px solid var(--ink);border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:4px}
+.vid.on .play,.vid.on img{display:none}
+.q{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:var(--r);padding:18px}
+.q .o{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:22px}
+.q .o.sans{font-family:inherit;font-weight:800;letter-spacing:-.01em}
+.q blockquote{margin:10px 0 0;font-size:18px;line-height:1.4;font-weight:600}
+.q cite{display:block;font-style:normal;font-size:13px;color:#B9B4CF;margin-top:10px}
+/* retailers */
+.fight{background:var(--lime);color:var(--ink);padding:52px 0}.fight .lede{color:#2c2748;max-width:36em}.fight .lede+.lede{margin-top:12px}.fight .btn{margin-top:22px}
+.stores{background:var(--purple2);color:#fff;padding:48px 0}
+.logos{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:18px 14px;align-items:center;justify-items:center}
+.logos img{height:40px;width:auto;opacity:.95}
+.stores .ship{margin-top:22px;font-weight:700;font-size:16px;color:var(--lime)}
+/* faq */
+.faq{background:var(--paper);padding:52px 0}
+.faq details{border-bottom:1px solid var(--hair)}
+.faq summary{list-style:none;cursor:pointer;padding:18px 34px 18px 0;font-weight:800;font-size:17px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:13px;font-size:26px;font-weight:500;color:var(--purple)}
+.faq details[open] summary::after{content:"‚Äì"}
+.faq details p{padding:0 0 18px;color:#3f3a59;font-size:16px}
+/* closer + footer */
+.closer{background:linear-gradient(160deg,#4a3f7c,var(--purple) 60%,var(--deep));color:#fff;padding:54px 0;text-align:center}
+.closer .btn{margin-top:22px;width:100%;max-width:420px}
+.closer img{height:190px;width:auto;margin:0 auto 12px;filter:drop-shadow(0 16px 24px rgba(0,0,0,.4))}
+footer{background:var(--deep);color:#B9B4CF;padding:26px 0 96px;font-size:13px}
+footer img{height:26px;width:auto;filter:brightness(0) invert(1);margin-bottom:12px}
+footer nav{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;margin:10px 0 14px}
+footer nav a{color:#fff;text-decoration:none;font-weight:600}
+/* sticky bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:45;background:#fff;border-top:1px solid var(--hair);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;transform:translateY(110%);transition:transform .3s var(--ease)}
+.bar.show{transform:none}
+.bar .t{flex:1;min-width:0;font-size:13.5px;color:var(--muted);line-height:1.25}.bar .t b{display:block;color:var(--ink);font-size:15.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .btn{min-height:50px;padding:0 20px;font-size:16px;white-space:nowrap}
+/* gate */
+.gate{position:fixed;inset:0;z-index:100;background:radial-gradient(120% 90% at 50% 0%,#4a3f7c 0%,var(--purple) 50%,var(--deep) 100%);color:#fff;display:none;align-items:center;justify-content:center;padding:24px;text-align:center;overflow:auto}
+html.gated .gate{display:flex}html.gated body{overflow:hidden}
+.gate .in{max-width:400px;width:100%}
+.gate .lg{height:34px;width:auto;margin:0 auto;filter:brightness(0) invert(1)}
+.gate .cn{height:210px;width:auto;margin:22px auto 6px;filter:drop-shadow(0 18px 28px rgba(0,0,0,.45))}
+.gate h2{font-weight:800;font-size:34px;letter-spacing:-.03em;line-height:1.05;margin-top:10px}
+.gate p{color:#DAD6EA;margin-top:10px;font-size:16px}
+.gate .bt{display:grid;gap:10px;margin-top:22px}
+.gate .no{background:transparent;border:1.5px solid rgba(255,255,255,.5);color:#fff;border-radius:100px;min-height:54px;font-weight:700;font-size:16px}
+.gate small{display:block;color:#A7A2BF;font-size:12px;margin-top:16px}
+.gate .deny{display:none}.gate.denied .ask{display:none}.gate.denied .deny{display:block}
+@media(min-width:900px){
+ :root{--gut:40px}
+ .hero .wrap{grid-template-columns:1.05fr .95fr;align-items:center;gap:10px 40px;padding-top:54px;padding-bottom:44px}
+ .hero .copy{grid-column:1}.hero .art{grid-column:2;grid-row:1/span 2;margin:0}.hero .art img{max-height:500px}.hero .art.duo img{max-height:none;max-width:210px}.hero .cta{grid-column:1;justify-items:start}.hero .btn{width:auto;min-width:300px}
+ .hero .from,.trust{text-align:left;justify-content:flex-start}
+ .pressrow,.hero .fine{grid-column:1/-1}
+ .proof ul{grid-template-columns:repeat(4,1fr);padding:30px 0}.proof b{font-size:34px}
+ .pdp{padding:72px 0}.pdp .grid{grid-template-columns:1fr 1fr;gap:36px;align-items:start}.pdp .pic{min-height:560px;position:sticky;top:84px}.pdp .pic img.can{height:460px}.pdp .pic img.fr{width:150px}
+ .box{padding:30px}
+ .taste,.stack,.study,.news,.fight,.faq{padding:84px 0}
+ .fl-cards{grid-template-columns:1fr 1fr}.fl-card{min-height:300px;grid-template-columns:1fr 130px;padding:30px 28px 0}.fl-card img{height:270px;margin-bottom:-30px}
+ .ing{grid-template-columns:1fr 1fr}
+ .s-cards{grid-template-columns:repeat(3,1fr)}.s-cards li{grid-template-columns:1fr;gap:6px}.s-cards .n{grid-row:auto;font-size:44px}
+ .news .grid{grid-template-columns:1.25fr 1fr;align-items:start}.news .qs{display:grid;gap:18px}
+ .logos{grid-template-columns:repeat(4,1fr)}.logos img{height:48px}
+ .faq .wrap{max-width:820px}
+ footer{padding-bottom:40px}.bar{display:none}
+}
+</style></head><body><div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-h" data-section="other-gate"><div class="in">
+<img class="lg" src="https://delta-energy-go.vercel.app/assets/logo.webp" alt="Delta" width="492" height="168">
+<div class="ask"><img class="cn" src="https://delta-energy-go.vercel.app/assets/can-cl.webp" alt="" width="327" height="900">
+<h2 id="gate-h">Are you 18 or older?</h2>
+<div class="bt"><button type="button" class="btn" id="gate-yes" data-cta="gate_yes">Yes, I'm 18 or older</button><button type="button" class="no" id="gate-no" data-cta="gate_no">No, I'm under 18</button></div>
+<small>By entering you confirm you are at least 18 years old.</small></div>
+<div class="deny"><h2>Sorry, not yet.</h2><p>Delta Energy is for adults 18 and over.</p><div class="bt"><button type="button" class="no" id="gate-back">I tapped the wrong button</button></div></div>
+</div></div><div class="tb" data-section="other-topbar">New from Delta. <b>Free shipping when you subscribe.</b></div><header class="site" data-section="other-header"><div class="wrap"><a href="#hero" data-cta="logo" aria-label="Delta Energy"><img src="https://delta-energy-go.vercel.app/assets/logo.webp" alt="Delta" width="492" height="168"></a><a class="btn dark" href="#pdp" data-cta="atc">Shop now</a></div></header><main><section class="hero" data-section="hero-hero" id="hero"><div class="wrap">
+<div class="copy"><p class="cred">From the brand behind the #1 THC beverage in U.S. convenience stores*</p>
+<h1>A euphoric feeling like THC, <em>without the THC.</em></h1>
+<p class="sub">Every can is infused with our special ingredient: cannabis-derived terpenes, the compounds tied to the mood-lifting side of cannabis. 200mg of natural caffeine, zero sugar, zero THC.</p></div>
+<div class="art"><img src="https://delta-energy-go.vercel.app/assets/hero-cans.webp" alt="Delta Energy cans: Cherry Limeade and Pineapple Mango" width="699 867" height="" fetchpriority="high"></div>
+<div class="cta"><a class="btn" id="hero-cta" href="#pdp" data-cta="atc">Shop Delta Energy</a>
+<p class="from" id="hero-from"></p>
+<p class="trust"><span><span class="st" aria-hidden="true">‚òÖ‚òÖ‚òÖ‚òÖ‚òÖ</span> <b>4.88</b> from 16,000+ reviews of Delta's THC drinks</span><span>‚úì 30 day money back guarantee</span></p></div>
+<div class="pressrow"><p class="mono">As seen in</p><ul><li class="serif">Forbes</li><li class="">Business Insider</li><li class="serif">Inc.</li><li class="">ABC News</li><li class="">WBTV</li><li class="">VICE</li></ul></div>
+<p class="fine">*No. 1 hemp-derived THC beverage brand in the U.S. convenience store channel, Nielsen data, 13 weeks ended Aug 29, 2025, as reported by BevNET (Sep 24, 2025). Delta Energy contains zero THC.</p>
+</div></section><section class="proof" data-section="press-proof" id="proof"><div class="wrap"><ul><li><b>#1*</b><span>THC drink brand in U.S. convenience stores</span></li><li><b>20 million+</b><span>Delta cans sold</span></li><li><b>4.88‚òÖ</b><span>from 16,000+ Delta reviews</span></li><li><b>Since 2020</b><span>family-owned</span></li></ul></div></section><section class="pdp" data-section="offer_bundle-pdp" id="pdp"><div class="wrap"><div class="grid">
+<div class="pic" aria-hidden="false"><img class="fr f1" id="pdp-f1" src="https://delta-energy-go.vercel.app/assets/fruit-cherry.webp" alt="" width="420" height="373"><img class="can" id="pdp-can" src="https://delta-energy-go.vercel.app/assets/can-cl.webp" alt="Delta Energy Cherry Limeade can" width="327" height="900"><img class="fr f2" id="pdp-f2" src="https://delta-energy-go.vercel.app/assets/fruit-lime.webp" alt="" width="420" height="440"></div>
+<div class="box" id="buybox"><h2>Delta Energy</h2><p class="stars">200mg natural caffeine ¬∑ Zero sugar ¬∑ 15 calories</p>
+<p class="lab" id="l-fl">1. Pick your flavor</p>
+<div class="opts two" role="group" aria-labelledby="l-fl">
+<button type="button" class="opt fl" data-pick="flavor" data-pick-value="cl" aria-pressed="true"><img src="https://delta-energy-go.vercel.app/assets/can-cl.webp" alt="" width="327" height="900"><b>Cherry Limeade</b></button>
+<button type="button" class="opt fl" data-pick="flavor" data-pick-value="pm" aria-pressed="false"><img src="https://delta-energy-go.vercel.app/assets/can-pm.webp" alt="" width="327" height="900"><b>Pineapple Mango</b></button></div>
+<p class="lab" id="l-pk">2. Pick your pack</p>
+<div class="opts three" role="group" aria-labelledby="l-pk"><button type="button" class="opt" data-pick="pack" data-pick-value="12" data-pack="12" aria-pressed="false"><b>12 cans</b><span class="pp"></span><span class="pc"></span></button><button type="button" class="opt" data-pick="pack" data-pick-value="16" data-pack="16" aria-pressed="false"><i class="tag">Coming soon</i><b>16 cans</b><span class="pp"></span><span class="pc"></span></button><button type="button" class="opt" data-pick="pack" data-pick-value="24" data-pack="24" aria-pressed="false"><i class="tag l">Best price</i><b>24 cans</b><span class="pp"></span><span class="pc"></span></button></div>
+<p class="lab" id="l-pl">3. How often?</p>
+<div class="opts" role="group" aria-labelledby="l-pl">
+<button type="button" class="opt plan" data-pick="plan" data-pick-value="sub" aria-pressed="true"><i class="tag l">Free shipping</i><span><b>Auto-ship, save 10%</b><span>Delivered monthly. Pause or cancel anytime.</span></span><span class="pr" id="pr-sub"></span></button>
+<button type="button" class="opt plan" data-pick="plan" data-pick-value="once" aria-pressed="false"><span><b>One-time purchase</b><span>Shipping calculated at checkout.</span></span><span class="pr" id="pr-once"></span></button></div>
+<button type="button" class="btn dark atc" id="atc" data-cta="atc">Add to cart</button>
+<p class="err" id="err" role="alert"></p>
+<ul class="assure"><li>In stock, ships now</li><li>30 day money back guarantee</li><li>Free shipping on subscriptions</li></ul>
+</div></div></div></section><section class="taste" data-section="why_different-taste" id="taste"><div class="wrap">
+<h2 class="h2">Tastes good. Feels even better.</h2><p class="lede">Terpenes are the aromatic compounds in the cannabis plant, and they help shape how cannabis makes you feel. We infuse every can with them, so you get a clean, euphoric buzz with zero THC. And it drinks like a crisp fruit soda: no sharp terpene taste.</p>
+<div class="fl-cards">
+<div class="fl-card cl"><div><h3>Cherry Limeade</h3><p>Tart cherry. Fresh lime. Bright flavor.</p></div><img src="https://delta-energy-go.vercel.app/assets/can-cl.webp" alt="Cherry Limeade can" width="327" height="900" loading="lazy"></div>
+<div class="fl-card pm"><div><h3>Pineapple Mango</h3><p>Sun-ripened mango. Tropical pineapple. Smooth and sweet.</p></div><img src="https://delta-energy-go.vercel.app/assets/can-pm.webp" alt="Pineapple Mango can" width="327" height="900" loading="lazy"></div>
+</div></div></section><section class="stack on-dark" data-section="how_it_feels-stack" id="stack"><div class="wrap">
+<h2 class="h2">What's in the can.</h2><p class="lede">Caffeine for the lift, nootropics for focus, cannabis-derived terpenes for the mood. It&#x27;ll help you lock in and loosen up.</p>
+<ul class="chips"><li>Zero sugar</li><li>15 calories</li><li>Gluten free</li><li>Zero THC</li></ul>
+<ul class="ing"><li><i class="ic"><img src="https://delta-energy-go.vercel.app/assets/ic-bolt.svg" alt="" width="40" height="62" loading="lazy"></i><div><b>Smooth Energy</b><span>200mg natural caffeine from green tea + 250mg L-theanine</span></div></li><li><i class="ic"><img src="https://delta-energy-go.vercel.app/assets/ic-terp.svg" alt="" width="40" height="62" loading="lazy"></i><div><b>Mood Boost</b><span>Cannabis-derived whole-flower terpenes. Zero THC.</span></div></li><li><i class="ic"><img src="https://delta-energy-go.vercel.app/assets/ic-focus.svg" alt="" width="40" height="62" loading="lazy"></i><div><b>Mental Focus</b><span>250mg Cognizin¬Æ citicoline + 300mg L-tyrosine</span></div></li><li><i class="ic"><img src="https://delta-energy-go.vercel.app/assets/ic-cell.svg" alt="" width="40" height="62" loading="lazy"></i><div><b>Cellular Support</b><span>6 B vitamins, plus electrolytes</span></div></li></ul>
+
+</div></section><section class="study" data-section="proof_reviews-study" id="study"><div class="wrap">
+<p class="mono k">EEG study ¬∑ November 2026</p>
+<h2 class="h2">Terpenes do more than flavor. A lab measured it.</h2>
+<p class="s-how"><b>What was compared:</b> adults drank either a terpene drink or a placebo drink, with no THC and no caffeine in either. Zentrela, an EEG research lab, read their brain activity for 90 minutes. Three terpene blends were tested, 17 to 19 people per drink.</p>
+<ul class="s-cards">
+<li><span class="n">2 of 3</span><b>More relaxed</b><span>blends read as more relaxed than placebo</span></li>
+<li><span class="n">2 of 3</span><b>Less stress</b><span>blends showed lower stress readings than placebo</span></li>
+<li><span class="n">2 of 3</span><b>More clarity</b><span>blends showed more mental clarity than placebo</span></li>
+</ul>
+<p class="src">Zentrela study CUSIC-84, final reports Nov 9 to 10, 2026. Counts are blends with at least one statistically confirmed difference from placebo (p&lt;0.05). Results differed by blend and by time point. The study tested terpene drinks, not the finished Delta Energy can. Small study; not a health or medical claim.</p>
+
+</div></section><section class="news on-dark" data-section="press-news" id="news"><div class="wrap">
+<h2 class="h2">Our THC drinks got banned. We built this.</h2>
+<p class="lede">On December 11, a federal hemp ban took Delta's THC seltzers off the market. WBTV was in our warehouse that day.</p>
+<div class="grid">
+<div><button type="button" class="vid" id="news-vid" data-src="https://delta-energy-go.vercel.app/assets/wbtv-energy.mp4" data-cta="video" aria-label="Play the WBTV story, 27 seconds"><img src="https://delta-energy-go.vercel.app/assets/wbtv-poster.webp" alt="Delta Energy cases in the Delta warehouse, from the WBTV story" width="960" height="404" loading="lazy"><span class="play" aria-hidden="true"></span></button>
+</div>
+<div class="qs">
+<div class="q"><p class="o sans">WBTV</p><blockquote>‚ÄúSherrie says his company has developed an energy drink that meets the federal THC guidelines, but he's also not willing to give up on the company he's built.‚Äù</blockquote><cite>WBTV News, Charlotte ¬∑ Dec 11, 2026</cite></div>
+<div class="q"><p class="o">Forbes</p><blockquote>‚ÄúDelta Beverages is the biggest name in the category.‚Äù</blockquote><cite>Kimberly Wilson, Forbes contributor ¬∑ ‚ÄúRunners Swapped The Post-Race Beer For THC Seltzer. The Federal Hemp Ban Puts That Habit On The Clock‚Äù ¬∑ Dec 8, 2026</cite></div>
+</div></div></div></section><section class="fight" data-section="brand_story-fight" id="fight"><div class="wrap">
+<h2 class="h2">We're not done fighting. <span aria-hidden="true">‚úä</span></h2>
+<p class="lede">North Carolina Senator Ted Budd urged the President to back the federal ban that took our THC drinks off the shelves. We think he got it wrong, and we're not going to stop until Ted Budd is defeated and adults can buy the drinks they love again.</p>
+<p class="lede">Delta Energy is how we stay in that fight. Every can keeps our team working and our doors open.</p>
+<a class="btn dark" href="#pdp" data-cta="atc">Back the fight. Shop Delta Energy</a>
+
+</div></section><section class="stores on-dark" data-section="retailers-stores" id="stores"><div class="wrap">
+<h2 class="h2">A brand you've seen on the shelf.</h2><p class="lede">Delta&#x27;s THC drinks have been carried in 8,500+ stores across 27 states, including these.</p>
+<ul class="logos"><li><img src="https://delta-energy-go.vercel.app/assets/store-total-wine.webp" alt="Total Wine &amp; More" width="310" height="120" loading="lazy"></li><li><img src="https://delta-energy-go.vercel.app/assets/store-circle-k.webp" alt="Circle K" width="334" height="120" loading="lazy"></li><li><img src="https://delta-energy-go.vercel.app/assets/store-sprouts.webp" alt="Sprouts Farmers Market" width="299" height="120" loading="lazy"></li><li><img src="https://delta-energy-go.vercel.app/assets/store-winn-dixie.webp" alt="Winn-Dixie" width="368" height="120" loading="lazy"></li><li><img src="https://delta-energy-go.vercel.app/assets/store-abc.webp" alt="ABC Fine Wine &amp; Spirits" width="163" height="120" loading="lazy"></li><li><img src="https://delta-energy-go.vercel.app/assets/store-kwik-trip.webp" alt="Kwik Trip" width="299" height="120" loading="lazy"></li><li><img src="https://delta-energy-go.vercel.app/assets/store-lowes-foods.webp" alt="Lowes Foods" width="176" height="120" loading="lazy"></li><li><img src="https://delta-energy-go.vercel.app/assets/store-refuel.webp" alt="Refuel" width="227" height="120" loading="lazy"></li></ul>
+<p class="ship">Delta Energy ships to your door today.</p>
+
+</div></section><section class="faq" data-section="faq-faq" id="faq"><div class="wrap"><h2 class="h2">Questions.</h2><details data-faq="how-much-caffeine"><summary>How much caffeine is in a can?</summary><p>Every can of Delta Energy contains 200mg of caffeine, naturally sourced from green tea.</p></details><details data-faq="does-it-contain-thc"><summary>Does Delta Energy contain THC?</summary><p>No. Delta Energy has zero THC. It is made by the team behind Delta&#x27;s THC seltzers, with the same care for flavor.</p></details><details data-faq="what-does-it-taste-like"><summary>What does it taste like?</summary><p>Like a crisp fruit soda. Cherry Limeade is tart cherry and fresh lime. Pineapple Mango is sun-ripened mango and tropical pineapple. Both are zero sugar.</p></details><details data-faq="how-will-it-make-me-feel"><summary>How will Delta Energy make me feel?</summary><p>It&#x27;ll help you lock in and loosen up. The formula pairs 200mg of caffeine with L-theanine, Cognizin, B vitamins and whole-flower terpenes for a focus-forward experience.</p></details><details data-faq="when-should-i-drink-it"><summary>When should I drink it?</summary><p>Whenever you need to focus: before a workout, at your desk, on a long drive. The only time you shouldn&#x27;t is right before bed.</p></details><details data-faq="how-does-auto-ship-work"><summary>How does Auto-ship work?</summary><p>Auto-ship saves 10% and ships free on every order. Deliveries are monthly, and you can pause or cancel anytime.</p></details><details data-faq="what-if-i-dont-love-it"><summary>What if I don&#x27;t love it?</summary><p>Every order comes with a 30 day money back guarantee.</p></details><details data-faq="why-18"><summary>Why do you ask if I&#x27;m 18?</summary><p>Each can has 200mg of caffeine, about two cups of coffee. We made Delta Energy for adults.</p></details></div></section><section class="closer on-dark" data-section="offer_bundle-closer" id="closer"><div class="wrap">
+<img src="https://delta-energy-go.vercel.app/assets/can-pm-tilt.webp" alt="" width="489" height="900" loading="lazy">
+<h2 class="h2">Same Delta. New kind of lift.</h2>
+<a class="btn" href="#pdp" data-cta="atc" id="closer-cta">Shop Delta Energy</a>
+</div></section></main><footer data-section="footer-footer"><div class="wrap"><img src="https://delta-energy-go.vercel.app/assets/logo.webp" alt="Delta" width="492" height="168" loading="lazy">
+<nav><a href="https://drinkdeltaenergy.com/pages/frequently-asked-questions">FAQs</a><a href="https://drinkdeltaenergy.com/pages/contact">Contact us</a><a href="https://drinkdeltaenergy.com/policies/refund-policy">Refund policy</a><a href="https://drinkdeltaenergy.com/policies/privacy-policy">Privacy policy</a></nav>
+<p>Contains 200mg of caffeine per can. Not recommended for children, people sensitive to caffeine, or those who are pregnant or nursing.</p>
+<p style="margin-top:8px">¬© 2026 Delta Energy, Inc.</p></div></footer><div class="bar" id="bar" data-section="sticky_cta-buybar"><div class="t"><b id="bar-t"></b><span id="bar-s"></span></div><button type="button" class="btn dark" id="bar-atc" data-cta="atc">Check out</button></div><script>
+(function(){
+var C={"flavors":{"cl":{"name":"Cherry Limeade","note":"Tart cherry. Fresh lime. Bright flavor.","can":"can-cl.webp","v":{"12":68318159470779,"16":68730411319483,"24":68318159503547}},"pm":{"name":"Pineapple Mango","note":"Sun-ripened mango. Tropical pineapple. Smooth and sweet.","can":"can-pm.webp","v":{"12":68318160289979,"16":68730518536379,"24":68318160322747}}},"packs":{"12":{"cans":12,"price":3499,"sub":3149},"16":{"cans":16,"price":4499,"sub":4049},"24":{"cans":24,"price":6299,"sub":5669}},"plan":160478363835,"pack16":true},T={"enabled":false,"lp":"energy-go-applovin","meta":null,"tiktok":null,"applovin":null},V="a",STORE="https://drinkdeltaenergy.com";
+var qs=new URLSearchParams(location.search),d=document,r=d.documentElement;
+if(qs.get("clean")==="1")r.classList.add("clean");
+if(qs.get("p16")==="demo")C.pack16="demo";
+/* ---- tracking shim: only Delta Energy ids; off on the preview (T.enabled=false) ---- */
+window.deEvents=[];
+function track(ev,p){window.deEvents.push({ev:ev,p:p||{},t:Date.now()});if(!T.enabled)return;
+ try{if(T.meta&&window.fbq){var m={page_view:"PageView",view_content:"ViewContent",add_to_cart:"AddToCart",begin_checkout:"InitiateCheckout"}[ev];if(m)fbq("track",m,p&&p.value?{value:p.value,currency:"USD",content_ids:[String(p.variant)],content_type:"product"}:{})}
+ if(T.tiktok&&window.ttq){var k={view_content:"ViewContent",add_to_cart:"AddToCart",begin_checkout:"InitiateCheckout"}[ev];if(k)ttq.track(k,p&&p.value?{value:p.value,currency:"USD",content_id:String(p.variant)}:{})}
+ if(T.applovin&&window.axon){var a={page_view:"page_view",view_content:"view_item",add_to_cart:"add_to_cart",begin_checkout:"begin_checkout"}[ev];if(a)axon("track",a,p&&p.value?{value:p.value,currency:"USD"}:{})}}catch(e){}}
+function loadPixels(){if(!T.enabled)return;
+ if(T.meta){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,d,"script","https://connect.facebook.net/en_US/fbevents.js");fbq("init",T.meta)}
+ if(T.tiktok){!function(w,d,t){w.TiktokAnalyticsObject=t;var q=w[t]=w[t]||[];q.methods=["page","track","identify"];q.setAndDefer=function(o,m){o[m]=function(){o.push([m].concat([].slice.call(arguments,0)))}};for(var i=0;i<q.methods.length;i++)q.setAndDefer(q,q.methods[i]);q.load=function(id){var s=d.createElement("script");s.async=!0;s.src="https://analytics.tiktok.com/i18n/pixel/events.js?sdkid="+id+"&lib="+t;d.head.appendChild(s)};q.load(T.tiktok);q.page()}(window,d,"ttq")}
+ /* AppLovin (Axon) pixel: PLACEHOLDER. No Delta Energy AppLovin pixel exists yet; add its loader here when T.applovin is set. */
+}
+/* ---- age gate (18+, our choice) ---- */
+var GK="de_age_ok",gate=d.getElementById("gate");
+function gateOk(){try{var v=JSON.parse(localStorage.getItem(GK)||"null");return v&&Date.now()-v.t<30*864e5}catch(e){return false}}
+if(qs.get("gate")==="reset"){try{localStorage.removeItem(GK)}catch(e){}}
+function openPage(){r.classList.remove("gated");loadPixels();track("page_view");}
+if(gateOk())openPage();else{r.classList.add("gated");track("gate_view")}
+d.getElementById("gate-yes").addEventListener("click",function(){try{localStorage.setItem(GK,JSON.stringify({t:Date.now()}))}catch(e){}track("gate_yes");openPage()});
+d.getElementById("gate-no").addEventListener("click",function(){gate.classList.add("denied");track("gate_no")});
+d.getElementById("gate-back").addEventListener("click",function(){gate.classList.remove("denied")});
+/* ---- picker ---- */
+var S={flavor:"cl",pack:"12",plan:"sub"};
+function $(s,c){return (c||d).querySelector(s)}function $$(s,c){return [].slice.call((c||d).querySelectorAll(s))}
+function money(c){return "$"+(c/100).toFixed(2)}
+function price(){var p=C.packs[S.pack];return S.plan==="sub"?p.sub:p.price}
+function variant(){return C.flavors[S.flavor].v[S.pack]}
+function render(){
+ $$("[data-pick]").forEach(function(b){var k=b.getAttribute("data-pick"),v=b.getAttribute("data-pick-value");if(k in S)b.setAttribute("aria-pressed",String(S[k]===v))});
+ var p=C.packs[S.pack],pr=price(),f=C.flavors[S.flavor];
+ $$("[data-pack]").forEach(function(b){var q=C.packs[b.getAttribute("data-pack")],c=S.plan==="sub"?q.sub:q.price;$(".pp",b).textContent=money(c);$(".pc",b).textContent=money(Math.round(c/q.cans))+" a can"});
+ $("#pr-once").textContent=money(p.price);$("#pr-sub").textContent=money(p.sub);
+ $("#atc").textContent=(S.plan==="sub"?"Subscribe":"Add to cart")+" ¬∑ "+money(pr);
+ $("#pdp-can").src="https://delta-energy-go.vercel.app/assets/"+f.can;$("#pdp-can").alt="Delta Energy "+f.name+" can";
+ $("#pdp-f1").src="https://delta-energy-go.vercel.app/assets/"+(S.flavor==="cl"?"fruit-cherry.webp":"fruit-mango.webp");$("#pdp-f2").src="https://delta-energy-go.vercel.app/assets/"+(S.flavor==="cl"?"fruit-lime.webp":"fruit-pineapple.webp");
+ $("#bar-t").textContent=f.name+", "+p.cans+" cans";$("#bar-s").textContent=money(pr)+(S.plan==="sub"?" with Auto-ship, ships free":" one-time");
+ var hf=$("#hero-from");if(hf){var q=C.packs["12"];hf.innerHTML="12 cans from <b>"+money(q.sub)+"</b> with Auto-ship, about <b>"+money(Math.round(q.sub/12))+"</b> a can"}
+ $("#err").style.display="none";
+}
+var p16=$('[data-pack="16"]');
+if(!C.pack16){p16.disabled=true;p16.setAttribute("aria-disabled","true");$(".tag",p16).textContent="Coming soon"}else{$(".tag",p16).remove()}
+d.addEventListener("click",function(ev){var b=ev.target.closest("[data-pick]");if(!b||b.disabled)return;var k=b.getAttribute("data-pick");if(!(k in S))return;S[k]=b.getAttribute("data-pick-value");track("pick",{pick:k,value:S[k]});render()});
+/* ---- checkout on the Delta Energy store: clear the cart, add the one line (with the Auto-ship plan when picked), land on checkout.
+   Tested 12/12: /cart/<variant>:1 permalinks drop selling_plan, this route keeps it. ---- */
+function checkoutUrl(){var v=variant();if(!v)return null;var q=["id="+v,"quantity=1"];
+ if(S.plan==="sub")q.push("selling_plan="+C.plan);
+ q.push("attributes[lp]="+encodeURIComponent(T.lp));q.push("attributes[lp_pick]="+encodeURIComponent(S.flavor+"-"+S.pack+"-"+S.plan));
+ ["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(function(k){var x=qs.get(k);if(x)q.push("attributes["+k+"]="+encodeURIComponent(x.slice(0,120)))});
+ q.push("return_to=/checkout");return STORE+"/cart/clear?return_to="+encodeURIComponent("/cart/add?"+q.join("&"))}
+window.deCheckoutUrl=checkoutUrl;window.deState=S;
+function go(){var u=checkoutUrl();if(!u){var e=$("#err");e.textContent="The 16-pack is not in the store yet. Pick 12 or 24 cans.";e.style.display="block";location.hash="#pdp";return}
+ track("add_to_cart",{variant:variant(),value:price()/100});track("begin_checkout",{variant:variant(),value:price()/100});
+ if(qs.get("dry")==="1"){window.deLastUrl=u;return}
+ /* On the store's own domain (after go-live) use the store's cart calls; anywhere else, or on any error, use the link. NOT TESTED until the page is on the domain. */
+ if(/(^|\.)drinkdeltaenergy\.com$/.test(location.hostname)&&window.fetch){var J={"Content-Type":"application/json"},it={id:variant(),quantity:1};if(S.plan==="sub")it.selling_plan=C.plan;
+  var at={lp:T.lp,lp_pick:S.flavor+"-"+S.pack+"-"+S.plan};["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(function(k){var x=qs.get(k);if(x)at[k]=x.slice(0,120)});
+  fetch("/cart/clear.js",{method:"POST",headers:J}).then(function(){return fetch("/cart/add.js",{method:"POST",headers:J,body:JSON.stringify({items:[it]})})}).then(function(r){if(!r.ok)throw 0;return fetch("/cart/update.js",{method:"POST",headers:J,body:JSON.stringify({attributes:at})})}).then(function(){location.href="/checkout"}).catch(function(){location.href=u});return}
+ location.href=u}
+$("#atc").addEventListener("click",go);$("#bar-atc").addEventListener("click",go);
+/* ---- sticky bar: after the hero button leaves, hidden while the buy box is on screen ---- */
+var bar=$("#bar"),past=false,inPdp=false;function sb(){bar.classList.toggle("show",past&&!inPdp&&!r.classList.contains("gated"))}
+if("IntersectionObserver" in window){new IntersectionObserver(function(e){past=!e[0].isIntersecting&&e[0].boundingClientRect.top<0;sb()}).observe($("#hero-cta"));new IntersectionObserver(function(e){inPdp=e[0].isIntersecting;sb()},{threshold:.15}).observe($("#buybox"))}
+/* ---- video: tap the picture to play ---- */
+var vb=$("#news-vid");if(vb)vb.addEventListener("click",function(){if(vb.classList.contains("on"))return;var v=d.createElement("video");v.src=vb.getAttribute("data-src");v.controls=true;v.playsInline=true;v.setAttribute("playsinline","");vb.appendChild(v);vb.classList.add("on");v.play();track("video_play")});
+$$(".faq details").forEach(function(x){x.addEventListener("toggle",function(){if(x.open)track("faq_open",{faq:x.getAttribute("data-faq")})})});
+render();track("view_content",{variant:variant(),value:price()/100});
+})();
+</script></body></html>{% endraw %}
