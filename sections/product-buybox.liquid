@@ -135,6 +135,21 @@
   assign size_values = sp.options_with_values[size_pos].values
   assign sv_size = sv.options[size_pos]
 
+  # The 4-pack stays in Shopify (creator samples, existing Auto-ship orders) but is not sold on the site.
+  # Keep hidden_size in step with HIDDEN_SIZE in section-product-buybox.js.
+  assign hidden_size = '4-pack'
+  assign sv_size_key = sv_size | downcase
+  if sv_size_key == hidden_size
+    for candidate in sp.variants
+      assign candidate_key = candidate.options[size_pos] | downcase
+      if candidate_key != hidden_size and candidate.available
+        assign sv = candidate
+        assign sv_size = candidate.options[size_pos]
+        break
+      endif
+    endfor
+  endif
+
   assign alloc = sv.selling_plan_allocations.first
   assign save_pct = 0
   if alloc and sv.price > 0
@@ -331,6 +346,8 @@
     <div class="abs m14 fx-rise" data-fx="reveal" data-size-wrap style="left:1038px;top:658px;--rd:370ms"{% if sp.has_only_default_variant %} hidden{% endif %}>Select Size:</div>
     <div class="abs sizes fx-rise" data-fx="reveal" data-sizes style="left:1038px;top:689px;--rd:400ms" role="group" aria-label="Pack size"{% if sp.has_only_default_variant %} hidden{% endif %}>
       {%- for value in size_values -%}
+        {%- assign value_key = value | downcase -%}
+        {%- if value_key == hidden_size -%}{%- continue -%}{%- endif -%}
         {%- assign avail = sp.variants | where: size_opt_key, value | where: 'available' | size -%}
         <button type="button" class="size{% if avail == 0 %} is-soldout{% endif %}" data-size="{{ value | escape }}" aria-pressed="{% if value == sv_size %}true{% else %}false{% endif %}"><span>{{ value | escape }}</span></button>
       {%- endfor -%}
@@ -466,6 +483,8 @@
       <div class="ma mmono fx-rise" data-fx="reveal" data-size-wrap style="left:calc(16*var(--u));top:calc(973.89*var(--u));--rd:200ms"{% if sp.has_only_default_variant %} hidden{% endif %}>Select Size:</div>
       <div class="msizes fx-rise" data-fx="reveal" data-sizes style="--rd:240ms" role="group" aria-label="Pack size"{% if sp.has_only_default_variant %} hidden{% endif %}>
         {%- for value in size_values -%}
+          {%- assign value_key = value | downcase -%}
+          {%- if value_key == hidden_size -%}{%- continue -%}{%- endif -%}
           {%- assign avail = sp.variants | where: size_opt_key, value | where: 'available' | size -%}
           <button type="button" class="msize{% if avail == 0 %} is-soldout{% endif %}" data-size="{{ value | escape }}" aria-pressed="{% if value == sv_size %}true{% else %}false{% endif %}"><span>{{ value | escape }}</span></button>
         {%- endfor -%}
