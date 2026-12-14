@@ -5,6 +5,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="https://delta-energy-go.vercel.app/assets/hero-cans.webp">
 <!-- Tracking: Delta Energy ids only. dt.js = the dashboard's own tracker; on this site it saves to Delta Energy's data only. -->
+<script>
+(function(){var K=["utm_source","utm_medium","utm_campaign","utm_content","utm_term","utm_id","ttclid"],SK="de_tt_params",OTHER=["fbclid","gclid","gbraid","wbraid","msclkid","ScCid","sccid","rdt_cid"],S={};
+try{var u=new URL(location.href),U={},fromUrl=false,ch=false,other=OTHER.some(function(k){return u.searchParams.get(k)});
+K.forEach(function(k){var v=u.searchParams.get(k);if(v){U[k]=v;fromUrl=true}});
+if(fromUrl)S=U;else if(!other){try{S=JSON.parse(sessionStorage.getItem(SK)||"{}")||{}}catch(e){S={}}
+K.forEach(function(k){if(S[k]){u.searchParams.set(k,String(S[k]));ch=true}})}
+if(fromUrl||!other){try{sessionStorage.setItem(SK,JSON.stringify(S))}catch(e){}}
+if(ch)history.replaceState(history.state,"",u.pathname+u.search+u.hash)}catch(e){}
+window.deQuery=function(){var q=new URLSearchParams();K.forEach(function(k){if(S[k])q.set(k,S[k])});var s=q.toString();return s?"?"+s:""};
+})();
+</script>
 <script async src="https://t.drinkdelta.com/dt.js"></script>
 <style>
 :root{--ink:#221D39;--purple:#302C4B;--purple2:#302952;--deep:#1B172E;--lime:#C3DF80;--crimson:#CD0052;--amber:#DE9100;--gold:#ECA000;--paper:#FDFDFC;--tile:#F1F3F4;--muted:#6A6680;--hair:#D7D5DC;--white:#fff;--r:20px;--gut:20px;--ease:cubic-bezier(.22,1,.36,1)}
@@ -313,7 +324,7 @@ function checkoutUrl(){var v=variant();if(!v)return null;var q=["id="+v,"quantit
  if(S.plan==="sub")q.push("selling_plan="+C.plan);
  q.push("attributes[lp]="+encodeURIComponent(T.lp));q.push("attributes[lp_pick]="+encodeURIComponent(S.flavor+"-"+S.pack+"-"+S.plan));
  var dv=dvid();if(dv)q.push("attributes[_dvid]="+encodeURIComponent(dv));
- ["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(function(k){var x=qs.get(k);if(x)q.push("attributes["+k+"]="+encodeURIComponent(x.slice(0,120)))});
+ ["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(function(k){var x=qs.get(k);if(x)q.push("attributes["+k+"]="+encodeURIComponent(x.slice(0,120)))});["utm_id","ttclid"].forEach(function(k){var x=qs.get(k);if(x)q.push("attributes["+k+"]="+encodeURIComponent(x.slice(0,500)))});var tp=(d.cookie.match(/(?:^|; )_ttp=([^;]*)/)||[])[1];if(tp)q.push("attributes[_ttp]="+encodeURIComponent(tp));
  q.push("return_to=/checkout");return STORE+"/cart/clear?return_to="+encodeURIComponent("/cart/add?"+q.join("&"))}
 window.deCheckoutUrl=checkoutUrl;window.deState=S;
 function go(){var u=checkoutUrl();if(!u){var e=$("#err");e.textContent="The 16-pack is not in the store yet. Pick 12 or 24 cans.";e.style.display="block";location.hash="#pdp";return}
@@ -321,7 +332,7 @@ function go(){var u=checkoutUrl();if(!u){var e=$("#err");e.textContent="The 16-p
  if(qs.get("dry")==="1"){window.deLastUrl=u;return}
  /* On the store's own domain (after go-live) use the store's cart calls; anywhere else, or on any error, use the link. NOT TESTED until the page is on the domain. */
  if(/(^|\.)drinkdeltaenergy\.com$/.test(location.hostname)&&window.fetch){var J={"Content-Type":"application/json"},it={id:variant(),quantity:1};if(S.plan==="sub")it.selling_plan=C.plan;
-  var at={lp:T.lp,lp_pick:S.flavor+"-"+S.pack+"-"+S.plan};["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(function(k){var x=qs.get(k);if(x)at[k]=x.slice(0,120)});
+  var at={lp:T.lp,lp_pick:S.flavor+"-"+S.pack+"-"+S.plan};["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(function(k){var x=qs.get(k);if(x)at[k]=x.slice(0,120)});["utm_id","ttclid"].forEach(function(k){var x=qs.get(k);if(x)at[k]=x.slice(0,500)});var tp2=(d.cookie.match(/(?:^|; )_ttp=([^;]*)/)||[])[1];if(tp2)at._ttp=tp2;
   var dv=dvid();if(dv)at._dvid=dv;
   fetch("/cart/clear.js",{method:"POST",headers:J}).then(function(){return fetch("/cart/add.js",{method:"POST",headers:J,body:JSON.stringify({items:[it]})})}).then(function(r){if(!r.ok)throw 0;return fetch("/cart/update.js",{method:"POST",headers:J,body:JSON.stringify({attributes:at})})}).then(function(){location.href="/checkout"}).catch(function(){location.href=u});return}
  location.href=u}
