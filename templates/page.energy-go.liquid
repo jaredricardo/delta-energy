@@ -272,6 +272,7 @@ html.gated .gate{display:flex}html.gated body{overflow:hidden}
 (function(){
 var C={"flavors":{"cl":{"name":"Cherry Limeade","note":"Tart cherry. Fresh lime. Bright flavor.","can":"can-cl.webp","v":{"12":68318159470779,"16":68730411319483,"24":68318159503547}},"pm":{"name":"Pineapple Mango","note":"Sun-ripened mango. Tropical pineapple. Smooth and sweet.","can":"can-pm.webp","v":{"12":68318160289979,"16":68730518536379,"24":68318160322747}}},"packs":{"12":{"cans":12,"price":3499,"sub":3149},"16":{"cans":16,"price":4499,"sub":4049},"24":{"cans":24,"price":6299,"sub":5669}},"plan":160478363835,"pack16":true},T={"enabled":true,"lp":"energy-go-applovin","meta":"1124217233944438","tiktok":"DC86UTBC77U3AH1JRDMG","applovin":"b90b8a8b-bb19-4d1a-aca7-cff3d3900ea2"},V="a",STORE="https://drinkdeltaenergy.com";
 var qs=new URLSearchParams(location.search),d=document,r=d.documentElement;
+try{["gclid","gbraid","wbraid"].forEach(function(k){var x=qs.get(k);if(x)localStorage.setItem("dge_"+k,JSON.stringify({v:x,t:Date.now()}))})}catch(e){}
 if(qs.get("clean")==="1")r.classList.add("clean");
 if(qs.get("p16")==="demo")C.pack16="demo";
 /* ---- tracking shim: only Delta Energy ids; off on the preview (T.enabled=false) ---- */
@@ -282,6 +283,7 @@ function track(ev,p){window.deEvents.push({ev:ev,p:p||{},t:Date.now()});if(!T.en
  if(T.tiktok&&window.ttq){var k={view_content:"ViewContent",add_to_cart:"AddToCart",begin_checkout:"InitiateCheckout"}[ev];if(k)ttq.track(k,p&&p.value?{value:p.value,currency:"USD",content_id:String(p.variant)}:{})}
  if(T.applovin&&window.axon){var a={page_view:"page_view",view_content:"view_item",add_to_cart:"add_to_cart",begin_checkout:"begin_checkout"}[ev];if(a)axon("track",a,p&&p.value?{value:p.value,currency:"USD",items:[{item_id:String(p.variant),price:p.value,quantity:1}]}:{})}}catch(e){}}
 function loadPixels(){if(!T.enabled)return;
+ if(!window.gtag){var gs=d.createElement("script");gs.async=!0;gs.src="https://www.googletagmanager.com/gtag/js?id=AW-18635425291";d.head.appendChild(gs);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config","AW-18635425291")}
  if(T.meta){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,d,"script","https://connect.facebook.net/en_US/fbevents.js");fbq("init",T.meta);fbq("init","1535299482135974")}
  if(T.tiktok){!function(w,d,t){w.TiktokAnalyticsObject=t;var q=w[t]=w[t]||[];q.methods=["page","track","identify"];q.setAndDefer=function(o,m){o[m]=function(){o.push([m].concat([].slice.call(arguments,0)))}};for(var i=0;i<q.methods.length;i++)q.setAndDefer(q,q.methods[i]);q.load=function(id){var s=d.createElement("script");s.async=!0;s.src="https://analytics.tiktok.com/i18n/pixel/events.js?sdkid="+id+"&lib="+t;d.head.appendChild(s)};q.load(T.tiktok);q.page()}(window,d,"ttq")}
  /* AppLovin (Axon) pixel, same loader as the try. landers. Key is set only in the release build (release.py). */
@@ -324,7 +326,7 @@ function checkoutUrl(){var v=variant();if(!v)return null;var q=["id="+v,"quantit
  if(S.plan==="sub")q.push("selling_plan="+C.plan);
  q.push("attributes[lp]="+encodeURIComponent(T.lp));q.push("attributes[lp_pick]="+encodeURIComponent(S.flavor+"-"+S.pack+"-"+S.plan));
  var dv=dvid();if(dv)q.push("attributes[_dvid]="+encodeURIComponent(dv));
- ["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(function(k){var x=qs.get(k);if(x)q.push("attributes["+k+"]="+encodeURIComponent(x.slice(0,120)))});["utm_id","ttclid"].forEach(function(k){var x=qs.get(k);if(x)q.push("attributes["+k+"]="+encodeURIComponent(x.slice(0,500)))});var tp=(d.cookie.match(/(?:^|; )_ttp=([^;]*)/)||[])[1];if(tp)q.push("attributes[_ttp]="+encodeURIComponent(tp));
+ ["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(function(k){var x=qs.get(k);if(x)q.push("attributes["+k+"]="+encodeURIComponent(x.slice(0,120)))});["utm_id","ttclid","gclid","gbraid","wbraid"].forEach(function(k){var x=qs.get(k);if(x)q.push("attributes["+k+"]="+encodeURIComponent(x.slice(0,500)))});var tp=(d.cookie.match(/(?:^|; )_ttp=([^;]*)/)||[])[1];if(tp)q.push("attributes[_ttp]="+encodeURIComponent(tp));
  q.push("return_to=/checkout");return STORE+"/cart/clear?return_to="+encodeURIComponent("/cart/add?"+q.join("&"))}
 window.deCheckoutUrl=checkoutUrl;window.deState=S;
 function go(){var u=checkoutUrl();if(!u){var e=$("#err");e.textContent="The 16-pack is not in the store yet. Pick 12 or 24 cans.";e.style.display="block";location.hash="#pdp";return}
@@ -332,7 +334,7 @@ function go(){var u=checkoutUrl();if(!u){var e=$("#err");e.textContent="The 16-p
  if(qs.get("dry")==="1"){window.deLastUrl=u;return}
  /* On the store's own domain (after go-live) use the store's cart calls; anywhere else, or on any error, use the link. NOT TESTED until the page is on the domain. */
  if(/(^|\.)drinkdeltaenergy\.com$/.test(location.hostname)&&window.fetch){var J={"Content-Type":"application/json"},it={id:variant(),quantity:1};if(S.plan==="sub")it.selling_plan=C.plan;
-  var at={lp:T.lp,lp_pick:S.flavor+"-"+S.pack+"-"+S.plan};["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(function(k){var x=qs.get(k);if(x)at[k]=x.slice(0,120)});["utm_id","ttclid"].forEach(function(k){var x=qs.get(k);if(x)at[k]=x.slice(0,500)});var tp2=(d.cookie.match(/(?:^|; )_ttp=([^;]*)/)||[])[1];if(tp2)at._ttp=tp2;
+  var at={lp:T.lp,lp_pick:S.flavor+"-"+S.pack+"-"+S.plan};["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(function(k){var x=qs.get(k);if(x)at[k]=x.slice(0,120)});["utm_id","ttclid","gclid","gbraid","wbraid"].forEach(function(k){var x=qs.get(k);if(x)at[k]=x.slice(0,500)});var tp2=(d.cookie.match(/(?:^|; )_ttp=([^;]*)/)||[])[1];if(tp2)at._ttp=tp2;
   var dv=dvid();if(dv)at._dvid=dv;
   fetch("/cart/clear.js",{method:"POST",headers:J}).then(function(){return fetch("/cart/add.js",{method:"POST",headers:J,body:JSON.stringify({items:[it]})})}).then(function(r){if(!r.ok)throw 0;return fetch("/cart/update.js",{method:"POST",headers:J,body:JSON.stringify({attributes:at})})}).then(function(){location.href="/checkout"}).catch(function(){location.href=u});return}
  location.href=u}
