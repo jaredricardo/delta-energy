@@ -6,35 +6,35 @@
 ;(function () {
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-  function fourPack (key) {
+  /* Smallest pack sold on the site (hidden sizes are dropped by hideSizes in section-product-buybox.js). */
+  function starterPack (key) {
     var json = document.querySelector('[data-buybox][data-context="home"] [data-buybox-json]')
     if (!json || !window.DEBuybox) throw new Error('Product information is unavailable. Please try again later.')
     var data = JSON.parse(json.textContent)
     var slot = data.slots[key]
     if (!slot) throw new Error('This flavor is unavailable.')
-    var product = slot.product
+    var product = window.DEBuybox.hideSizes(slot.product)
     var index = window.DEBuybox.sizeIndex(product)
-    var variants = product.variants.filter(function (variant) {
-      return /^4\s*[-–]?\s*(pack|packs|cans?)?$/i.test(String(variant.options[index]).trim())
-    })
-    var selected = product.variants.find(function (variant) { return variant.id === slot.variantId })
-    if (selected && variants.length > 1) {
-      variants = variants.filter(function (variant) {
-        return variant.options.every(function (option, i) { return i === index || option === selected.options[i] })
-      })
-    }
-    if (variants.length !== 1) throw new Error('The 4-pack is unavailable. Please choose a product in the shop section.')
-    return { product: product, variant: variants[0], moneyFormat: data.moneyFormat }
+    var packs = product.variants
+      .map(function (variant) { return { variant: variant, count: parseInt(variant.options[index], 10) } })
+      .filter(function (pack) { return pack.count > 0 })
+      .sort(function (a, b) { return a.count - b.count })
+    if (!packs.length) throw new Error('This pack is unavailable. Please choose a product in the shop section.')
+    var smallest = packs.filter(function (pack) { return pack.count === packs[0].count })
+    if (smallest.length !== 1) throw new Error('This pack is unavailable. Please choose a product in the shop section.')
+    return { product: product, variant: smallest[0].variant, size: smallest[0].count + '-pack', moneyFormat: data.moneyFormat }
   }
 
   function updatePrices () {
     document.querySelectorAll('[data-what-price]').forEach(function (element) {
       try {
-        var item = fourPack(element.dataset.whatPrice)
+        var item = starterPack(element.dataset.whatPrice)
         element.textContent = window.DEBuybox.formatMoney(item.variant.price, item.moneyFormat)
+        var size = element.parentNode.querySelector('[data-what-size]')
+        if (size) size.textContent = item.size
       } catch (error) {
         element.textContent = 'Unavailable'
-        console.error('Could not load 4-pack price:', error)
+        console.error('Could not load pack price:', error)
       }
     })
   }
@@ -44,8 +44,8 @@
     if (!button || button.disabled) return
     var item
     try {
-      item = fourPack(button.dataset.whatAdd)
-      if (!item.variant.available) throw new Error('This 4-pack is sold out.')
+      item = starterPack(button.dataset.whatAdd)
+      if (!item.variant.available) throw new Error('This pack is sold out.')
       if (item.product.requires_selling_plan) throw new Error('Please choose a subscription in the shop section.')
       if (!window.DE || !window.DE.cart) throw new Error('Cart is still loading, please try again.')
     } catch (error) {
