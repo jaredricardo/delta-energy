@@ -50,6 +50,15 @@
     })
     return values
   }
+  /* The 4-pack stays in Shopify (creator samples, existing Auto-ship orders) but is not sold on the site.
+     Keep in step with hidden_size in product-buybox.liquid. */
+  var HIDDEN_SIZE = /^4\s*-?\s*pack$/i
+  function hideSizes (product) {
+    var index = sizeIndex(product)
+    var shown = product.variants.filter(function (v) { return !HIDDEN_SIZE.test(String(v.options[index]).trim()) })
+    if (shown.length) product.variants = shown
+    return product
+  }
   function hasOnlyDefault (product) {
     return product.variants.length === 1 && /^default title$/i.test(product.variants[0].title)
   }
@@ -72,8 +81,9 @@
     var busy = false
     var selected = {}
     keys.forEach(function (key) {
-      var product = slots[key].product
-      selected[key] = product.variants.filter(function (v) { return v.id === slots[key].variantId })[0] || product.variants[0]
+      var product = hideSizes(slots[key].product)
+      selected[key] = product.variants.filter(function (v) { return v.id === slots[key].variantId })[0] ||
+        product.variants.filter(function (v) { return v.available })[0] || product.variants[0]
     })
 
     function all (selector, scope) { return Array.from((scope || root).querySelectorAll(selector)) }
@@ -492,7 +502,7 @@
     })
   }
 
-  window.DEBuybox = { boot: boot, formatMoney: formatMoney, sizeIndex: sizeIndex }
+  window.DEBuybox = { boot: boot, formatMoney: formatMoney, sizeIndex: sizeIndex, hideSizes: hideSizes }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { boot() })
   else boot()
   document.addEventListener('shopify:section:load', function (e) { boot(e.target) })
