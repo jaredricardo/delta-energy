@@ -18,6 +18,7 @@
         ],
         "default_index": "1",
         "show_details": true,
+        "shipping_1": "Free shipping over $50",
         "enable_sticky_dock": true
       }
     },
