@@ -331,7 +331,7 @@ function render(){
 }
 var p16=$('[data-pack="16"]');
 if(!C.pack16){p16.disabled=true;p16.setAttribute("aria-disabled","true");$(".tag",p16).textContent="Coming soon"}else{$(".tag",p16).remove()}
-d.addEventListener("click",function(ev){var b=ev.target.closest("[data-pick]");if(!b||b.disabled)return;var k=b.getAttribute("data-pick");if(!(k in S))return;if(k==="flavor"&&mix())S.pack="12";S[k]=b.getAttribute("data-pick-value");track("pick",{pick:k,value:S[k]});render()});
+d.addEventListener("click",function(ev){var b=ev.target.closest("[data-pick]");if(!b||b.disabled||busy)return;var k=b.getAttribute("data-pick");if(!(k in S))return;if(k==="flavor"&&mix())S.pack="12";S[k]=b.getAttribute("data-pick-value");track("pick",{pick:k,value:S[k]});render()});
 /* ---- checkout on the Delta Energy store: clear the cart, add the one line (with the Auto-ship plan when picked), land on checkout.
    Tested 12/12: /cart/<variant>:1 permalinks drop selling_plan, this route keeps it. ---- */
 function dvid(){try{return (window.deltaTrack&&window.deltaTrack.vid)||(d.cookie.match(/(?:^|; )_dvid=([^;]*)/)||[])[1]||""}catch(e){return ""}}
@@ -343,9 +343,14 @@ function checkoutUrl(){var v=variant();if(!v)return null;var q=["id="+v,"quantit
  var next="/checkout";if(mix()){var q2=["id="+lines()[1],"quantity=1"];if(S.plan==="sub")q2.push("selling_plan="+C.plan);q2.push("return_to=/checkout");next="/cart/add?"+q2.join("&")}
  q.push("return_to="+encodeURIComponent(next));return STORE+"/cart/clear?return_to="+encodeURIComponent("/cart/add?"+q.join("&"))}
 window.deCheckoutUrl=checkoutUrl;window.deState=S;
-function go(){var u=checkoutUrl();if(!u){var e=$("#err");e.textContent="The 16-pack is not in the store yet. Pick 12 or 24 cans.";e.style.display="block";location.hash="#pdp";return}
+/* one tap only: the button shows it is working. A second tap used to restart the cart and send the shopper to the store home page. */
+var busy=false,busyT=0,barTxt=$("#bar-atc").textContent;
+function setBusy(on){busy=on;clearTimeout(busyT);[$("#atc"),$("#bar-atc")].forEach(function(b){b.disabled=on;b.setAttribute("aria-busy",String(on));b.style.opacity=on?".65":""});if(on){$("#atc").textContent="Taking you to checkout…";$("#bar-atc").textContent="One moment…";busyT=setTimeout(function(){setBusy(false)},20000)}else{$("#bar-atc").textContent=barTxt;render()}}
+window.addEventListener("pageshow",function(e){if(e.persisted||busy)setBusy(false)});
+function go(){if(busy)return;var u=checkoutUrl();if(!u){var e=$("#err");e.textContent="The 16-pack is not in the store yet. Pick 12 or 24 cans.";e.style.display="block";location.hash="#pdp";return}
  track("add_to_cart",tp());track("begin_checkout",tp());
  if(qs.get("dry")==="1"){window.deLastUrl=u;return}
+ setBusy(true);
  /* On the store's own domain (after go-live) use the store's cart calls; anywhere else, or on any error, use the link. NOT TESTED until the page is on the domain. */
  if(/(^|\.)drinkdeltaenergy\.com$/.test(location.hostname)&&window.fetch){var J={"Content-Type":"application/json"},its=lines().map(function(id){var it={id:id,quantity:1};if(S.plan==="sub")it.selling_plan=C.plan;return it});
   var at={lp:T.lp,lp_pick:pickKey()};["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(function(k){var x=qs.get(k);if(x)at[k]=x.slice(0,120)});["utm_id","ttclid","gclid","gbraid","wbraid"].forEach(function(k){var x=qs.get(k);if(x)at[k]=x.slice(0,500)});var tp2=(d.cookie.match(/(?:^|; )_ttp=([^;]*)/)||[])[1];if(tp2)at._ttp=tp2;
