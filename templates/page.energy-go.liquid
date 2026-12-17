@@ -1,5 +1,5 @@
 {% layout none %}{% raw %}<!doctype html><html lang="en" data-variant="energy-go-applovin"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Delta Energy | Zero Sugar Energy Drink, 200mg Natural Caffeine</title><meta name="description" content="Delta Energy: 200mg natural caffeine, zero sugar, 15 calories. Cherry Limeade and Pineapple Mango. Free shipping when you subscribe."><meta name="robots" content="noindex,nofollow">
+<title>Delta Energy | Zero Sugar Energy Drink, 200mg Natural Caffeine</title><meta name="description" content="Delta Energy: 200mg natural caffeine, zero sugar, 15 calories. Cherry Limeade and Pineapple Mango. Free shipping on orders over $50."><meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="https://delta-energy-go.vercel.app/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -85,7 +85,10 @@ header.site .btn{min-height:40px;padding:0 18px;font-size:14px}
 .opt[disabled]{opacity:.6;cursor:not-allowed}.opts.three .opt .tag{right:auto;left:50%;transform:translateX(-50%)}
 .opt.fl{display:flex;align-items:center;gap:10px}.opt.fl img{height:54px;width:auto}
 .opt.plan{display:flex;justify-content:space-between;align-items:center;gap:10px}.opt.plan .pr{font-weight:800;font-size:17px;white-space:nowrap}
+.opt.mix{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:6px}.opts.three .opt.mix .tag{left:auto;right:8px;transform:none}
+.opt.mix .r{text-align:right;white-space:nowrap}.opt.mix .pp{font-weight:800;font-size:17px;color:var(--ink);margin-top:0}
 .atc{width:100%;margin-top:18px;min-height:60px;font-size:18px}
+.shipline{margin-top:10px;text-align:center;font-size:14.5px;font-weight:700;color:var(--ink)}.shipline.free{color:#3F6A06}
 .assure{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;font-size:13.5px;color:var(--muted)}
 .assure li::before,.ck::before{content:"";display:inline-block;width:.36em;height:.7em;border:solid #588B0E;border-width:0 .17em .17em 0;transform:rotate(45deg);margin:0 .55em .08em .15em}
 .hero .ck::before{border-color:var(--lime)}.star{display:inline-block;width:1em;height:1em;vertical-align:-.12em;fill:currentColor}
@@ -193,7 +196,7 @@ html.gated .gate{display:flex}html.gated body{overflow:hidden}
 <div class="bt"><button type="button" class="btn" id="gate-yes" data-cta="gate_yes">Yes, I'm 18 or older</button><button type="button" class="no" id="gate-no" data-cta="gate_no">No, I'm under 18</button></div>
 <small>By entering you confirm you are at least 18 years old.</small></div>
 <div class="deny"><h2>Sorry, not yet.</h2><p>Delta Energy is for adults 18 and over.</p><div class="bt"><button type="button" class="no" id="gate-back">I tapped the wrong button</button></div></div>
-</div></div><div class="tb" data-section="other-topbar">New from Delta. <b>Free shipping when you subscribe.</b></div><header class="site" data-section="other-header"><div class="wrap"><a href="#hero" data-cta="logo" aria-label="Delta Energy"><img src="https://delta-energy-go.vercel.app/assets/logo.webp" alt="Delta" width="492" height="168"></a><a class="btn dark" href="#pdp" data-cta="atc">Shop now</a></div></header><main><section class="hero" data-section="hero-hero" id="hero"><div class="wrap">
+</div></div><div class="tb" data-section="other-topbar">New from Delta. <b>Free shipping on orders over $50.</b></div><header class="site" data-section="other-header"><div class="wrap"><a href="#hero" data-cta="logo" aria-label="Delta Energy"><img src="https://delta-energy-go.vercel.app/assets/logo.webp" alt="Delta" width="492" height="168"></a><a class="btn dark" href="#pdp" data-cta="atc">Shop now</a></div></header><main><section class="hero" data-section="hero-hero" id="hero"><div class="wrap">
 <div class="copy"><p class="cred">From the brand behind the #1 THC beverage in U.S. convenience stores*</p>
 <h1>A euphoric feeling like THC, <em>without the THC.</em></h1>
 <p class="sub">Every can is infused with our special ingredient: cannabis-derived terpenes, the compounds tied to the mood-lifting side of cannabis. 200mg of natural caffeine, zero sugar, zero THC.</p></div>
@@ -211,14 +214,16 @@ html.gated .gate{display:flex}html.gated body{overflow:hidden}
 <button type="button" class="opt fl" data-pick="flavor" data-pick-value="cl" aria-pressed="true"><img src="https://delta-energy-go.vercel.app/assets/can-cl.webp" alt="" width="327" height="900"><b>Cherry Limeade</b></button>
 <button type="button" class="opt fl" data-pick="flavor" data-pick-value="pm" aria-pressed="false"><img src="https://delta-energy-go.vercel.app/assets/can-pm.webp" alt="" width="327" height="900"><b>Pineapple Mango</b></button></div>
 <p class="lab" id="l-pk">2. Pick your pack</p>
-<div class="opts three" role="group" aria-labelledby="l-pk"><button type="button" class="opt" data-pick="pack" data-pick-value="12" data-pack="12" aria-pressed="false"><b>12 cans</b><span class="pp"></span><span class="pc"></span></button><button type="button" class="opt" data-pick="pack" data-pick-value="16" data-pack="16" aria-pressed="false"><i class="tag">Coming soon</i><b>16 cans</b><span class="pp"></span><span class="pc"></span></button><button type="button" class="opt" data-pick="pack" data-pick-value="24" data-pack="24" aria-pressed="false"><i class="tag l">Best price</i><b>24 cans</b><span class="pp"></span><span class="pc"></span></button></div>
+<div class="opts three" role="group" aria-labelledby="l-pk"><button type="button" class="opt" data-pick="pack" data-pick-value="12" data-pack="12" aria-pressed="false"><b>12 cans</b><span class="pp"></span><span class="pc"></span></button><button type="button" class="opt" data-pick="pack" data-pick-value="16" data-pack="16" aria-pressed="false"><i class="tag">Coming soon</i><b>16 cans</b><span class="pp"></span><span class="pc"></span></button><button type="button" class="opt" data-pick="pack" data-pick-value="24" data-pack="24" aria-pressed="false"><i class="tag l">Best price</i><b>24 cans</b><span class="pp"></span><span class="pc"></span></button>
+<button type="button" class="opt mix" data-pick="pack" data-pick-value="mix" data-pack="mix" aria-pressed="false"><i class="tag l">Free shipping</i><span><b>One of each flavor</b><span>24 cans (two 12-packs)</span></span><span class="r"><span class="pp"></span><span class="pc"></span></span></button></div>
 <p class="lab" id="l-pl">3. How often?</p>
 <div class="opts" role="group" aria-labelledby="l-pl">
 <button type="button" class="opt plan" data-pick="plan" data-pick-value="sub" aria-pressed="true"><i class="tag l">Free shipping</i><span><b>Auto-ship, save 10%</b><span>Delivered monthly. Pause or cancel anytime.</span></span><span class="pr" id="pr-sub"></span></button>
-<button type="button" class="opt plan" data-pick="plan" data-pick-value="once" aria-pressed="false"><span><b>One-time purchase</b><span>Shipping calculated at checkout.</span></span><span class="pr" id="pr-once"></span></button></div>
+<button type="button" class="opt plan" data-pick="plan" data-pick-value="once" aria-pressed="false"><span><b>One-time purchase</b><span id="once-ship">Shipping calculated at checkout. Free over $50.</span></span><span class="pr" id="pr-once"></span></button></div>
 <button type="button" class="btn dark atc" id="atc" data-cta="atc">Add to cart</button>
+<p class="shipline" id="shipline" aria-live="polite"></p>
 <p class="err" id="err" role="alert"></p>
-<ul class="assure"><li>In stock, ships now</li><li>30 day money back guarantee</li><li>Free shipping on subscriptions</li></ul>
+<ul class="assure"><li>In stock, ships now</li><li>30 day money back guarantee</li><li>Free shipping over $50, always on Auto-ship</li></ul>
 </div></div></div></section><section class="taste" data-section="why_different-taste" id="taste"><div class="wrap">
 <h2 class="h2">Tastes good. Feels even better.</h2><p class="lede">Terpenes are the aromatic compounds in the cannabis plant, and they help shape how cannabis makes you feel. We infuse every can with them, so you get a clean, euphoric buzz with zero THC. And it drinks like a crisp fruit soda: no sharp terpene taste.</p>
 <div class="fl-cards">
@@ -270,7 +275,7 @@ html.gated .gate{display:flex}html.gated body{overflow:hidden}
 <p>Contains 200mg of caffeine per can. Not recommended for children, people sensitive to caffeine, or those who are pregnant or nursing.</p>
 <p style="margin-top:8px">© 2026 Delta Energy, Inc.</p></div></footer><div class="bar" id="bar" data-section="sticky_cta-buybar"><div class="t"><b id="bar-t"></b><span id="bar-s"></span></div><button type="button" class="btn dark" id="bar-atc" data-cta="atc">Check out</button></div><script>
 (function(){
-var C={"flavors":{"cl":{"name":"Cherry Limeade","note":"Tart cherry. Fresh lime. Bright flavor.","can":"can-cl.webp","v":{"12":68318159470779,"16":68730411319483,"24":68318159503547}},"pm":{"name":"Pineapple Mango","note":"Sun-ripened mango. Tropical pineapple. Smooth and sweet.","can":"can-pm.webp","v":{"12":68318160289979,"16":68730518536379,"24":68318160322747}}},"packs":{"12":{"cans":12,"price":3499,"sub":3149},"16":{"cans":16,"price":4499,"sub":4049},"24":{"cans":24,"price":6299,"sub":5669}},"plan":160478363835,"pack16":true},T={"enabled":true,"lp":"energy-go-applovin","meta":"1124217233944438","tiktok":"DC86UTBC77U3AH1JRDMG","applovin":"b90b8a8b-bb19-4d1a-aca7-cff3d3900ea2"},V="a",STORE="https://drinkdeltaenergy.com";
+var C={"flavors":{"cl":{"name":"Cherry Limeade","note":"Tart cherry. Fresh lime. Bright flavor.","can":"can-cl.webp","v":{"12":68318159470779,"16":68730411319483,"24":68318159503547}},"pm":{"name":"Pineapple Mango","note":"Sun-ripened mango. Tropical pineapple. Smooth and sweet.","can":"can-pm.webp","v":{"12":68318160289979,"16":68730518536379,"24":68318160322747}}},"packs":{"12":{"cans":12,"price":3499,"sub":3149},"16":{"cans":16,"price":4499,"sub":4049},"24":{"cans":24,"price":6299,"sub":5669},"mix":{"cans":24,"price":6998,"sub":6298}},"free_ship":5000,"plan":160478363835,"pack16":true},T={"enabled":true,"lp":"energy-go-applovin","meta":"1124217233944438","tiktok":"DC86UTBC77U3AH1JRDMG","applovin":"b90b8a8b-bb19-4d1a-aca7-cff3d3900ea2"},V="a",STORE="https://drinkdeltaenergy.com";
 var qs=new URLSearchParams(location.search),d=document,r=d.documentElement;
 try{["gclid","gbraid","wbraid"].forEach(function(k){var x=qs.get(k);if(x)localStorage.setItem("dge_"+k,JSON.stringify({v:x,t:Date.now()}))})}catch(e){}
 if(qs.get("clean")==="1")r.classList.add("clean");
@@ -278,10 +283,10 @@ if(qs.get("p16")==="demo")C.pack16="demo";
 /* ---- tracking shim: only Delta Energy ids; off on the preview (T.enabled=false) ---- */
 window.deEvents=[];
 function track(ev,p){window.deEvents.push({ev:ev,p:p||{},t:Date.now()});if(!T.enabled)return;
- try{var dt={add_to_cart:"add_to_cart",begin_checkout:"checkout_start",gate_view:"gate_view",gate_yes:"gate_yes",gate_no:"gate_no",video_play:"video_play"}[ev];if(dt)(window.deltaTrack=window.deltaTrack||[]).push(["track",dt,p||{}])}catch(e){}
- try{if(T.meta&&window.fbq){var m={page_view:"PageView",view_content:"ViewContent",add_to_cart:"AddToCart",begin_checkout:"InitiateCheckout"}[ev];if(m)fbq("track",m,p&&p.value?{value:p.value,currency:"USD",content_ids:[String(p.variant)],content_type:"product"}:{})}
+ try{var dt={add_to_cart:"add_to_cart",begin_checkout:"checkout_start",gate_view:"gate_view",gate_yes:"gate_yes",gate_no:"gate_no",video_play:"video_play"}[ev];if(dt){var dp=p||{};if(dt==="add_to_cart"||dt==="checkout_start"){dp={};for(var kk in p)dp[kk]=p[kk];try{dp.pick=pickKey()}catch(e2){}}(window.deltaTrack=window.deltaTrack||[]).push(["track",dt,dp])}}catch(e){}
+ try{if(T.meta&&window.fbq){var m={page_view:"PageView",view_content:"ViewContent",add_to_cart:"AddToCart",begin_checkout:"InitiateCheckout"}[ev];if(m)fbq("track",m,p&&p.value?{value:p.value,currency:"USD",content_ids:p.ids||[String(p.variant)],content_type:"product"}:{})}
  if(T.tiktok&&window.ttq){var k={view_content:"ViewContent",add_to_cart:"AddToCart",begin_checkout:"InitiateCheckout"}[ev];if(k)ttq.track(k,p&&p.value?{value:p.value,currency:"USD",content_id:String(p.variant)}:{})}
- if(T.applovin&&window.axon){var a={page_view:"page_view",view_content:"view_item",add_to_cart:"add_to_cart",begin_checkout:"begin_checkout"}[ev];if(a)axon("track",a,p&&p.value?{value:p.value,currency:"USD",items:[{item_id:String(p.variant),price:p.value,quantity:1}]}:{})}}catch(e){}}
+ if(T.applovin&&window.axon){var a={page_view:"page_view",view_content:"view_item",add_to_cart:"add_to_cart",begin_checkout:"begin_checkout"}[ev];if(a)axon("track",a,p&&p.value?{value:p.value,currency:"USD",items:(p.ids||[String(p.variant)]).map(function(i,n,a){return{item_id:i,price:Math.round(p.value/a.length*100)/100,quantity:1}})}:{})}}catch(e){}}
 function loadPixels(){if(!T.enabled)return;
  if(!window.gtag){var gs=d.createElement("script");gs.async=!0;gs.src="https://www.googletagmanager.com/gtag/js?id=AW-18635425291";d.head.appendChild(gs);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config","AW-18635425291")}
  if(T.meta){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,d,"script","https://connect.facebook.net/en_US/fbevents.js");fbq("init",T.meta);fbq("init","1535299482135974")}
@@ -303,40 +308,49 @@ var S={flavor:"cl",pack:"12",plan:"sub"};
 function $(s,c){return (c||d).querySelector(s)}function $$(s,c){return [].slice.call((c||d).querySelectorAll(s))}
 function money(c){return "$"+(c/100).toFixed(2)}
 function price(){var p=C.packs[S.pack];return S.plan==="sub"?p.sub:p.price}
-function variant(){return C.flavors[S.flavor].v[S.pack]}
+function mix(){return S.pack==="mix"}
+/* cart lines of the current choice: one line, or for "one of each flavor" one 12-pack of each flavor */
+function lines(){return mix()?[C.flavors.cl.v["12"],C.flavors.pm.v["12"]]:[C.flavors[S.flavor].v[S.pack]]}
+function variant(){return lines()[0]}
+function pickKey(){return (mix()?"mix-2x12":S.flavor+"-"+S.pack)+"-"+S.plan}
+function freeShip(){return S.plan==="sub"||price()>=C.free_ship}
+function tp(){var o={variant:variant(),value:price()/100};if(mix()){o.ids=lines().map(String);o.bundle="one-of-each-24"}return o}
 function render(){
- $$("[data-pick]").forEach(function(b){var k=b.getAttribute("data-pick"),v=b.getAttribute("data-pick-value");if(k in S)b.setAttribute("aria-pressed",String(S[k]===v))});
+ $$("[data-pick]").forEach(function(b){var k=b.getAttribute("data-pick"),v=b.getAttribute("data-pick-value");if(k in S)b.setAttribute("aria-pressed",String(S[k]===v||(k==="flavor"&&mix())))});
  var p=C.packs[S.pack],pr=price(),f=C.flavors[S.flavor];
  $$("[data-pack]").forEach(function(b){var q=C.packs[b.getAttribute("data-pack")],c=S.plan==="sub"?q.sub:q.price;$(".pp",b).textContent=money(c);$(".pc",b).textContent=money(Math.round(c/q.cans))+" a can"});
  $("#pr-once").textContent=money(p.price);$("#pr-sub").textContent=money(p.sub);
  $("#atc").textContent=(S.plan==="sub"?"Subscribe":"Add to cart")+" · "+money(pr);
  $("#pdp-can").src="https://delta-energy-go.vercel.app/assets/"+f.can;$("#pdp-can").alt="Delta Energy "+f.name+" can";
  $("#pdp-f1").src="https://delta-energy-go.vercel.app/assets/"+(S.flavor==="cl"?"fruit-cherry.webp":"fruit-mango.webp");$("#pdp-f2").src="https://delta-energy-go.vercel.app/assets/"+(S.flavor==="cl"?"fruit-lime.webp":"fruit-pineapple.webp");
- $("#bar-t").textContent=f.name+", "+p.cans+" cans";$("#bar-s").textContent=money(pr)+(S.plan==="sub"?" with Auto-ship, ships free":" one-time");
+ $("#bar-t").textContent=(mix()?"One of each flavor":f.name)+", "+p.cans+" cans";$("#bar-s").textContent=money(pr)+(S.plan==="sub"?" with Auto-ship, ships free":freeShip()?" one-time, ships free":" one-time");
+ var fs=freeShip(),sl=$("#shipline");sl.textContent=fs?"Free shipping":"Shipping calculated at checkout. Free over $50.";sl.classList.toggle("free",fs);
+ $("#once-ship").textContent=p.price>=C.free_ship?"Free shipping":"Shipping calculated at checkout. Free over $50.";
  var hf=$("#hero-from");if(hf){var q=C.packs["12"];hf.innerHTML="12 cans from <b>"+money(q.sub)+"</b> with Auto-ship, about <b>"+money(Math.round(q.sub/12))+"</b> a can"}
  $("#err").style.display="none";
 }
 var p16=$('[data-pack="16"]');
 if(!C.pack16){p16.disabled=true;p16.setAttribute("aria-disabled","true");$(".tag",p16).textContent="Coming soon"}else{$(".tag",p16).remove()}
-d.addEventListener("click",function(ev){var b=ev.target.closest("[data-pick]");if(!b||b.disabled)return;var k=b.getAttribute("data-pick");if(!(k in S))return;S[k]=b.getAttribute("data-pick-value");track("pick",{pick:k,value:S[k]});render()});
+d.addEventListener("click",function(ev){var b=ev.target.closest("[data-pick]");if(!b||b.disabled)return;var k=b.getAttribute("data-pick");if(!(k in S))return;if(k==="flavor"&&mix())S.pack="12";S[k]=b.getAttribute("data-pick-value");track("pick",{pick:k,value:S[k]});render()});
 /* ---- checkout on the Delta Energy store: clear the cart, add the one line (with the Auto-ship plan when picked), land on checkout.
    Tested 12/12: /cart/<variant>:1 permalinks drop selling_plan, this route keeps it. ---- */
 function dvid(){try{return (window.deltaTrack&&window.deltaTrack.vid)||(d.cookie.match(/(?:^|; )_dvid=([^;]*)/)||[])[1]||""}catch(e){return ""}}
 function checkoutUrl(){var v=variant();if(!v)return null;var q=["id="+v,"quantity=1"];
  if(S.plan==="sub")q.push("selling_plan="+C.plan);
- q.push("attributes[lp]="+encodeURIComponent(T.lp));q.push("attributes[lp_pick]="+encodeURIComponent(S.flavor+"-"+S.pack+"-"+S.plan));
+ q.push("attributes[lp]="+encodeURIComponent(T.lp));q.push("attributes[lp_pick]="+encodeURIComponent(pickKey()));
  var dv=dvid();if(dv)q.push("attributes[_dvid]="+encodeURIComponent(dv));
  ["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(function(k){var x=qs.get(k);if(x)q.push("attributes["+k+"]="+encodeURIComponent(x.slice(0,120)))});["utm_id","ttclid","gclid","gbraid","wbraid"].forEach(function(k){var x=qs.get(k);if(x)q.push("attributes["+k+"]="+encodeURIComponent(x.slice(0,500)))});var tp=(d.cookie.match(/(?:^|; )_ttp=([^;]*)/)||[])[1];if(tp)q.push("attributes[_ttp]="+encodeURIComponent(tp));
- q.push("return_to=/checkout");return STORE+"/cart/clear?return_to="+encodeURIComponent("/cart/add?"+q.join("&"))}
+ var next="/checkout";if(mix()){var q2=["id="+lines()[1],"quantity=1"];if(S.plan==="sub")q2.push("selling_plan="+C.plan);q2.push("return_to=/checkout");next="/cart/add?"+q2.join("&")}
+ q.push("return_to="+encodeURIComponent(next));return STORE+"/cart/clear?return_to="+encodeURIComponent("/cart/add?"+q.join("&"))}
 window.deCheckoutUrl=checkoutUrl;window.deState=S;
 function go(){var u=checkoutUrl();if(!u){var e=$("#err");e.textContent="The 16-pack is not in the store yet. Pick 12 or 24 cans.";e.style.display="block";location.hash="#pdp";return}
- track("add_to_cart",{variant:variant(),value:price()/100});track("begin_checkout",{variant:variant(),value:price()/100});
+ track("add_to_cart",tp());track("begin_checkout",tp());
  if(qs.get("dry")==="1"){window.deLastUrl=u;return}
  /* On the store's own domain (after go-live) use the store's cart calls; anywhere else, or on any error, use the link. NOT TESTED until the page is on the domain. */
- if(/(^|\.)drinkdeltaenergy\.com$/.test(location.hostname)&&window.fetch){var J={"Content-Type":"application/json"},it={id:variant(),quantity:1};if(S.plan==="sub")it.selling_plan=C.plan;
-  var at={lp:T.lp,lp_pick:S.flavor+"-"+S.pack+"-"+S.plan};["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(function(k){var x=qs.get(k);if(x)at[k]=x.slice(0,120)});["utm_id","ttclid","gclid","gbraid","wbraid"].forEach(function(k){var x=qs.get(k);if(x)at[k]=x.slice(0,500)});var tp2=(d.cookie.match(/(?:^|; )_ttp=([^;]*)/)||[])[1];if(tp2)at._ttp=tp2;
+ if(/(^|\.)drinkdeltaenergy\.com$/.test(location.hostname)&&window.fetch){var J={"Content-Type":"application/json"},its=lines().map(function(id){var it={id:id,quantity:1};if(S.plan==="sub")it.selling_plan=C.plan;return it});
+  var at={lp:T.lp,lp_pick:pickKey()};["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(function(k){var x=qs.get(k);if(x)at[k]=x.slice(0,120)});["utm_id","ttclid","gclid","gbraid","wbraid"].forEach(function(k){var x=qs.get(k);if(x)at[k]=x.slice(0,500)});var tp2=(d.cookie.match(/(?:^|; )_ttp=([^;]*)/)||[])[1];if(tp2)at._ttp=tp2;
   var dv=dvid();if(dv)at._dvid=dv;
-  fetch("/cart/clear.js",{method:"POST",headers:J}).then(function(){return fetch("/cart/add.js",{method:"POST",headers:J,body:JSON.stringify({items:[it]})})}).then(function(r){if(!r.ok)throw 0;return fetch("/cart/update.js",{method:"POST",headers:J,body:JSON.stringify({attributes:at})})}).then(function(){location.href="/checkout"}).catch(function(){location.href=u});return}
+  fetch("/cart/clear.js",{method:"POST",headers:J}).then(function(){return fetch("/cart/add.js",{method:"POST",headers:J,body:JSON.stringify({items:its})})}).then(function(r){if(!r.ok)throw 0;return fetch("/cart/update.js",{method:"POST",headers:J,body:JSON.stringify({attributes:at})})}).then(function(){location.href="/checkout"}).catch(function(){location.href=u});return}
  location.href=u}
 $("#atc").addEventListener("click",go);$("#bar-atc").addEventListener("click",go);
 /* ---- sticky bar: after the hero button leaves, hidden while the buy box is on screen ---- */
@@ -345,6 +359,6 @@ if("IntersectionObserver" in window){new IntersectionObserver(function(e){past=!
 /* ---- video: tap the picture to play ---- */
 var vb=$("#news-vid");if(vb)vb.addEventListener("click",function(){if(vb.classList.contains("on"))return;var v=d.createElement("video");v.src=vb.getAttribute("data-src");v.controls=true;v.playsInline=true;v.setAttribute("playsinline","");vb.appendChild(v);vb.classList.add("on");v.play();track("video_play")});
 $$(".faq details").forEach(function(x){x.addEventListener("toggle",function(){if(x.open)track("faq_open",{faq:x.getAttribute("data-faq")})})});
-render();track("view_content",{variant:variant(),value:price()/100});
+render();track("view_content",tp());
 })();
 </script></body></html>{% endraw %}
