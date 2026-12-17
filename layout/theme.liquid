@@ -93,6 +93,164 @@
     <script src="{{ 'ingredient-drawer.js' | asset_url }}" defer="defer"></script>
     {% render 'product-ingredient-drawer' %}
   {%- endif -%}
+  {%- comment -%}
+    Delta, added 12/16/2026 (Jack approved): (1) shipping line next to the buy box price, (2) the Delta Dashboard
+    tracker (dt.js, the same one /pages/go loads) on store pages. Pages with "layout none" (/pages/go, /pages/hello,
+    /pages/age) do not use this layout and load their own copy, so nothing is counted twice.
+    Keep this block when merging: delta-energy/lp-learnings-1216/BUILD-NOTES.md (office Mac) has the patch.
+  {%- endcomment -%}
+  <style>
+    [data-buybox] .p22[data-ship-note]::after{content:attr(data-ship-note);margin-left:16px;font:600 15px/1 var(--f-display);letter-spacing:0;color:#5b5873;vertical-align:2px;white-space:nowrap}
+    [data-buybox] .mp18[data-ship-note]::after{content:attr(data-ship-note);display:block;margin-top:calc(3*var(--u));font:600 calc(12*var(--u))/1.05 var(--f-display);letter-spacing:0;color:#5b5873;white-space:nowrap}
+    [data-buybox] [data-ship-note][data-ship-free]::after{color:#3F6A06}
+  </style>
+  <script>
+  (function () {
+    var w = window, d = document
+    function cents (t) { return Math.round(parseFloat(String(t || '').replace(/[^0-9.]/g, '')) * 100) || 0 }
+    function state (root) {
+      var size = root.querySelector('[data-size][aria-pressed="true"]')
+      var qty = root.querySelector('[data-qty]')
+      var price = root.querySelector('.p22[data-price], .mp18[data-price]')
+      var n = qty ? parseInt(qty.textContent, 10) || 1 : 1
+      return {
+        flavor: root.dataset.flavor === 'pine' ? 'pm' : 'cl',
+        pack: size ? String(parseInt(size.dataset.size, 10) || size.dataset.size) : '',
+        plan: root.dataset.plan === 'auto' ? 'sub' : 'once',
+        qty: n,
+        value: price ? cents(price.textContent) * n / 100 : null
+      }
+    }
+
+    /* ---- 1. shipping line. One-time orders of $50 or more ship free, Auto-ship always ships free. ---- */
+    var FREE_AT = 5000
+    function shipNote (root) {
+      try {
+        var s = state(root)
+        var free = s.plan === 'sub' || s.value * 100 >= FREE_AT
+        var text = free ? 'Free shipping' : 'Shipping calculated at checkout. Free over $50.'
+        root.querySelectorAll('.p22[data-price], .mp18[data-price]').forEach(function (el) {
+          if (el.getAttribute('data-ship-note') !== text) el.setAttribute('data-ship-note', text)
+          if (free !== el.hasAttribute('data-ship-free')) { if (free) el.setAttribute('data-ship-free', ''); else el.removeAttribute('data-ship-free') }
+        })
+      } catch (e) {}
+    }
+    function shipNotes () {
+      d.querySelectorAll('[data-buybox]').forEach(function (root) {
+        shipNote(root)
+        if (root.__deShip || !w.MutationObserver) return
+        root.__deShip = new MutationObserver(function () { shipNote(root) })
+        root.__deShip.observe(root, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['data-plan', 'aria-pressed'] })
+      })
+    }
+
+    /* ---- 2. tracker ---- */
+    function track (type, props) { try { (w.deltaTrack = w.deltaTrack || []).push(['track', type, props || {}]) } catch (e) {} }
+    function allowed () {
+      try {
+        if (w.Shopify && w.Shopify.designMode) return false
+        var cp = w.Shopify && w.Shopify.customerPrivacy
+        return !(cp && cp.analyticsProcessingAllowed && cp.analyticsProcessingAllowed() === false)
+      } catch (e) { return true }
+    }
+    var NAMES = { hero: 'hero-hero', shop: 'offer_bundle-buybox', main: 'offer_bundle-buybox', what: 'why_different-what', ingredients: 'why_different-ingredients', difference: 'why_different-difference', feel: 'how_it_feels-feel', reviews: 'proof_reviews-reviews', comparison: 'comparison-comparison', faq: 'faq-faq', header: 'other-header', footer: 'footer-footer' }
+    function slug (t) { return String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) }
+    function tag () {
+      d.querySelectorAll('.shopify-section[id]').forEach(function (el) {
+        if (el.hasAttribute('data-section')) return
+        var key = el.id.replace(/^shopify-section-/, '').split('__').pop()
+        el.setAttribute('data-section', NAMES[key] || ('other-' + slug(key)).slice(0, 40))
+      })
+      d.querySelectorAll('[data-atc]').forEach(function (el) { el.setAttribute('data-cta', 'atc') })
+      d.querySelectorAll('.qa-a').forEach(function (answer) {
+        var item = answer.parentElement, q = item && item.querySelector('button')
+        if (item && q && !item.hasAttribute('data-faq')) item.setAttribute('data-faq', slug(q.textContent))
+      })
+    }
+    function vid () { try { return (w.deltaTrack && w.deltaTrack.vid) || (d.cookie.match(/(?:^|; )_dvid=([^;]*)/) || [])[1] || '' } catch (e) { return '' } }
+    /* the order carries the visitor id (cart attribute, as on /pages/go), so the order is matched to this visit */
+    function markCart () {
+      try {
+        var v = vid(); if (!v || !w.fetch) return
+        fetch('/cart.js', { headers: { Accept: 'application/json' } }).then(function (r) { return r.json() }).then(function (cart) {
+          if (!cart || !cart.item_count) return
+          var have = cart.attributes || {}, set = {}
+          if (have._dvid !== v) set._dvid = v
+          if (!have.lp) set.lp = 'energy-store'
+          if (Object.keys(set).length) fetch('/cart/update.js', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ attributes: set }) })
+        }).catch(function () {})
+      } catch (e) {}
+    }
+    var started = false
+    function start () {
+      if (started || !allowed()) return
+      started = true
+      if (w.__deltaTrackLoaded || d.querySelector('script[src*="t.drinkdelta.com/dt.js"]')) return
+      /* No personal data from these pages: dt.js also reads an email typed into a form when it is sent. Drop that one beacon. */
+      var drop = false
+      function mute () { drop = true; setTimeout(function () { drop = false }, 0) }
+      w.addEventListener('submit', mute, true)
+      w.addEventListener('klaviyoForms', mute, true)
+      if (navigator.sendBeacon) {
+        var beacon = navigator.sendBeacon.bind(navigator)
+        navigator.sendBeacon = function (url, body) { return drop && String(url).indexOf('t.drinkdelta.com/api/t') > -1 ? true : beacon(url, body) }
+      }
+      tag()
+      d.documentElement.setAttribute('data-variant', 'energy-store')
+      /* picking a size or flavor on a product page rewrites ?variant= in the address: that is not a new page view */
+      var plainReplace = history.replaceState
+      var s = d.createElement('script'); s.async = true; s.src = 'https://t.drinkdelta.com/dt.js'
+      s.onload = function () {
+        try {
+          var counted = history.replaceState
+          history.replaceState = function (st, title, url) {
+            try { var next = new URL(url, location.href); if (next.pathname === location.pathname && next.searchParams.has('variant')) return plainReplace.apply(history, arguments) } catch (e) {}
+            return counted.apply(history, arguments)
+          }
+        } catch (e) {}
+      }
+      d.head.appendChild(s)
+      var lastSec = null, lastQty = 1
+      d.addEventListener('click', function (e) {
+        try {
+          var where = e.target.closest && e.target.closest('[data-section]')
+          lastSec = where ? where.getAttribute('data-section') : null
+          var b = e.target.closest && e.target.closest('button'); if (!b) return
+          if (b.matches('[name="checkout"]')) {
+            var sub = d.querySelector('.de-cart-drawer__subtotal-price')
+            return track('checkout_start', { src: 'store', value: sub ? cents(sub.textContent) / 100 : null })
+          }
+          var root = b.closest('[data-buybox]'); if (!root) return
+          var sec = 'offer_bundle-buybox'
+          if (b.matches('[data-pick], [data-mpick]')) track('pick', { pick: 'flavor', value: (b.dataset.pick || b.dataset.mpick) === 'pine' ? 'pm' : 'cl', src: 'store', sec: sec })
+          else if (b.matches('[data-size]')) track('pick', { pick: 'pack', value: String(parseInt(b.dataset.size, 10) || b.dataset.size), src: 'store', sec: sec })
+          else if (b.matches('[data-opt]')) track('pick', { pick: 'plan', value: b.dataset.opt === 'auto' ? 'sub' : 'once', src: 'store', sec: sec })
+          else if (b.matches('[data-q]')) setTimeout(function () { track('pick', { pick: 'qty', value: String(state(root).qty), src: 'store', sec: sec }) }, 80)
+          else if (b.matches('[data-atc]')) lastQty = state(root).qty
+        } catch (err) {}
+      }, true)
+      /* the theme's cart announces every successful add (buy box, home page cards) */
+      d.addEventListener('cart:updated', function (e) {
+        try {
+          var detail = e.detail || {}; if (detail.action !== 'add') return
+          var res = detail.response || {}, items = res.items || [res], qty = lastQty; lastQty = 1
+          items.forEach(function (it) {
+            if (!it || !it.variant_id) return
+            var sku = String(it.sku || ''), unit = it.final_price != null ? it.final_price : it.price
+            var pick = (/^PM/i.test(sku) ? 'pm' : /^CL/i.test(sku) ? 'cl' : 'x') + '-' + ((sku.match(/(\d+)PK/i) || [])[1] || 'x') + '-' + (it.selling_plan_allocation ? 'sub' : 'once') + (qty > 1 ? '-x' + qty : '')
+            track('add_to_cart', { src: 'store', sec: lastSec, variant: it.variant_id, qty: qty, value: unit * qty / 100, pick: pick })
+          })
+          markCart()
+        } catch (err) {}
+      })
+      setTimeout(markCart, 3000)
+    }
+    function boot () { shipNotes(); start() }
+    if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', boot); else boot()
+    d.addEventListener('visitorConsentCollected', start)
+    d.addEventListener('shopify:section:load', shipNotes)
+  })()
+  </script>
   <!-- Start of drinkdeltaenergy Zendesk Widget script -->
   <script id=“ze-snippet” src=“https://static.zdassets.com/ekr/snippet.js?key=ef4a5490-6dff-48fc-939e-645e4fca2051”> </script>
   <!-- End of drinkdeltaenergy Zendesk Widget script -->
