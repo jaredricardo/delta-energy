@@ -496,13 +496,25 @@ window.deCheckoutUrl=checkoutUrl;window.deState=S;
 /* one tap only: the button shows it is working. A second tap used to restart the cart and send the shopper to the store home page. */
 var busy=false,busyT=0,barTxt=$("#bar-atc").textContent;
 function setBusy(on){busy=on;clearTimeout(busyT);[$("#atc"),$("#bar-atc")].forEach(function(b){b.disabled=on;b.setAttribute("aria-busy",String(on));b.style.opacity=on?".65":""});if(on){$("#atc").textContent="Taking you to checkout…";$("#bar-atc").textContent="One moment…";busyT=setTimeout(function(){setBusy(false)},20000)}else{$("#bar-atc").textContent=barTxt;render()}}
-window.addEventListener("pageshow",function(e){if(e.persisted||busy)setBusy(false)});
+/* fast hand-off: is the store cart empty? Read when the page opens and whenever the shopper comes back to it (Back button, another tab or window). Not known counts as not empty. */
+var cartEmpty=false,cartN=0,onStore=/(^|\.)drinkdeltaenergy\.com$/.test(location.hostname)&&!!window.fetch;
+function readCart(){var n=++cartN;cartEmpty=false;if(!onStore)return;fetch("/cart.js").then(function(r){return r.ok?r.json():null}).then(function(c){if(n===cartN&&c&&c.item_count===0)cartEmpty=true}).catch(function(){})}
+readCart();d.addEventListener("visibilitychange",function(){if(d.visibilityState==="visible"&&!busy)readCart()});window.addEventListener("focus",function(){if(!busy)readCart()});
+window.addEventListener("pageshow",function(e){if(e.persisted||busy)setBusy(false);if(e.persisted)readCart()});
+/* Meta sends its buy events as picture requests; a browser can drop those when the page leaves in the same instant. Wait until one is answered (about 0.1 s), 0.8 s at most; no wait when the Meta tag is not running. */
+function tagsOut(){return new Promise(function(ok){if(!(T.enabled&&T.meta&&window.fbq&&window.fbq.callMethod))return ok();var t=setTimeout(ok,800);
+ try{var po=new PerformanceObserver(function(l){if(l.getEntries().some(function(e){return e.name.indexOf("facebook.com/tr")>-1})){clearTimeout(t);po.disconnect();ok()}});po.observe({entryTypes:["resource"]})}catch(e){clearTimeout(t);setTimeout(ok,300)}})}
 function go(){if(busy)return;var u=checkoutUrl();if(!u){var e=$("#err");e.textContent="That pack is not in the store yet. Pick another size.";e.style.display="block";return}
  track("add_to_cart",tp());track("begin_checkout",tp());
  if(qs.get("dry")==="1"){window.deLastUrl=u;return}
  setBusy(true);
  if(/(^|\.)drinkdeltaenergy\.com$/.test(location.hostname)&&window.fetch){var J={"Content-Type":"application/json"},its=lines().map(function(id){var it={id:id,quantity:1};if(S.plan==="sub")it.selling_plan=C.plan;return it});
-  fetch("/cart/clear.js",{method:"POST",headers:J}).then(function(){return fetch("/cart/add.js",{method:"POST",headers:J,body:JSON.stringify({items:its})})}).then(function(r){if(!r.ok)throw 0;return fetch("/cart/update.js",{method:"POST",headers:J,body:JSON.stringify({attributes:attrs()})})}).then(function(){location.href="/checkout"}).catch(function(){location.href=u});return}
+  /* fast hand-off (12/17). One-time: one cart link straight to checkout; it replaces whatever was in the cart and carries the visit details (tested 12/17).
+     Auto-ship: cart links drop the plan, so ONE cart call adds the lines and the visit details; the cart is emptied first only when it is not known to be empty. */
+  var at=attrs();var out=tagsOut(),leave=function(to){out.then(function(){location.href=to})},known=cartEmpty;cartN++;cartEmpty=false;
+  if(S.plan!=="sub"){var pl=[];for(var ak in at)pl.push("attributes["+ak+"]="+encodeURIComponent(at[ak]));leave("/cart/"+lines().map(function(id){return id+":1"}).join(",")+"?"+pl.join("&"));return}
+  var add=function(r){if(r&&!r.ok)throw 0;return fetch("/cart/add.js",{method:"POST",headers:J,body:JSON.stringify({items:its,attributes:at})})};
+  (known?add():fetch("/cart/clear.js",{method:"POST",headers:J}).then(add)).then(function(r){if(!r.ok)throw 0;leave("/checkout")}).catch(function(){location.href=u});return}
  location.href=u}
 $("#atc").addEventListener("click",go);$("#bar-atc").addEventListener("click",go);
 /* ---- sticky bar on phones: after the hero button leaves, hidden while the buy box is on screen ---- */
