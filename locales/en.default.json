@@ -22,7 +22,14 @@
     "checkout": {
       "payment": {
         "card_security_notice": "All transactions are secure and encrypted. 30 day money back guarantee.",
-        "purchase_options_subscription_cancel_text": "You can pause or cancel anytime from your account or by emailing contact@drinkdeltaenergy.com."
+        "purchase_options_subscription_cancel_text": "You can pause or cancel anytime from your account or by emailing contact@drinkdeltaenergy.com.",
+        "purchase_options_subscription_cancellation_instructions": "{{ cancel_text }} See our {{ cancellation_policy_label }}."
+      },
+      "shipping": {
+        "shipping_method_first_shipment_group_title": {
+          "one": "Today's order",
+          "other": "Today's order"
+        }
       }
     }
   }
