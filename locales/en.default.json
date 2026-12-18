@@ -35,6 +35,9 @@
           "other": "Next Auto-ship orders"
         },
         "shipping_method_subscription_group_title": "Auto-ship"
+      },
+      "order_summary": {
+        "subscriptions": "Auto-ship"
       }
     }
   }
