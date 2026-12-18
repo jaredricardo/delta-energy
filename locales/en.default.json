@@ -21,7 +21,8 @@
   "shopify": {
     "checkout": {
       "payment": {
-        "card_security_notice": "All transactions are secure and encrypted. 30 day money back guarantee."
+        "card_security_notice": "All transactions are secure and encrypted. 30 day money back guarantee.",
+        "purchase_options_subscription_cancel_text": "You can pause or cancel anytime from your account or by emailing contact@drinkdeltaenergy.com."
       }
     }
   }
