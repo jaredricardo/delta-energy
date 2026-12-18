@@ -23,6 +23,8 @@ window.deQuery=function(){var q=new URLSearchParams();K.forEach(function(k){if(S
 })();
 </script>
 <script async src="https://t.drinkdelta.com/dt.js"></script>
+<script>/* Buy box split, 12/18: box_new = buy box as built 12/17 evening, box_old = as it was before. The arm comes from the tracker's visitor id (_dvid; made here the way dt.js makes it when the visitor has none yet). ?ab_box=old|new forces an arm for testing (recorded as forced_*, nothing stored). Notes: delta-energy/buybox-split-1218/NOTES.md */
+(function(){var w=window,d=document,arm=null,f=0;try{var m=/[?&]ab_box=(?:box_)?(old|new)(?:&|#|$)/.exec(location.search);if(m){arm="box_"+m[1];f=1}}catch(e){}if(!arm){var v="";try{v=decodeURIComponent((d.cookie.match(/(?:^|; )_dvid=([^;]*)/)||[])[1]||"");if(!v&&/(^|\.)drinkdeltaenergy\.com$/.test(location.hostname)){var h=new URLSearchParams(location.search).get("_dvid");if(h&&!/^[A-Za-z0-9_-]{8,64}$/.test(h))h=null;v=h||(w.crypto&&crypto.randomUUID?crypto.randomUUID():"v"+Date.now().toString(36)+Math.random().toString(36).slice(2,12));d.cookie="_dvid="+encodeURIComponent(v)+"; path=/; max-age=63072000; SameSite=Lax; domain=.drinkdeltaenergy.com"+(location.protocol==="https:"?"; Secure":"")}}catch(e){}if(!v)v=String(Math.random());var s="box1218:"+v,x=2166136261,i;for(i=0;i<s.length;i++){x^=s.charCodeAt(i);x=Math.imul(x,16777619)}x^=x>>>16;x=Math.imul(x,2246822507);x^=x>>>13;x=Math.imul(x,3266489909);x^=x>>>16;arm=(x>>>0)%2?"box_old":"box_new"}w.deAB=arm;w.deABV=(f?"forced_":"")+arm;if(arm==="box_old")d.documentElement.className+=" ab-old"})();</script>
 <script>try{var v=JSON.parse(localStorage.getItem("de_age_ok")||"null");if(/[?&]gate=reset/.test(location.search)||!(v&&Date.now()-v.t<2592e6))document.documentElement.classList.add("gated")}catch(e){document.documentElement.classList.add("gated")}</script>
 <style>
 @font-face{font-family:"Rose Avenue";src:url("https://delta-energy-mood.vercel.app/a/Rose_Avenue.woff2") format("woff2");font-weight:400 800;font-style:normal;font-display:block}
@@ -247,6 +249,7 @@ html.gated .gate{display:flex}html.gated body{overflow:hidden}
 .opt.add{width:100%;margin-top:8px}.opt.add[hidden]{display:none}
 .opt.add .cb{flex:0 0 auto;width:28px;height:28px;border-radius:9px;background:#fff;box-shadow:inset 0 0 0 2px var(--ink);position:relative}
 .opt.add[aria-pressed="true"] .cb{background:var(--ink)}.opt.add[aria-pressed="true"] .cb::after{content:"";position:absolute;left:10px;top:5px;width:6px;height:12px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
+html.ab-old .ab-n,html:not(.ab-old) .ab-o{display:none}
 .bb .atc{width:100%;margin-top:18px;border:0;cursor:pointer;font-family:inherit;min-height:62px;font-size:19px}
 .bb .ship{margin-top:12px;text-align:center;font-weight:800;font-size:15px;color:var(--soft)}
 .bb .ship.free{color:#3E6B00}
@@ -422,7 +425,7 @@ html.gated .gate{display:flex}html.gated body{overflow:hidden}
     <details data-faq="how-much-caffeine"><summary>How much caffeine is in a can?</summary><p>Each can has 200mg of caffeine, sourced from green tea.</p></details>
     <details data-faq="sugar-free"><summary>Is Delta Energy sugar free?</summary><p>Yes. Zero sugar and 15 calories a can.</p></details>
     <details data-faq="when-to-drink"><summary>When should I drink Delta Energy?</summary><p>Whenever there is something to start: the morning, the 2pm slump, before a workout. The only time you shouldn't is right before bed.</p></details>
-    <details data-faq="shipping"><summary>How does shipping work?</summary><p>In the lower 48 states, one-time orders under $50 ship for a flat $7.50, and orders over $50 ship free. Every Auto-ship order ships free. To Hawaii, U.S. territories and military addresses, shipping on one-time orders is calculated at checkout. In stock, ships now.</p></details>
+    <details data-faq="shipping"><summary>How does shipping work?</summary><p class="ab-n">In the lower 48 states, one-time orders under $50 ship for a flat $7.50, and orders over $50 ship free. Every Auto-ship order ships free. To Hawaii, U.S. territories and military addresses, shipping on one-time orders is calculated at checkout. In stock, ships now.</p><p class="ab-o">Shipping is free on orders over $50 and on every Auto-ship order. In stock, ships now.</p></details>
     <details data-faq="every-day"><summary>Can I drink Delta Energy every day?</summary><p>If you want to. Delta Energy is made with all-natural ingredients within dietary guidelines. Just make sure you're not drinking too many other sources of caffeine.</p></details>
   </div>
 </div></section>
@@ -438,11 +441,14 @@ html.gated .gate{display:flex}html.gated body{overflow:hidden}
 (function(){
 var C={"flavors":{"cl":{"name":"Cherry Limeade","can":"g_pdp_can_cl.webp","v":{"12":68318159470779,"16":68730411319483,"24":68318159503547}},"pm":{"name":"Pineapple Mango","can":"g_pdp_can_pm.webp","v":{"12":68318160289979,"16":68730518536379,"24":68318160322747}}},"packs":{"12":{"cans":12,"price":3499,"sub":3149},"16":{"cans":16,"price":4499,"sub":4049},"24":{"cans":24,"price":6299,"sub":5669},"mix":{"cans":24,"price":6998,"sub":6298}},"free_ship":5000,"plan":160478363835},T={"enabled":true,"lp":"energy-mood-sativa","meta":"1124217233944438","meta2":"1535299482135974","tiktok":"DC86UTBC77U3AH1JRDMG","applovin":"b90b8a8b-bb19-4d1a-aca7-cff3d3900ea2","google":"AW-18635425291"},STORE="https://drinkdeltaenergy.com",A="https://delta-energy-mood.vercel.app/a/";
 var qs=new URLSearchParams(location.search),d=document,r=d.documentElement;
+/* buy box split (12/18): AB = the arm shown, ABV = what is recorded (forced_ in front when an arm was forced by ?ab_box=). delta-energy/buybox-split-1218/NOTES.md */
+var AB=window.deAB==="box_old"?"box_old":"box_new",ABV=window.deABV||AB;
+if(T.enabled)try{(window.deltaTrack=window.deltaTrack||[]).push(["track","ab_view",{ab_box:ABV,ab_test:"buybox-1218"}])}catch(e){}
 try{["gclid","gbraid","wbraid"].forEach(function(k){var x=qs.get(k);if(x)localStorage.setItem("dge_"+k,JSON.stringify({v:x,t:Date.now()}))})}catch(e){}
 /* ---- tracking: same calls as the live /pages/go page; Delta Energy ids only; off on the preview (T.enabled=false) ---- */
 window.deEvents=[];
 function track(ev,p){window.deEvents.push({ev:ev,p:p||{},t:Date.now()});if(!T.enabled)return;
- try{var dt={add_to_cart:"add_to_cart",begin_checkout:"checkout_start",gate_view:"gate_view",gate_yes:"gate_yes",gate_no:"gate_no"}[ev];if(dt){var dp=p||{};if(dt==="add_to_cart"||dt==="checkout_start"){dp={};for(var kk in p)dp[kk]=p[kk];try{dp.pick=pickKey()}catch(e2){}}(window.deltaTrack=window.deltaTrack||[]).push(["track",dt,dp])}}catch(e){}
+ try{var dt={add_to_cart:"add_to_cart",begin_checkout:"checkout_start",gate_view:"gate_view",gate_yes:"gate_yes",gate_no:"gate_no"}[ev];if(dt){var dp={};for(var kk in p)dp[kk]=p[kk];dp.ab_box=ABV;if(dt==="add_to_cart"||dt==="checkout_start"){try{dp.pick=pickKey()}catch(e2){}}(window.deltaTrack=window.deltaTrack||[]).push(["track",dt,dp])}}catch(e){}
  try{if(T.meta&&window.fbq){var m={page_view:"PageView",view_content:"ViewContent",add_to_cart:"AddToCart",begin_checkout:"InitiateCheckout"}[ev];if(m)fbq("track",m,p&&p.value?{value:p.value,currency:"USD",content_ids:p.ids||[String(p.variant)],content_type:"product"}:{})}
  if(T.tiktok&&window.ttq){var k={view_content:"ViewContent",add_to_cart:"AddToCart",begin_checkout:"InitiateCheckout"}[ev];if(k)ttq.track(k,p&&p.value?{value:p.value,currency:"USD",content_id:String(p.variant)}:{})}
  if(T.applovin&&window.axon){var a={page_view:"page_view",view_content:"view_item",add_to_cart:"add_to_cart",begin_checkout:"begin_checkout"}[ev];if(a)axon("track",a,p&&p.value?{value:p.value,currency:"USD",items:(p.ids||[String(p.variant)]).map(function(i,n,a){return{item_id:i,price:p.prices?p.prices[n]:Math.round(p.value/a.length*100)/100,quantity:1}})}:{})}}catch(e){}}
@@ -466,7 +472,7 @@ function $(s,c){return (c||d).querySelector(s)}function $$(s,c){return [].slice.
 function money(c){return "$"+(c/100).toFixed(2)}
 /* second 12-pack (12/17): one tap adds a 12-pack of the OTHER flavor to a ONE-TIME 12 or 16 pick; that takes the order over $50 (free shipping). Off until tapped, off again when pack or plan changes; never on Auto-ship, 24 cans or one of each. */
 var ADD=false;function other(){return S.flavor==="cl"?"pm":"cl"}
-function canAdd(){return S.plan==="once"&&(S.pack==="12"||S.pack==="16")&&C.packs[S.pack].price+C.packs["12"].price>=C.free_ship}
+function canAdd(){return AB!=="box_old"&&S.plan==="once"&&(S.pack==="12"||S.pack==="16")&&C.packs[S.pack].price+C.packs["12"].price>=C.free_ship}
 function addOn(){return ADD&&canAdd()}
 function price(){var p=C.packs[S.pack];return S.plan==="sub"?p.sub:p.price+(addOn()?C.packs["12"].price:0)}
 function mix(){return S.pack==="mix"}
@@ -486,8 +492,8 @@ function render(){
  var show=mix()?"cl":S.flavor;$("#pdp-can").src=A+C.flavors[show].can;$("#pdp-can").alt="Delta Energy "+C.flavors[show].name+" can";
  $("#pdp-f1").src=A+(mix()?"g_faq_cherry.webp":FR[S.flavor][0]);$("#pdp-f2").src=A+(mix()?"g_faq_pine.webp":FR[S.flavor][1]);
  $("#bar-t").textContent=addOn()?(p.cans+12)+" cans, both flavors":(mix()?"One of each flavor":f.name)+", "+p.cans+" cans";$("#bar-s").textContent=money(pr)+(S.plan==="sub"?" with Auto-ship, ships free":freeShip()?" one-time, ships free":" one-time");
- var fs=freeShip(),sl=$("#shipline");sl.textContent=fs?"Free shipping":"Lower 48: $7.50 shipping, free over $50.";sl.classList.toggle("free",fs);
- $("#once-ship").textContent=p.price>=C.free_ship?"Free shipping":"Lower 48: $7.50 shipping, free over $50.";
+ var fs=freeShip(),sl=$("#shipline");sl.textContent=fs?"Free shipping":AB==="box_old"?"Shipping calculated at checkout. Free over $50.":"Lower 48: $7.50 shipping, free over $50.";sl.classList.toggle("free",fs);
+ $("#once-ship").textContent=p.price>=C.free_ship?"Free shipping":AB==="box_old"?"Shipping at checkout. Free over $50.":"Lower 48: $7.50 shipping, free over $50.";r.classList.add("ab-on");
  var ab=$("#add12"),ca=canAdd();ab.hidden=!ca;if(ca){var on=addOn(),o2=C.flavors[other()].name,tot=money(C.packs[S.pack].price+C.packs["12"].price);ab.setAttribute("aria-pressed",String(on));$("#add12-t").textContent=(on?"Added: 12-pack of ":"Add a 12-pack of ")+o2;$("#add12-s").textContent=on?tot+" total · Tap to remove":"+"+money(C.packs["12"].price)+" · "+tot+" total"}
  $("#err").style.display="none";
 }
@@ -495,7 +501,7 @@ d.addEventListener("click",function(ev){var b=ev.target.closest("[data-pick]");i
 /* ---- checkout on the Delta Energy store: clear the cart, add the line(s) (with the Auto-ship plan when picked), land on checkout.
    Same route as /pages/go (tested there 12/12: /cart/<variant>:1 links drop the Auto-ship plan, this route keeps it). ---- */
 function dvid(){try{return (window.deltaTrack&&window.deltaTrack.vid)||(d.cookie.match(/(?:^|; )_dvid=([^;]*)/)||[])[1]||""}catch(e){return ""}}
-function attrs(){var at={lp:T.lp,lp_pick:pickKey()};["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(function(k){var x=qs.get(k);if(x)at[k]=x.slice(0,120)});["utm_id","ttclid","gclid","gbraid","wbraid"].forEach(function(k){var x=qs.get(k);if(x)at[k]=x.slice(0,500)});var tt=(d.cookie.match(/(?:^|; )_ttp=([^;]*)/)||[])[1];if(tt)at._ttp=tt;var dv=dvid();if(dv)at._dvid=dv;return at}
+function attrs(){var at={lp:T.lp,lp_pick:pickKey(),ab_box:ABV};["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(function(k){var x=qs.get(k);if(x)at[k]=x.slice(0,120)});["utm_id","ttclid","gclid","gbraid","wbraid"].forEach(function(k){var x=qs.get(k);if(x)at[k]=x.slice(0,500)});var tt=(d.cookie.match(/(?:^|; )_ttp=([^;]*)/)||[])[1];if(tt)at._ttp=tt;var dv=dvid();if(dv)at._dvid=dv;return at}
 function checkoutUrl(){var v=variant();if(!v)return null;var q=["id="+v,"quantity=1"];
  if(S.plan==="sub")q.push("selling_plan="+C.plan);
  var at=attrs();for(var k in at)q.push("attributes["+k+"]="+encodeURIComponent(at[k]));
@@ -518,6 +524,7 @@ function go(){if(busy)return;var u=checkoutUrl();if(!u){var e=$("#err");e.textCo
  if(qs.get("dry")==="1"){window.deLastUrl=u;return}
  setBusy(true);
  if(/(^|\.)drinkdeltaenergy\.com$/.test(location.hostname)&&window.fetch){var J={"Content-Type":"application/json"},its=lines().map(function(id){var it={id:id,quantity:1};if(S.plan==="sub")it.selling_plan=C.plan;return it});
+  /* OFFER: the first-order offer (worker energy_first_order_offer) is NOT in this file. When main gives the code it goes on BOTH arms the same way: the one-time link below (add "&discount=CODE"), the Auto-ship leave("/checkout") (add "?discount=CODE") and checkoutUrl() (fallback link); the offer wording goes with #shipline. */
   /* fast hand-off (12/17). One-time: one cart link straight to checkout; it replaces whatever was in the cart and carries the visit details (tested 12/17).
      Auto-ship: cart links drop the plan, so ONE cart call adds the lines and the visit details; the cart is emptied first only when it is not known to be empty. */
   var at=attrs();var out=tagsOut(),leave=function(to){out.then(function(){location.href=to})},known=cartEmpty;cartN++;cartEmpty=false;
