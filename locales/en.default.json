@@ -29,7 +29,12 @@
         "shipping_method_first_shipment_group_title": {
           "one": "Today's order",
           "other": "Today's order"
-        }
+        },
+        "shipping_method_recurring_shipments_group_title": {
+          "one": "Next Auto-ship order",
+          "other": "Next Auto-ship orders"
+        },
+        "shipping_method_subscription_group_title": "Auto-ship"
       }
     }
   }
