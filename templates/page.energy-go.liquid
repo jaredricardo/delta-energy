@@ -314,7 +314,7 @@ function gateOk(){try{var v=JSON.parse(localStorage.getItem(GK)||"null");return 
 if(qs.get("gate")==="reset"){try{localStorage.removeItem(GK)}catch(e){}}
 function openPage(){r.classList.remove("gated");loadPixels();track("page_view");}
 if(gateOk())openPage();else{r.classList.add("gated");track("gate_view")}
-d.getElementById("gate-yes").addEventListener("click",function(){try{localStorage.setItem(GK,JSON.stringify({t:Date.now()}))}catch(e){}track("gate_yes");openPage()});
+d.getElementById("gate-yes").addEventListener("click",function(){try{localStorage.setItem(GK,JSON.stringify({t:Date.now()}))}catch(e){}track("gate_yes");openPage();/* first-time visitor: the pixels start only now, so the product view is sent here (12/21) */track("view_content",tp())});
 d.getElementById("gate-no").addEventListener("click",function(){gate.classList.add("denied");track("gate_no")});
 d.getElementById("gate-back").addEventListener("click",function(){gate.classList.remove("denied")});
 /* ---- picker ---- */
