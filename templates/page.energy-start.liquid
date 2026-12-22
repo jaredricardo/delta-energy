@@ -1173,7 +1173,7 @@ var GK="de_age_ok",gate=$("#gate");
 function gateOk(){try{var v=JSON.parse(localStorage.getItem(GK)||"null");return v&&Date.now()-v.t<30*864e5}catch(e){return false}}
 if(qs.get("gate")==="reset"){try{localStorage.removeItem(GK)}catch(e){}}
 function openPage(){r.classList.remove("gated");loadPixels();track("page_view");sb();patRun(heroSeen);vidScan()}
-$("#gate-yes").addEventListener("click",function(){try{localStorage.setItem(GK,JSON.stringify({t:Date.now()}))}catch(e){}track("gate_yes");openPage()});
+$("#gate-yes").addEventListener("click",function(){try{localStorage.setItem(GK,JSON.stringify({t:Date.now()}))}catch(e){}track("gate_yes");openPage();track("view_content",tp())});
 $("#gate-no").addEventListener("click",function(){gate.classList.add("denied");track("gate_no")});
 $("#gate-back").addEventListener("click",function(){gate.classList.remove("denied")});
 /* ---- the box ---- */
