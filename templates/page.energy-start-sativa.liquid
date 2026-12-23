@@ -24,7 +24,6 @@ window.deQuery=function(){var q=new URLSearchParams();K.forEach(function(k){if(S
 })();
 </script>
 <script async src="https://t.drinkdelta.com/dt.js"></script>
-<script>try{var v=JSON.parse(localStorage.getItem("de_age_ok")||"null");if(/[?&]gate=reset/.test(location.search)||!(v&&Date.now()-v.t<2592e6))document.documentElement.classList.add("gated")}catch(e){document.documentElement.classList.add("gated")}</script>
 <style>
 @font-face{font-family:"Rose Avenue";src:url("https://delta-energy-box.vercel.app/a/Rose_Avenue.woff2") format("woff2");font-weight:400 800;font-style:normal;font-display:block}
 :root{--cream:#FFF7EC;--paper:#FFFDF9;--ink:#2B2647;--ink2:#221D39;--soft:#5B5675;--cherry:#C2356C;--cherry-d:#A32658;--cherry-l:#FBDCE7;--mango:#E3A337;--mango-l:#FCEBC8;--lime:#C3DF80;--lime-l:#EDF6D3;--line:#E9DFCF;--r:28px;--gut:20px;--max:1180px;--disp:"Rose Avenue",Georgia,serif;--body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -882,17 +881,12 @@ html[data-offer=top] .hero .pchips{display:grid}
 .lay li.top b{font-size:21px}
 @media(min-width:900px){.lay li.top b{font-size:27px}}
 
+/* no 18+ step (12/23): the age line under the buy button */
+.age{margin:12px 0 0;text-align:center;font-size:14px;font-weight:700;color:var(--soft)}
+
 </style>
 </head>
 <body>
-<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-h"><div class="in">
-  <img class="lg" src="https://delta-energy-box.vercel.app/a/logo_eye.svg" alt="Delta Energy" width="111" height="97">
-  <img class="cn" src="https://delta-energy-box.vercel.app/a/g_pdp_can_cl.webp" alt="" width="520" height="935">
-  <div class="ask"><h2 id="gate-h">Are you 18 or older?</h2><p>Delta Energy is a caffeinated energy drink made for adults.</p>
-    <div class="bt"><button class="btn btn-main" id="gate-yes" type="button">Yes, I'm 18 or older</button><button class="btn btn-ghost" id="gate-no" type="button">No</button></div>
-    <small>We ask once and remember your answer for 30 days.</small></div>
-  <div class="deny"><h2>Sorry, not yet.</h2><p>Delta Energy is for adults 18 and older.</p><div class="bt"><button class="btn btn-ghost" id="gate-back" type="button">Go back</button></div></div>
-</div></div>
 <div class="bar fbar" id="fbar"><span class="f1"><b>First 1,000 customers</b> <span id="fbar-t">· ends in <span class="tm" id="cd" aria-live="off"></span></span></span><span class="f2">Free shipping + 40% off for life</span></div>
 <header class="hdr"><div class="wrap">
   <a href="#top" aria-label="Delta Energy home"><img src="https://delta-energy-box.vercel.app/a/logo_eye.svg" alt="Delta Energy" width="111" height="97"></a>
@@ -1041,6 +1035,7 @@ html[data-offer=top] .hero .pchips{display:grid}
       <button class="btn btn-main atc" id="atc" type="button" data-cta="atc">Start my box</button>
       <p class="err" id="err" role="alert"></p>
       <p class="ended" id="ended" hidden>The founding offer has ended.</p>
+      <p class="age">Made for adults 18+.</p>
       <ul class="assure">
         <li><span class="ic n30" aria-hidden="true">30</span><span><b>30 day money back guarantee</b><small>Don't love it? We refund your first box.</small></span></li>
         <li><span class="ic" aria-hidden="true">🚚</span><span><b>Free shipping</b><small>Included in the founding offer.</small></span></li>
@@ -1096,6 +1091,7 @@ html[data-offer=top] .hero .pchips{display:grid}
     <details data-faq="how-much-caffeine"><summary>How much caffeine is in a can?</summary><p>Each can has 200mg of caffeine, sourced from green tea.</p></details>
     <details data-faq="sugar-free"><summary>Is Delta Energy sugar free?</summary><p>Yes. Zero sugar and 15 calories a can.</p></details>
     <details data-faq="shipping"><summary>How does shipping work?</summary><p>Free shipping is included in the founding offer, to the 50 states and Washington DC. In stock, ships now.</p></details>
+    <details data-faq="who-is-it-for"><summary>Who is Delta Energy for?</summary><p>Delta Energy is a caffeinated energy drink made for adults. It is for adults 18 and older.</p></details>
   </div>
 </div></section>
 </main>
@@ -1103,7 +1099,7 @@ html[data-offer=top] .hero .pchips{display:grid}
 <footer class="ft" data-section="footer-main"><div class="wrap">
   <img src="https://delta-energy-box.vercel.app/a/logo_eye_w.svg" alt="Delta Energy" width="111" height="97">
   <div class="cols"><a href="https://drinkdeltaenergy.com/pages/frequently-asked-questions">FAQs</a><a href="https://drinkdeltaenergy.com/pages/contact">Contact us</a></div>
-  <p class="leg">© 2026 Delta Energy, Inc. Adults 18+.</p>
+  <p class="leg">© 2026 Delta Energy, Inc. Made for adults 18+.</p>
 </div></footer>
 <div class="sbar" id="bar" data-section="sticky_cta-bar"><div><b id="bar-t"></b><span id="bar-s"></span></div><button class="btn btn-main" id="bar-atc" type="button" data-cta="atc">Start my box</button></div>
 <div class="pv" id="pv" role="dialog" aria-modal="true" aria-labelledby="pv-h"><div class="in">
@@ -1125,7 +1121,7 @@ function $(s,c){return (c||d).querySelector(s)}function $$(s,c){return [].slice.
 var STORE="https://drinkdeltaenergy.com";
 window.deEvents=[];
 function track(ev,p){window.deEvents.push({ev:ev,p:p||{},t:Date.now()});if(!T.enabled)return;
- try{var dt={add_to_cart:"add_to_cart",begin_checkout:"checkout_start",gate_view:"gate_view",gate_yes:"gate_yes",gate_no:"gate_no"}[ev];if(dt){var dp={};for(var kk in p)dp[kk]=p[kk];if(dt==="add_to_cart"||dt==="checkout_start"){try{dp.pick=pickKey()}catch(e2){}}(window.deltaTrack=window.deltaTrack||[]).push(["track",dt,dp])}}catch(e){}
+ try{var dt={add_to_cart:"add_to_cart",begin_checkout:"checkout_start"}[ev];if(dt){var dp={};for(var kk in p)dp[kk]=p[kk];if(dt==="add_to_cart"||dt==="checkout_start"){try{dp.pick=pickKey()}catch(e2){}}(window.deltaTrack=window.deltaTrack||[]).push(["track",dt,dp])}}catch(e){}
  try{if(T.meta&&window.fbq){var m={page_view:"PageView",view_content:"ViewContent",add_to_cart:"AddToCart",begin_checkout:"InitiateCheckout"}[ev];if(m)fbq("track",m,p&&p.value?{value:p.value,currency:"USD",content_ids:p.ids||[String(p.variant)],content_type:"product"}:{})}
  if(T.tiktok&&window.ttq){var k={view_content:"ViewContent",add_to_cart:"AddToCart",begin_checkout:"InitiateCheckout"}[ev];if(k)ttq.track(k,p&&p.value?{value:p.value,currency:"USD",content_id:String(p.variant)}:{})}
  if(T.applovin&&window.axon){var a={page_view:"page_view",view_content:"view_item",add_to_cart:"add_to_cart",begin_checkout:"begin_checkout"}[ev];if(a)axon("track",a,p&&p.value?{value:p.value,currency:"USD",items:(p.ids||[String(p.variant)]).map(function(i,n,a){return{item_id:i,price:p.prices?p.prices[n]:Math.round(p.value/a.length*100)/100,quantity:1}})}:{})}}catch(e){}}
@@ -1166,20 +1162,14 @@ function paint(d,f){if(Math.abs(f-d.last)<.0015)return;d.last=f;window.dePat.f[d
  for(var i=0;i<d.S.length;i++){var s=d.S[i];if(f<s.t0)continue;var p=Math.min(1,(f-s.t0)/Math.max(.001,s.t1-s.t0)),to=p*s.len,k=1;m.beginPath();m.moveTo(s.P[0],s.P[1]);for(;k<s.n&&s.cum[k]<=to;k++)m.lineTo(s.P[2*k],s.P[2*k+1]);if(k<s.n){var u=(to-s.cum[k-1])/((s.cum[k]-s.cum[k-1])||1);m.lineTo(s.P[2*k-2]+(s.P[2*k]-s.P[2*k-2])*u,s.P[2*k-1]+(s.P[2*k+1]-s.P[2*k-1])*u)}m.lineWidth=s.w;m.stroke()}
  c.globalCompositeOperation="copy";c.drawImage(d.mk,0,0);c.globalCompositeOperation="source-in";c.drawImage(d.art,0,0,cv.width,cv.height);c.globalCompositeOperation="source-over"}
 function patStep(now){if(!patOn)return;if(now-patLast>=48){patT=(patT+Math.min(120,now-patLast))%LOOP.total;patLast=now;PATS.forEach(function(d,i){paint(d,phase(patT-i*LOOP.stagger))})}patRaf=requestAnimationFrame(patStep)}
-function patRun(on){on=on&&PATS.length&&!RM&&!d.hidden&&!r.classList.contains("gated");if(on===patOn)return;patOn=on;window.dePat.running=on;cancelAnimationFrame(patRaf);if(on){patLast=performance.now();patRaf=requestAnimationFrame(patStep)}}
+function patRun(on){on=on&&PATS.length&&!RM&&!d.hidden;if(on===patOn)return;patOn=on;window.dePat.running=on;cancelAnimationFrame(patRaf);if(on){patLast=performance.now();patRaf=requestAnimationFrame(patStep)}}
 var heroSeen=true;
 Promise.all([loadPat("cl")]).then(function(a){PATS=a;window.dePat.ready=true;if(RM){a.forEach(function(d){paint(d,1)});return}patRun(heroSeen)}).catch(function(){});
 if("IntersectionObserver" in window)new IntersectionObserver(function(e){heroSeen=e[0].isIntersecting;patRun(heroSeen)},{threshold:.05}).observe($("#art"));
 d.addEventListener("visibilitychange",function(){patRun(heroSeen)});
 window.dePatSeek=function(ms){patT=ms%LOOP.total;PATS.forEach(function(d,i){paint(d,phase(patT-i*LOOP.stagger))})};
-/* ---- 18+ step (same key as the live Energy pages) ---- */
-var GK="de_age_ok",gate=$("#gate");
-function gateOk(){try{var v=JSON.parse(localStorage.getItem(GK)||"null");return v&&Date.now()-v.t<30*864e5}catch(e){return false}}
-if(qs.get("gate")==="reset"){try{localStorage.removeItem(GK)}catch(e){}}
-function openPage(){r.classList.remove("gated");loadPixels();track("page_view");sb();patRun(heroSeen);vidScan()}
-$("#gate-yes").addEventListener("click",function(){try{localStorage.setItem(GK,JSON.stringify({t:Date.now()}))}catch(e){}track("gate_yes");openPage();track("view_content",tp())});
-$("#gate-no").addEventListener("click",function(){gate.classList.add("denied");track("gate_no")});
-$("#gate-back").addEventListener("click",function(){gate.classList.remove("denied")});
+/* ---- no 18+ step on this page (Jack 12/23): the page opens on arrival, the pixels load and page_view is sent at load ---- */
+function openPage(){loadPixels();track("page_view");sb();patRun(heroSeen);vidScan()}
 /* ---- the box ---- */
 var S={size:C.def,cl:C.def/2,plan:"sub"};S.cl=Math.round(S.cl/C.step)*C.step;
 function sz(n){for(var i=0;i<C.sizes.length;i++)if(C.sizes[i].cans===(n||S.size))return C.sizes[i]}
@@ -1254,17 +1244,17 @@ window.deState=S;window.deCatalog=C;
 /* ---- videos: the house pattern ("px-loop" tiles): muted, looping, inline, started only while on screen and loaded only then;
    a tap opens the same clip with sound. No autoplay for reduced-motion or data-saver visitors: they get the poster and the tap. ---- */
 var SAVE=!!(navigator.connection&&navigator.connection.saveData),VIO=null;
-function vidScan(){if(VIO||RM||SAVE||!("IntersectionObserver" in window))return;VIO=new IntersectionObserver(function(es){es.forEach(function(en){var v=en.target;if(en.isIntersecting&&!r.classList.contains("gated")&&!$("#vv").classList.contains("on")){if(!v.getAttribute("src"))v.src=v.getAttribute("data-src");v.play().catch(function(){})}else v.pause()})},{threshold:.35});$$(".vt video").forEach(function(v){VIO.observe(v)})}
+function vidScan(){if(VIO||RM||SAVE||!("IntersectionObserver" in window))return;VIO=new IntersectionObserver(function(es){es.forEach(function(en){var v=en.target;if(en.isIntersecting&&!$("#vv").classList.contains("on")){if(!v.getAttribute("src"))v.src=v.getAttribute("data-src");v.play().catch(function(){})}else v.pause()})},{threshold:.35});$$(".vt video").forEach(function(v){VIO.observe(v)})}
 function vidOpen(b){var v=$("video",b),V=$("#vv-v");$$(".vt video").forEach(function(o){o.pause()});V.src=v.getAttribute("data-src");V.poster=v.getAttribute("poster");V.muted=false;V.currentTime=0;$("#vv").classList.add("on");V.play().catch(function(){V.muted=true;V.play().catch(function(){})});track("video_play",{video:b.getAttribute("data-v")});$("#vv-x").focus()}
 function vidClose(){var V=$("#vv-v");V.pause();V.removeAttribute("src");V.load();$("#vv").classList.remove("on");$$(".vt video").forEach(function(v){var q=v.getBoundingClientRect();if(VIO&&q.top<innerHeight&&q.bottom>0&&q.left<innerWidth&&q.right>0)v.play().catch(function(){})})}
 $$(".vt").forEach(function(b){b.addEventListener("click",function(){vidOpen(b)})});
 $("#vv-x").addEventListener("click",vidClose);$("#vv").addEventListener("click",function(e){if(e.target===this)vidClose()});
 /* ---- sticky bar on phones: after the hero button leaves, hidden while the builder is on screen ---- */
-var bar=$("#bar"),past=false,inBox=false;function sb(){bar.classList.toggle("show",past&&!inBox&&!r.classList.contains("gated"))}
+var bar=$("#bar"),past=false,inBox=false;function sb(){bar.classList.toggle("show",past&&!inBox)}
 if("IntersectionObserver" in window){new IntersectionObserver(function(e){past=!e[0].isIntersecting&&e[0].boundingClientRect.top<0;sb()}).observe($("#hero-cta"));new IntersectionObserver(function(e){inBox=e[0].isIntersecting;if(inBox&&!SEEN){SEEN=true;render()}sb()},{threshold:.1}).observe($("#buybox"))}
 $$(".faq details").forEach(function(x){x.addEventListener("toggle",function(){if(x.open)track("faq_open",{faq:x.getAttribute("data-faq")})})});
 render();
-if(gateOk())openPage();else{r.classList.add("gated");track("gate_view")}
+openPage();
 track("view_content",tp());
 })();
 
