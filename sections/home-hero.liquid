@@ -125,9 +125,9 @@
           <div class="fl main hero-m-21" ><div class="sw"><img class="full" src="{{ 'm_h_lime.webp' | asset_url }}" alt="" loading="lazy"><img class="soft" src="{{ 'm_soft_lime.webp' | asset_url }}" alt="" loading="lazy"></div></div>
         </div></div>
         <div class="mpar" data-mdepth="3"><div class="mshadow"></div></div>
-        <img class="mcans-mul" data-mdepth="3" src="{{ 'm_cans_mul.webp' | asset_url }}&amp;width=800" srcset="{{ 'm_cans_mul.webp' | asset_url }}&amp;width=400 400w, {{ 'm_cans_mul.webp' | asset_url }}&amp;width=640 640w, {{ 'm_cans_mul.webp' | asset_url }}&amp;width=800 800w, {{ 'm_cans_mul.webp' | asset_url }}&amp;width=1200 1200w" sizes="137.2vw" alt="" loading="lazy" width="1605" height="908">
+        <img class="mcans-mul" data-mdepth="3" src="{{ 'm_cans_mul.webp' | asset_url }}&amp;width=800" srcset="{{ 'm_cans_mul.webp' | asset_url }}&amp;width=400 400w, {{ 'm_cans_mul.webp' | asset_url }}&amp;width=640 640w, {{ 'm_cans_mul.webp' | asset_url }}&amp;width=800 800w, {{ 'm_cans_mul.webp' | asset_url }}&amp;width=1200 1200w" sizes="137.2vw" alt="" loading="lazy" fetchpriority="high" width="1605" height="908">
         <div class="mpar mpar-cans" data-mdepth="3">
-          <img class="mcans full" src="{{ 'm_cans.webp' | asset_url }}&amp;width=800" srcset="{{ 'm_cans.webp' | asset_url }}&amp;width=400 400w, {{ 'm_cans.webp' | asset_url }}&amp;width=640 640w, {{ 'm_cans.webp' | asset_url }}&amp;width=800 800w, {{ 'm_cans.webp' | asset_url }}&amp;width=1200 1200w" sizes="137.2vw" alt="Cherry Limeade and Pineapple Mango cans" loading="lazy" width="1605" height="908">
+          <img class="mcans full" src="{{ 'm_cans.webp' | asset_url }}&amp;width=800" srcset="{{ 'm_cans.webp' | asset_url }}&amp;width=400 400w, {{ 'm_cans.webp' | asset_url }}&amp;width=640 640w, {{ 'm_cans.webp' | asset_url }}&amp;width=800 800w, {{ 'm_cans.webp' | asset_url }}&amp;width=1200 1200w" sizes="137.2vw" alt="Cherry Limeade and Pineapple Mango cans" loading="lazy" fetchpriority="high" width="1605" height="908">
           <img class="mcans-soft" src="{{ 'm_soft_cans.webp' | asset_url }}" alt="" loading="lazy">
         </div>
         <div class="mpar" data-mdepth="12"><div class="st hero-m-22" data-fruit="cherry" >
@@ -156,6 +156,33 @@
   </section>
 
 </div>
+
+{%- comment -%}
+  Delta, added 12/29/2026 (Jack: home page speed). Same "pull into focus" as focusStage() in assets/section-home-hero.js
+  (blurred placeholder -> sharp cans, 200 ms after the sharp pictures are decoded), but started here, as soon as the hero
+  is in the page, instead of after every script of the page has been downloaded. Only for the hero that is on screen
+  (phone or desktop). section-home-hero.js still runs its own copy later; that one stays as the fallback.
+{%- endcomment -%}
+<script>
+(function(){try{
+  function go(id,sel){
+    var s=document.getElementById(id);
+    if(!s||!s.classList.contains('prefocus')||!s.getClientRects().length)return;
+    function f(){s.classList.remove('prefocus')}
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){f();return}
+    if(!window.Promise)return;
+    var ps=Array.prototype.map.call(s.querySelectorAll(sel),function(im){
+      return new Promise(function(ok){
+        function d(){(im.decode?im.decode():Promise.resolve()).then(ok,ok)}
+        if(im.complete&&im.naturalWidth)d();
+        else{im.addEventListener('load',d,{once:true});im.addEventListener('error',ok,{once:true})}
+      })
+    });
+    Promise.all(ps).then(function(){setTimeout(f,200)})
+  }
+  go('mtop','img.full, img.mcans-mul');go('stage','img.full, img.cans-mul')
+}catch(e){}})()
+</script>
 
 {% schema %}
 {
