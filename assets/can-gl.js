@@ -226,7 +226,7 @@
     if (!('IntersectionObserver' in window)) { fn(); return }
     var io = new IntersectionObserver(function (es) {
       if (es.some(function (e) { return e.isIntersecting })) { io.disconnect(); fn() }
-    }, { rootMargin: '1400px 0px' })
+    }, { rootMargin: '600px 0px' }) // Delta 12/29/2026 (home page speed): was 1400px, which on a phone meant "at page load" for the home ingredients can
     io.observe(el)
   }
 
