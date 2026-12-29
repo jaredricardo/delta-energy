@@ -292,7 +292,9 @@
       cans.push(entry)
       host.dataset.view = '0'
       if (!window.DeCanGL) return
-      window.DeCanGL.initCanGL({
+      // Delta 12/29/2026 (home page speed): start the 3D can only when this can is close to the screen. On a product page that is
+      // at once; on the home page it waits until the shopper scrolls towards the buy box, and the hidden phone / desktop twin never loads.
+      window.DeCanGL.whenNear(host, function () { window.DeCanGL.initCanGL({
         signal: controller.signal,
         meta: window.DeCanGL.PDP_SPIN,
         cv: entry.cv,
@@ -305,7 +307,7 @@
         want: function () { return flavor },
         lift: function () { return mobile ? 14 * mobileScale() : 20 },
         shadowOp: mobile ? .8 : .45
-      }, function (gl) { entry.gl = gl })
+      }, function (gl) { entry.gl = gl }) })
     })
 
     function view (index, mobile) {
