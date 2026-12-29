@@ -9,6 +9,17 @@
   </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  {%- comment -%}
+    Delta, added 12/29/2026 (Jack: home page speed). Home page, phones only (the phone hero shows below 1100px, see base.css):
+    start downloading the two hero can pictures right away, before the rest of the page is read. The pictures, widths and
+    sizes must stay the same as on the "mcans full" and "mcans-mul" img tags in sections/home-hero.liquid; if the hero
+    pictures change there, change them here too or delete this block. No href on purpose: browsers that cannot pick from
+    imagesrcset skip the line instead of downloading a wrong size. Notes: delta-energy/home-speed-1229/NOTES.md (office Mac).
+  {%- endcomment -%}
+  {%- if request.page_type == 'index' -%}
+    <link rel="preload" as="image" imagesrcset="{{ 'm_cans.webp' | asset_url }}&amp;width=400 400w, {{ 'm_cans.webp' | asset_url }}&amp;width=640 640w, {{ 'm_cans.webp' | asset_url }}&amp;width=800 800w, {{ 'm_cans.webp' | asset_url }}&amp;width=1200 1200w" imagesizes="137.2vw" media="(max-width: 1099.98px)" fetchpriority="high">
+    <link rel="preload" as="image" imagesrcset="{{ 'm_cans_mul.webp' | asset_url }}&amp;width=400 400w, {{ 'm_cans_mul.webp' | asset_url }}&amp;width=640 640w, {{ 'm_cans_mul.webp' | asset_url }}&amp;width=800 800w, {{ 'm_cans_mul.webp' | asset_url }}&amp;width=1200 1200w" imagesizes="137.2vw" media="(max-width: 1099.98px)" fetchpriority="high">
+  {%- endif -%}
   <link rel="canonical" href="{{ canonical_url }}">
   {%- if page_description -%}
     <meta name="description" content="{{ page_description | escape }}">
