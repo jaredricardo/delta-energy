@@ -1,5 +1,5 @@
 {% layout none %}{% raw %}<!doctype html>
-<html lang="en" data-variant="energy-moodstack-sativa" data-b="b" data-offer="top">
+<html lang="en" data-variant="energy-moodstack-sativa" data-b="b" data-offer="top" data-hero="fit">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -903,6 +903,36 @@ html.ab-once .plan.one{order:1;margin-top:0}html.ab-once .plan.holo{order:2;marg
 /* no 18+ step (12/23): the age line under the buy button */
 .age{margin:12px 0 0;text-align:center;font-size:14px;font-weight:700;color:var(--soft)}
 
+/* ===== First screen for the explicit page (AppLovin), built 12/29/2026. html[data-hero=fit] is live on /pages/start-sativa since 1/1/2027 (Jack). lp-fixes-1229/NOTES.md section E, offer-extend-0101/NOTES.md ===== */
+.htag{display:inline-block;justify-self:start;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;background:var(--ink2);color:#fff;border-radius:99px;padding:6px 12px;margin-bottom:10px}
+.htag i{font-style:italic;text-transform:none;letter-spacing:0;font-size:14px}
+html[data-hero=what] .hero h1 em{display:inline;margin-top:0}
+.qlead{font-size:min(calc((100vw - 40px) / 10.1),40px);line-height:1.24;color:#fff}.qlead em{font-style:normal;color:var(--lime);display:block}
+@media(max-width:599px){
+ /* phones only (tablets keep the live layout, plus the tag). one screen: tag, headline, the one line, then the can BESIDE the price and the button */
+ html[data-hero] .hero .wrap{grid-template-columns:minmax(0,38%) minmax(0,1fr);grid-template-areas:"tag tag" "h h" "sub sub" "art price" "art cta" "g g";column-gap:10px;padding-top:12px;align-items:center}
+ html[data-hero] .htag{grid-area:tag;order:0;margin-bottom:8px}
+ html[data-hero] .hero h1{grid-area:h;order:0;font-size:min(calc((100vw - 40px) / 10.9),38px)}
+ html[data-hero=what] .hero h1{font-size:min(calc((100vw - 40px) / 11.6),36px);text-wrap:balance}
+ html[data-hero] .hero .sub{grid-area:sub;order:0;margin-top:8px;font-size:15.5px;line-height:1.42}
+ html[data-hero] .hero .artbox{grid-area:art;order:0;align-self:stretch}
+ html[data-hero] .art2{height:100%;min-height:176px;max-width:none;margin:0}
+ html[data-hero] .hc.cl{top:2%;height:96%}
+ html[data-hero] .bdg-b,html[data-hero] .fr.c2,html[data-hero] .fr.c3,html[data-hero] .fr.l2,html[data-hero] .fr.l1{display:none}
+ html[data-hero] .fr.c1{left:0;top:0;width:24%}
+ html[data-hero] .hero .pchips{grid-area:price;order:0;display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin-top:12px;align-self:end}
+ html[data-hero] .pch{grid-template-columns:auto 1fr;align-items:baseline;column-gap:8px;padding:7px 12px 8px;border-radius:16px}
+ html[data-hero] .pch .k{grid-column:1/-1;font-size:11.5px}
+ html[data-hero] .pch b{font-size:22px!important}html[data-hero] .pch b i{font-size:13px!important}
+ html[data-hero] .pch small{font-size:13px;white-space:nowrap}
+ html[data-hero] .hero .cta{grid-area:cta;order:0;margin-top:8px;align-self:start}
+ html[data-hero] .hero .cta .btn{width:100%;min-height:54px;padding:0 10px}
+ html[data-hero] .hero .gline{grid-area:g;order:0;margin-top:10px;padding-bottom:16px;font-size:14px}
+ html[data-hero] .fbar{padding:5px 10px}
+ html[data-hero] .hdr .wrap{height:54px}html[data-hero] .hdr img{height:38px}html[data-hero] .hdr .btn{min-height:38px;font-size:14px;padding:0 16px}
+}
+@media(min-width:900px){.htag{font-size:14px;margin-bottom:14px}html[data-hero=what] .hero h1{font-size:clamp(40px,3.9vw,56px)}.qlead{grid-column:1/-1;font-size:40px}.qlead em{display:inline}}
+
 </style>
 </head>
 <body>
@@ -916,6 +946,7 @@ html.ab-once .plan.one{order:1;margin-top:0}html.ab-once .plan.holo{order:2;marg
 <main id="top">
 <section class="hero" data-section="hero-main"><div class="wrap">
   <div>
+    <p class="htag">Energy drink · <span class="nb">0mg THC</span></p>
     <h1 id="h1"><span class="l1">Energy was never the problem.</span> <em>Starting was.</em></h1>
     <p class="sub">So we made <b>the Mood Stack</b>: green tea caffeine for the energy, <i>Cannabis sativa</i> terpenes for the mood. <span class="nb">0mg THC.</span></p>
     <div class="pchips" id="pcard">
@@ -1106,7 +1137,7 @@ html.ab-once .plan.one{order:1;margin-top:0}html.ab-once .plan.holo{order:2;marg
   <h2>Questions, <em>answered.</em></h2>
   <div class="qa">
     <details data-faq="how-the-box-works"><summary>How does the box work?</summary><p>Pick 16, 24 or 32 cans and mix the two flavors any way you like. Subscribe and every box is 40% off, the first one included, for as long as you stay subscribed. A new box ships every month with free shipping, and you can pause, swap or cancel anytime. Or buy just one box at 25% off.</p></details>
-    <details data-faq="founding-offer"><summary>What is the founding offer?</summary><p>It is our launch offer for the first 1,000 customers. It is two perks: 40% off every box for as long as you stay subscribed, and free shipping. It ends January 3, 2027 at 11:59pm ET, or when the 1,000th customer joins, whichever comes first.</p></details>
+    <details data-faq="founding-offer"><summary>What is the founding offer?</summary><p>It is our launch offer for the first 1,000 customers. It is two perks: 40% off every box for as long as you stay subscribed, and free shipping. It ends January 31, 2027 at 11:59pm ET, or when the 1,000th customer joins, whichever comes first.</p></details>
     <details data-faq="guarantee"><summary>What if I don't love it?</summary><p>Then your first box is on us. Email contact@drinkdeltaenergy.com within 30 days of delivery and we refund your first box.</p></details>
     <details data-faq="taste"><summary>What does it taste like?</summary><p>Crisp, fruity and refreshing. Cherry Limeade is tart cherry and fresh lime. Pineapple Mango is sun-ripened mango and tropical pineapple, smooth and sweet.</p></details>
     <details data-faq="what-is-the-mood-stack"><summary>What is the Mood Stack?</summary><p>It is our name for what is in every can: <i>Cannabis sativa</i> terpenes for the mood, with 0mg THC, green tea caffeine and L-theanine for smooth energy, Cognizin® citicoline and L-tyrosine for mental focus, and ALCAR, PQQ and B vitamins for cellular support.</p></details>
@@ -1140,7 +1171,7 @@ html.ab-once .plan.one{order:1;margin-top:0}html.ab-once .plan.holo{order:2;marg
 /* Mood Stack page preview (12/22): the builder box page's script (builder-box-1221/src/page.js as live on /pages/box 12/22) with three changes, each marked "mood stack page":
    the headline switch, ?offer=top, and the phone bar before the builder has been seen. Box, prices, timer, 18+ step, videos, buy route: unchanged. C comes from build.py (OFFER + SIZES there are the one place to change the default size, sizes, list prices, percentages, the offer deadline).
    PREVIEW: no cart, no checkout, no tracker, no pixels. The buy button opens a notice that says so. Events are only kept in window.deEvents for the checks. */
-var C={"live":{"v":{"16-16":68933675253947,"16-12":68933675286715,"16-8":68933675319483,"16-4":68933675352251,"16-0":68933675385019,"24-24":68933675417787,"24-20":68933675450555,"24-16":68933675483323,"24-12":68933675516091,"24-8":68933675548859,"24-4":68933675581627,"24-0":68933675614395,"32-32":68933675647163,"32-28":68933675679931,"32-24":68933675712699,"32-20":68933675745467,"32-16":68933675778235,"32-12":68933675811003,"32-8":68933675843771,"32-4":68933675876539,"32-0":68933675909307},"plan":160531775675,"code":"BOX25"},"sizes":[{"cans":16,"list":4499,"once":3375,"sub":2699},{"cans":24,"list":6299,"once":4725,"sub":3779},{"cans":32,"list":7999,"once":6000,"sub":4799}],"step":4,"def":16,"pct":{"once":25,"sub":40},"deadline":"2027-01-03T23:59:00-05:00","free_ship":5000,"flavors":{"cl":{"name":"Cherry Limeade","can":"g_pdp_can_cl.webp"},"pm":{"name":"Pineapple Mango","can":"g_pdp_can_pm.webp"}},"headlines":{"a":"<span class=\"l1\">Energy was never the problem.</span> <em>Starting was.</em>"}},T={"enabled":true,"lp":"energy-moodstack-sativa","meta":"1124217233944438","meta2":"1535299482135974","tiktok":"DC86UTBC77U3AH1JRDMG","applovin":"b90b8a8b-bb19-4d1a-aca7-cff3d3900ea2","google":"AW-18635425291"},A="https://delta-energy-box.vercel.app/a/";
+var C={"live":{"v":{"16-16":68933675253947,"16-12":68933675286715,"16-8":68933675319483,"16-4":68933675352251,"16-0":68933675385019,"24-24":68933675417787,"24-20":68933675450555,"24-16":68933675483323,"24-12":68933675516091,"24-8":68933675548859,"24-4":68933675581627,"24-0":68933675614395,"32-32":68933675647163,"32-28":68933675679931,"32-24":68933675712699,"32-20":68933675745467,"32-16":68933675778235,"32-12":68933675811003,"32-8":68933675843771,"32-4":68933675876539,"32-0":68933675909307},"plan":160531775675,"code":"BOX25"},"sizes":[{"cans":16,"list":4499,"once":3375,"sub":2699},{"cans":24,"list":6299,"once":4725,"sub":3779},{"cans":32,"list":7999,"once":6000,"sub":4799}],"step":4,"def":16,"pct":{"once":25,"sub":40},"deadline":"2027-01-31T23:59:00-05:00","free_ship":5000,"flavors":{"cl":{"name":"Cherry Limeade","can":"g_pdp_can_cl.webp"},"pm":{"name":"Pineapple Mango","can":"g_pdp_can_pm.webp"}},"headlines":{"a":"<span class=\"l1\">Energy was never the problem.</span> <em>Starting was.</em>"}},T={"enabled":true,"lp":"energy-moodstack-sativa","meta":"1124217233944438","meta2":"1535299482135974","tiktok":"DC86UTBC77U3AH1JRDMG","applovin":"b90b8a8b-bb19-4d1a-aca7-cff3d3900ea2","google":"AW-18635425291"},A="https://delta-energy-box.vercel.app/a/";
 var qs=new URLSearchParams(location.search),d=document,r=d.documentElement;
 /* plan test (12/29): AB = the arm shown (plan_sub = Auto-ship pre-selected, the page as it was; plan_once = one box pre-selected, Auto-ship under it), ABV = what is recorded (forced_ in front when ?ab_plan= forced it). Set by the <head> script. delta-energy/lp-fixes-1229/NOTES.md */
 var AB=window.deAB==="plan_once"?"plan_once":"plan_sub",ABV=window.deABV||AB,ABT="plan-default-1229";
